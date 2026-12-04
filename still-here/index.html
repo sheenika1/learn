@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Still Here Workbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: peer to peer, honest, faith-led, never clinical; "I've been there too"
+   IDEA: a pearl-paged prayer journal with tabbed ribbons, from God's Access Academy
+   PICTURE: a single candle-like keyhole heart that stays lit across every module
+   COLOUR and TYPE: God's Access pearl, royal plum, champagne gold, signature pink; Great Vibes title, Playfair heads, Poppins body
+   LAYOUT: cover band, ribbon tabs, one module at a time in a calm column */
+:root{color-scheme:light dark;--bg:light-dark(#F3E9DC,#1f0f19);--card:light-dark(#fbf5ee,#2b1523);--ink:light-dark(#2a1622,#f3e9dc);--plum:light-dark(#321827,#f3d6e4);--gold:#C8A24E;--pink:#E83D91;--soft:light-dark(#6d5462,#cdb6c2);--line:light-dark(#e6d6c4,#4a2b3d);--blush:light-dark(#fbe3ee,#3a1b2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Poppins,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500;color:var(--plum);line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+button{font:500 15px Poppins,sans-serif;min-height:44px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--ink);padding:0 18px;cursor:pointer}
+button.pk{background:var(--pink);border-color:var(--pink);color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+textarea,input[type=text]{width:100%;font:16px Poppins,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;line-height:1.55}
+textarea{min-height:92px;resize:vertical}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cover{background:radial-gradient(120% 100% at 80% 0%,#5a2440,#321827 55%,#1f0f19);color:#F3E9DC;padding:clamp(30px,5vw,64px) max(5vw,16px)}
+.cover .in{max-width:980px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px;align-items:center}
+.cover .lbl{color:var(--gold);font-size:13px;margin:0}
+.cover h1{font-family:"Great Vibes",cursive;font-size:clamp(64px,11vw,104px);color:#E83D91;line-height:.95;margin:6px 0 4px;font-weight:400}
+.cover .sub{font-family:"Playfair Display",serif;font-size:clamp(19px,2.6vw,24px);margin:0 0 12px}
+.cover p{color:#e3d0da;max-width:32em}
+.flame{width:100%;max-width:220px;display:block;margin:0 auto}
+.flame .gl{animation:fl 4s ease-in-out infinite;transform-origin:110px 120px}
+@keyframes fl{50%{transform:scale(1.08);opacity:.8}}
+@media(max-width:600px){.cover .in{grid-template-columns:1fr}.flame{max-width:150px}}
+</style>
+<header class="cover"><div class="in">
+  <div>
+    <p class="lbl">God's Access Academy · peer-support course</p>
+    <h1>Still Here</h1>
+    <p class="sub">Mental health, faith, and finding your way back to you</p>
+    <p>From one woman who's been through it to another who's going through it. Ten modules to check in, understand your patterns, care for your mind and body, and build a plan for the hard days. Your answers save on this device only.</p>
+  </div>
+  <svg class="flame" viewBox="0 0 220 240" aria-hidden="true">
+    <defs><radialGradient id="g"><stop offset="0" stop-color="#E83D91" stop-opacity=".6"/><stop offset="1" stop-color="#E83D91" stop-opacity="0"/></radialGradient><linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d58a"/><stop offset="1" stop-color="#a8822f"/></linearGradient></defs>
+    <circle class="gl" cx="110" cy="110" r="100" fill="url(#g)"/>
+    <path d="M110 190 C 40 140 30 70 72 56 C 92 50 106 64 110 78 C 114 64 128 50 148 56 C 190 70 180 140 110 190Z" fill="#E83D91" stroke="url(#au)" stroke-width="5"/>
+    <circle cx="110" cy="104" r="13" fill="#321827"/><path d="M103 112 L117 112 L121 146 L99 146Z" fill="#321827"/>
+    <rect x="70" y="214" width="80" height="6" rx="3" fill="url(#au)"/>
+  </svg>
+</div></header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .in{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none;align-items:center}
+.tabs button{flex:none;font-size:13px;min-height:40px;padding:0 14px;border-color:var(--line)}
+.tabs button[aria-selected=true]{background:var(--plum);color:var(--bg);border-color:var(--plum)}
+.tabs button.done::after{content:" ✓";color:var(--pink)}
+.pg{flex:none;font-size:13px;color:var(--pink);margin-right:6px}
+@media(max-width:900px){.tabs{position:static}}
+</style>
+<nav class="tabs" aria-label="Modules"><div class="in" id="tabs" role="tablist"><span class="pg" id="pg">0 of 10</span></div></nav>
+
+<style>
+.mod{display:none;max-width:760px;margin:0 auto;padding:clamp(26px,4vw,52px) max(5vw,16px) 60px}
+.mod.on{display:block}
+.mod h2{font-size:clamp(30px,4.6vw,40px)}
+.lab{font-size:13px;color:var(--pink);margin:0 0 6px}
+.q{margin:20px 0}.q label{display:block;margin-bottom:6px;color:var(--plum)}
+.nik{border-left:3px solid var(--gold);background:var(--card);padding:16px 18px;border-radius:0 14px 14px 0;margin:18px 0}
+.nik .who{font-family:"Great Vibes",cursive;font-size:28px;color:var(--pink);line-height:1;margin-bottom:6px}
+.verse{font-family:"Playfair Display",serif;font-size:19px;color:var(--plum);background:var(--blush);border-radius:14px;padding:16px 18px;margin:18px 0}
+.verse small{display:block;font:13px Poppins,sans-serif;color:var(--pink);margin-top:6px}
+.alert{border:1px solid var(--pink);border-radius:14px;padding:14px 18px;background:var(--blush)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chips button{font-size:14px;min-height:40px;padding:0 14px}
+.chips button[aria-pressed=true]{background:var(--plum);color:var(--bg);border-color:var(--plum)}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:30px;flex-wrap:wrap}
+.sl{display:grid;grid-template-columns:7em minmax(0,1fr) 2em;gap:10px;align-items:center;margin:10px 0}.sl input{accent-color:#E83D91;width:100%}
+.flip{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.flip button{border-radius:16px;min-height:120px;padding:14px;text-align:left;line-height:1.45;font-weight:400;background:var(--card)}
+.flip button.t{background:var(--plum);color:var(--bg);border-color:var(--plum)}
+.out{background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:18px;white-space:pre-wrap}
+.res{text-align:center;padding:24px;border-radius:20px;background:linear-gradient(160deg,#5a2440,#321827);color:#F3E9DC}
+.res h3{font-family:"Great Vibes",cursive;font-size:52px;color:#E83D91;font-weight:400;margin:4px 0}
+.cta{display:inline-block;margin:8px 4px;padding:12px 22px;border-radius:999px;background:var(--pink);color:#fff;text-decoration:none;font-weight:500}
+.cta.o{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+</style>
+<main id="mods">
+
+<section class="mod" data-t="Welcome">
+  <p class="lab">Module 1</p><h2>Welcome, you made it here</h2>
+  <div class="nik" style="background:var(--blush)"><div class="who">A little of my story</div>
+  <p style="margin:0 0 10px">I'm Nik. I'm a mom of two boys, I work full time, and I love God. And there have been seasons when my mind was not okay.</p>
+  <p style="margin:0 0 10px">From the outside, I looked like I had it together. I kept showing up for my kids, for work, for everybody. On the inside, I was carrying more than I knew how to name. I thought if I just prayed harder and pushed through, it would pass.</p>
+  <p style="margin:0 0 10px">What changed things wasn't pushing harder. It was getting honest: with God, with someone I trusted, and with myself. Getting support didn't make my faith weaker. It made it stronger. Walking through that is a big part of why peer support means so much to me today.</p>
+  <p style="margin:0">I'm still growing, and I don't have it all figured out. But I'm still here. And so are you.</p></div>
+  <div class="nik"><div class="who">From Nik</div>I'm not writing this as an expert looking down. I'm writing as a woman who has walked through her own mental health struggles, while raising two boys, working full time and trying to look like I had it together. I'm a certified peer support worker and self-care coach, which means I'm trained to walk beside you, not to diagnose you. I know how serious this is because I've lived it. So let's be real with each other.</div>
+  <h3>What this course is, and what it isn't</h3>
+  <p>Peer support means someone with lived experience sitting beside you, saying "me too," and helping you find your next step. It's powerful. It's also not therapy, medication, or a crisis service. The best healing usually has more than one source: God, your people, and qualified professionals working together.</p>
+  <div class="alert"><b style="color:var(--pink);font-weight:500">Please get professional help right away if</b> you're having thoughts of ending your life or hurting yourself or someone else, you can't eat, sleep or function for days at a time, you're hearing or seeing things others don't, or you're using alcohol or substances to get through the day. In the U.S., call or text 988 any time. In an emergency, call 911.</div>
+  <div class="q"><label for="w1">Why did I pick up this course today?</label><textarea id="w1"></textarea></div>
+  <div class="q"><label for="w2">What would "a little better" look like for me 30 days from now?</label><textarea id="w2"></textarea></div>
+</section>
+
+<section class="mod" data-t="Check in">
+  <p class="lab">Module 2</p><h2>Check in with yourself</h2>
+  <p>Most of us can tell you how everybody else is doing before we can tell you how we're doing. Start here.</p>
+  <h3>My inner weather today</h3>
+  <div class="chips" data-one="weather"></div>
+  <div class="sl"><span>Sleep</span><input type="range" min="1" max="10" id="r_sleep"><b id="v_sleep"></b></div>
+  <div class="sl"><span>Energy</span><input type="range" min="1" max="10" id="r_energy"><b id="v_energy"></b></div>
+  <div class="sl"><span>Peace</span><input type="range" min="1" max="10" id="r_peace"><b id="v_peace"></b></div>
+  <div class="sl"><span>Hope</span><input type="range" min="1" max="10" id="r_hope"><b id="v_hope"></b></div>
+  <div class="q"><label for="c1">The thing taking up the most space in my head right now is...</label><textarea id="c1"></textarea></div>
+  <div class="q"><label for="c2">When is the last time I felt like myself? What was different then?</label><textarea id="c2"></textarea></div>
+</section>
+
+<section class="mod" data-t="No shame">
+  <p class="lab">Module 3</p><h2>No shame here</h2>
+  <p>A lot of us grew up hearing that mental health struggles meant weak faith, being "crazy," or airing family business. Tap each myth to flip it.</p>
+  <div class="flip" id="flip"></div>
+  <div class="nik"><div class="who">From Nik</div>For a long time I thought needing help meant I was failing, as a mom, as a woman, as a believer. What I learned is that hiding it never made it smaller. Saying it out loud is where it started to lose its grip.</div>
+  <div class="q"><label for="s1">Which myth did I believe the longest? Where did I learn it?</label><textarea id="s1"></textarea></div>
+  <div class="q"><label for="s2">What would I tell my best friend if she was going through exactly what I'm going through?</label><textarea id="s2"></textarea></div>
+</section>
+
+<section class="mod" data-t="My patterns">
+  <p class="lab">Module 4</p><h2>Know your patterns</h2>
+  <p>Hard days rarely come out of nowhere. Knowing your triggers and early warning signs gives you time to act before you sink.</p>
+  <h3>Things that tend to set me off</h3>
+  <div class="chips" data-many="trig"></div>
+  <h3>My early warning signs</h3>
+  <div class="chips" data-many="warn"></div>
+  <div class="q"><label for="p1">Other triggers or signs that are mine:</label><textarea id="p1"></textarea></div>
+  <div class="q"><label for="p2">The time of day or season that's hardest for me:</label><input type="text" id="p2"></div>
+</section>
+
+<section class="mod" data-t="Thoughts on trial">
+  <p class="lab">Module 5</p><h2>Put your thoughts on trial</h2>
+  <p>Not every thought you think is true. Pick one heavy thought and let it face the evidence.</p>
+  <div class="q"><label for="t1">The thought (write it exactly how it sounds in your head):</label><textarea id="t1"></textarea></div>
+  <div class="q"><label for="t2">Evidence that seems to support it:</label><textarea id="t2"></textarea></div>
+  <div class="q"><label for="t3">Evidence against it (facts, not feelings):</label><textarea id="t3"></textarea></div>
+  <div class="q"><label for="t4">What God's Word says instead:</label><textarea id="t4" placeholder="e.g. 2 Timothy 1:7, I've been given a sound mind"></textarea></div>
+  <div class="q"><label for="t5">A more balanced, true thought I can practice:</label><textarea id="t5"></textarea></div>
+  <div class="verse">Casting down imaginations... and bringing into captivity every thought to the obedience of Christ.<small>2 Corinthians 10:5 (KJV)</small></div>
+</section>
+
+<section class="mod" data-t="Body & soul">
+  <p class="lab">Module 6</p><h2>Care for the body you live in</h2>
+  <p>Your mind lives in your body. Pick the small things you'll actually do. Not a whole new life, just a few anchors.</p>
+  <div class="chips" data-many="care"></div>
+  <div class="q"><label for="b1">My three daily anchors (small, doable, non-negotiable):</label><textarea id="b1" placeholder="1. Water before coffee&#10;2. 10 minutes outside&#10;3. Phone off at 10"></textarea></div>
+  <div class="q"><label for="b2">What usually stops me from taking care of myself, and how I'll get around it:</label><textarea id="b2"></textarea></div>
+</section>
+
+<section class="mod" data-t="Faith + help">
+  <p class="lab">Module 7</p><h2>Faith and help can sit at the same table</h2>
+  <p>Praying and going to therapy aren't opposites. God heals through prayer, through people, through doctors and counselors, and through time. Using help isn't a lack of faith. Sometimes it's the answer to your prayer.</p>
+  <div class="verse">The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.<small>Psalm 34:18 (KJV)</small></div>
+  <div class="q"><label for="f1">How has my faith helped me in dark seasons?</label><textarea id="f1"></textarea></div>
+  <div class="q"><label for="f2">Have I ever felt judged at church or by believers for struggling? How do I want to hold that now?</label><textarea id="f2"></textarea></div>
+  <div class="q"><label for="f3">My honest prayer today:</label><textarea id="f3"></textarea></div>
+  <div class="q"><label for="f4">One step toward professional support I'm willing to consider (call my insurance, ask my doctor, look up a counselor, use my job's EAP):</label><textarea id="f4"></textarea></div>
+</section>
+
+<section class="mod" data-t="Reach out">
+  <p class="lab">Module 8</p><h2>Reach out before you run out</h2>
+  <p>The hardest text to send is "I'm not okay." So here are some already written. Copy one and save it in your notes for the day you need it.</p>
+  <div id="scripts"></div>
+  <div class="q"><label for="o1">Someone I can call when I'm struggling:</label><input type="text" id="o1"></div>
+  <div class="q"><label for="o2">Someone who will pray with me:</label><input type="text" id="o2"></div>
+  <div class="q"><label for="o3">Someone who will get me to help if I can't get there myself:</label><input type="text" id="o3"></div>
+</section>
+
+<section class="mod" data-t="My plan">
+  <p class="lab">Module 9</p><h2>My Still Here plan</h2>
+  <p>This brings together what you've written so far. Fill in the last pieces, then copy it into your notes app or print it from there.</p>
+  <div class="q"><label for="m1">Things I can do on my own to calm down:</label><textarea id="m1"></textarea></div>
+  <div class="q"><label for="m2">Places that help me feel safe or grounded:</label><input type="text" id="m2"></div>
+  <div class="q"><label for="m3">My doctor, therapist or counselor (name and number, if I have one):</label><input type="text" id="m3"></div>
+  <div class="q"><label for="m4">How I'll make my space safer on a bad day:</label><textarea id="m4"></textarea></div>
+  <div class="q"><label for="m5">My reason to stay, keep going and keep healing:</label><textarea id="m5"></textarea></div>
+  <h3>My plan</h3>
+  <div class="out" id="plan"></div>
+  <div class="nav2" style="justify-content:flex-start"><button class="pk" id="copyplan">Copy my plan</button><span id="cp" style="align-self:center;font-size:14px;color:var(--pink)"></span></div>
+</section>
+
+<section class="mod" data-t="Your result">
+  <p class="lab">Module 10</p><h2>Who you are in this season</h2>
+  <p>Answer five quick questions to see your season type and your next step.</p>
+  <div id="quiz"></div>
+  <div id="result"></div>
+  <div class="verse">Be strong and of a good courage... for the LORD thy God is with thee whithersoever thou goest.<small>Joshua 1:9 (KJV)</small></div>
+  <p style="font-size:13px;color:var(--soft)">Still Here is a peer-support and personal-reflection course, not medical or mental health treatment. © God's Access Academy · @godsaccess</p>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);const K='stillhere-v1';let S={};
+try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+S.seen=S.seen||{};S.m=S.m||{};S.q=S.q||{};
+
+// tabs
+const mods=[...document.querySelectorAll('.mod')];
+mods.forEach((m,i)=>{const b=document.createElement('button');b.role='tab';b.textContent=(i+1)+'. '+m.dataset.t;b.dataset.i=i;$('tabs').appendChild(b);
+  const n=document.createElement('div');n.className='nav2';n.innerHTML=(i?`<button data-go="${i-1}">← Back</button>`:'<span></span>')+(i<mods.length-1?`<button class="pk" data-go="${i+1}">Next: ${mods[i+1].dataset.t} →</button>`:'');m.appendChild(n);});
+const tabB=[...$('tabs').querySelectorAll('button')];
+const show=i=>{mods.forEach((m,j)=>m.classList.toggle('on',j===i));tabB.forEach((b,j)=>b.setAttribute('aria-selected',j===i));S.seen[i]=1;S.cur=i;save();
+  tabB.forEach((b,j)=>b.classList.toggle('done',!!S.seen[j]&&j!==i));$('pg').textContent=Object.keys(S.seen).length+' of 10';tabB[i].scrollIntoView({block:'nearest',inline:'center'});if(i===8)plan();};
+document.addEventListener('click',e=>{const t=e.target.closest('#tabs button');if(t){show(+t.dataset.i);return}const g=e.target.closest('[data-go]');if(g){show(+g.dataset.go);window.scrollTo({top:document.querySelector('.tabs').offsetTop,behavior:'smooth'})}});
+
+// fields
+document.querySelectorAll('main textarea, main input[type=text]').forEach(el=>{if(S[el.id])el.value=S[el.id];el.addEventListener('input',()=>{S[el.id]=el.value;save()})});
+['sleep','energy','peace','hope'].forEach(k=>{const r=$('r_'+k);r.value=S['r_'+k]||5;$('v_'+k).textContent=r.value;r.addEventListener('input',()=>{S['r_'+k]=r.value;$('v_'+k).textContent=r.value;save()})});
+
+// chips
+const OPTS={weather:['☀️ Clear','⛅ Partly cloudy','🌧 Rainy','⛈ Stormy','🌫 Foggy','🌈 Clearing up'],
+ trig:['Family conflict','Feeling disrespected','Money stress','Being alone too long','Being around too many people','Lack of sleep','Social media','Anniversaries','Being ignored','Feeling out of control','Co-parenting tension','Work pressure'],
+ warn:['Not sleeping or oversleeping','Skipping meals','Isolating','Snapping at my kids','Crying out of nowhere','Not answering calls','Scrolling for hours','Stopped praying','Can\'t focus','Feeling numb','Racing thoughts','Letting the house go'],
+ care:['Drink water first','Walk outside 10 minutes','Shower and get dressed','Eat a real meal','Read one verse','Worship music','Stretch or dance','Phone off by a set time','Journal 3 lines','Call one person','Take meds as prescribed','Say no to one thing']};
+document.querySelectorAll('[data-one],[data-many]').forEach(box=>{const k=box.dataset.one||box.dataset.many,one=!!box.dataset.one;
+  const draw=()=>{const v=S.m[k]||[];box.innerHTML=OPTS[k].map(o=>`<button aria-pressed="${v.includes(o)}">${o}</button>`).join('')};
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=b.textContent;let v=S.m[k]||[];v=one?(v.includes(o)?[]:[o]):(v.includes(o)?v.filter(x=>x!==o):[...v,o]);S.m[k]=v;save();draw()});draw();});
+
+// myths
+const MY=[['Strong women don\'t struggle.','Strong women struggle all the time. Strength is getting help and getting up.'],['If I prayed harder, I wouldn\'t feel this way.','Prayer is powerful, and so are counselors and doctors. God works through both.'],['Talking about it is airing family business.','Getting support privately is wisdom. Healing isn\'t betrayal.'],['Therapy is for "crazy" people.','Therapy is for people. Period. Including you.'],['I should just be grateful.','You can be grateful and still be hurting. Both are true.'],['My kids will be fine if I just push through.','Your kids need a whole mom more than a perfect one. Caring for you is caring for them.']];
+$('flip').innerHTML=MY.map((m,i)=>`<button data-f="${i}">Myth: ${m[0]}</button>`).join('');
+$('flip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=MY[b.dataset.f];const t=b.classList.toggle('t');b.textContent=t?'Truth: '+m[1]:'Myth: '+m[0]});
+
+// scripts
+const SC=['Hey, I\'m not doing okay today. Can you call me when you get a minute?','I don\'t need you to fix anything. I just don\'t want to be alone right now. Can you sit with me?','I\'ve been struggling more than I\'ve let on. Can we talk this week?','Can you pray with me? It\'s heavy today.','I need help finding a counselor. Will you help me make the call?'];
+$('scripts').innerHTML=SC.map((s,i)=>`<div class="nik" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>"${s}"</span><button data-c="${i}">Copy</button></div>`).join('');
+const copy=async(t,b)=>{try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){b.textContent='Select and copy by hand'}};
+$('scripts').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)copy(SC[b.dataset.c],b)});
+
+// plan
+const v=k=>(S[k]||'').trim()||'(not filled in yet)';const lst=k=>(S.m[k]||[]).join(', ')||'(not picked yet)';
+function plan(){$('plan').textContent=`MY STILL HERE PLAN
+
+My warning signs: ${lst('warn')}
+My triggers: ${lst('trig')}
+Things I can do on my own: ${v('m1')}
+My daily anchors: ${v('b1')}
+Places that ground me: ${v('m2')}
+People I can call: ${v('o1')}
+Someone who will pray with me: ${v('o2')}
+Someone who will get me to help: ${v('o3')}
+My doctor or counselor: ${v('m3')}
+Making my space safer: ${v('m4')}
+My reason to keep going: ${v('m5')}
+
+Crisis (U.S.): call or text 988, any time. Emergency: 911.`}
+document.querySelectorAll('#mods textarea,#mods input').forEach(el=>el.addEventListener('input',()=>{if(S.cur===8)plan()}));
+$('copyplan').addEventListener('click',e=>copy($('plan').textContent,$('cp')));
+
+// quiz
+const QZ=[['When life gets heavy, I usually...',['Take care of everyone else first','Replay it over and over in my head','Go quiet and push through alone','Start over and try something new']],
+ ['The thing I need most right now is...',['Rest','Clarity','Someone to talk to','Direction']],
+ ['People would describe me as...',['The dependable one','The deep thinker','The strong one','The comeback girl']],
+ ['My hardest habit to break is...',['Saying yes when I mean no','Overthinking','Hiding how I feel','Rushing ahead before I heal']],
+ ['I want this season to teach me...',['That I matter too','How to quiet my mind','That I don\'t have to do it alone','That I can rebuild']]];
+const TY=[['The Carrier','You hold everyone up, and you\'ve gotten used to running on empty. This season is God inviting you to put some of it down. Your next step: protect one hour a day that belongs to you, and practice one honest "no" this week.'],
+ ['The Overthinker','Your mind is brilliant, and it doesn\'t know when to clock out. This season is about trading replay for rest. Your next step: use the Thoughts on Trial page every time a loop starts, and play a calming game before bed instead of scrolling.'],
+ ['The Quiet Fighter','You\'ve survived so much without anyone knowing. You don\'t have to keep proving you can do it alone. Your next step: send one of the reach-out texts in Module 8 this week, and look into talking with a counselor.'],
+ ['The Rebuilder','You\'re ready for your next chapter, sometimes before your heart is. This season is about healing as you build. Your next step: keep your three daily anchors for 30 days, and start Healed, Not Hardened to finish what this season opened.']];
+const drawQ=()=>{$('quiz').innerHTML=QZ.map(([q,o],i)=>`<div class="q"><label>${i+1}. ${q}</label><div class="chips" data-q="${i}">${o.map((x,j)=>`<button aria-pressed="${S.q[i]===j}" data-j="${j}">${x}</button>`).join('')}</div></div>`).join('');
+  const n=Object.keys(S.q).length;if(n<5){$('result').innerHTML=`<p style="color:var(--soft)">${n} of 5 answered</p>`;return}
+  const c=[0,0,0,0];Object.values(S.q).forEach(j=>c[j]++);const t=TY[c.indexOf(Math.max(...c))];
+  $('result').innerHTML=`<div class="res"><p style="margin:0;color:var(--gold);font-size:13px">Your season type</p><h3>${t[0]}</h3><p style="max-width:34em;margin:0 auto 14px">${t[1]}</p>
+    <a class="cta" href="https://godsaccess.com/collections/gods-access-academy">Continue with God's Access Academy</a><a class="cta o" href="https://renew.godsaccess.com">Play the Renew games</a></div>`;};
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;S.q[b.closest('[data-q]').dataset.q]=+b.dataset.j;save();drawQ()});
+drawQ();
+show(S.cur||0);
+}
+</script>
+</body>
+</html>
