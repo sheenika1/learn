@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Unbothered Workbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Great+Vibes&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a calm, loving big sister who has been tried too. Royal, warm, never preachy.
+IDEA: a luxe bound workbook with a dove in the crest: peace that people can't take.
+PICTURE: the workbook itself; a gold heart with a dove in the plum header.
+COLOUR and TYPE: Royal Plum ground, Pearl pages, Champagne Gold rules, Signature Pink for action; Playfair + Great Vibes + Manrope.
+LAYOUT: plum header band, sticky tab row, one calm column of cards and drop-downs.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#F3E9DC,#1a0e16);--card:light-dark(#fffaf3,#26151f);--ink:light-dark(#171416,#f3e9dc);
+--soft:light-dark(#5e4b55,#cbbac2);--line:light-dark(#e2d0bd,#3f2836);--plum:#321827;--gold:#C8A24E;
+--goldt:light-dark(#8a6a22,#d9b866);--pink:light-dark(#c4246f,#ff6aab);--pinkbg:light-dark(#fde6f1,#3a1a2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+.hero{background:var(--plum);color:#F3E9DC;padding:clamp(26px,4vw,52px) max(5vw,16px) 26px;border-bottom:2px solid var(--gold)}
+.hero-in{max-width:880px;margin:auto;display:flex;gap:22px;align-items:center}
+.hero svg{flex:none;width:clamp(70px,14vw,110px);height:auto}
+.hero small{color:var(--gold);font-weight:700;font-size:13px;display:block}
+.chip{display:inline-block;margin-top:6px;padding:2px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-size:12px;font-weight:700;white-space:nowrap}
+.hero h1{font-size:clamp(38px,7vw,54px);margin:4px 0 2px}
+.script{font-family:"Great Vibes",cursive;color:#ff7bb8;font-size:clamp(24px,4vw,32px);line-height:1.35;padding-bottom:2px}
+.prog{max-width:880px;margin:16px auto 0;font-size:13px;color:#e8d9cc}
+.bar{height:8px;background:#ffffff22;border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#E83D91);width:0;transition:width .5s}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:880px;margin:auto;padding:10px max(3vw,12px)}
+.tabs button{flex:none;min-height:44px;white-space:nowrap;padding:8px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:600 14px Manrope,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--plum);color:#F3E9DC;border-color:var(--gold)}
+.tabs button .ok{color:var(--gold)}
+main{max-width:880px;margin:auto;padding:22px max(4vw,14px) 60px}
+section{display:none}section.on{display:block}
+section>h2{font-size:clamp(30px,5vw,40px);margin-bottom:6px}
+.lead{color:var(--soft);font-size:17px;max-width:66ch;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.verse{border-left:3px solid var(--gold);padding:10px 16px;background:var(--pinkbg);border-radius:0 12px 12px 0;margin:12px 0;font-family:"Playfair Display",serif;font-style:italic;font-size:17px}
+.verse b{display:block;font:700 13px Manrope,sans-serif;font-style:normal;color:var(--goldt);margin-top:4px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow:hidden}
+details[open]{border-color:var(--gold)}
+summary{list-style:none;cursor:pointer;padding:16px 50px 16px 18px;position:relative;min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:18px;top:12px;font-size:26px;color:var(--goldt);transition:transform .2s}
+details[open]>summary::after{transform:rotate(45deg)}
+summary h3{font-size:20px}summary span{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.dbody{padding:0 18px 18px}
+label.q{display:block;font-weight:700;margin:16px 0 6px}
+label.q em{display:block;font-weight:400;font-style:normal;color:var(--soft);font-size:14px}
+textarea,input[type=text],input[type=date],select{width:100%;font:16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+textarea{min-height:92px;resize:vertical}
+textarea:focus,input:focus,select:focus,button:focus-visible{outline:2px solid var(--pink);outline-offset:1px}
+.stmt{padding:12px 0;border-bottom:1px dashed var(--line)}
+.stmt p{margin:0 0 8px;font-weight:500}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}
+.opts button,.btn{min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Manrope,sans-serif;cursor:pointer}
+.opts button.sel{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn.main{background:var(--plum);color:#F3E9DC;border-color:var(--gold)}
+.res{display:grid;gap:10px;margin-top:10px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.row .t{height:12px;background:var(--line);border-radius:9px;overflow:hidden}.row .t i{display:block;height:100%;background:var(--gold)}
+.row.top .t i{background:var(--pink)}.row b{text-align:right}
+.callout{background:var(--plum);color:#F3E9DC;border-radius:16px;padding:18px;margin:16px 0;border:1px solid var(--gold)}
+.callout h3{color:#ff8cc2;font-size:24px;margin-bottom:6px}
+.callout .btn{background:transparent;color:#F3E9DC;border-color:var(--gold)}
+.act{display:flex;gap:12px;align-items:flex-start;background:var(--pinkbg);border-radius:12px;padding:12px 14px;margin-top:16px}
+.act input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--pink)}
+.act strong{color:var(--pink)}
+.verdict{font-family:"Playfair Display",serif;font-size:28px}
+.log li{margin:6px 0}
+.day{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.day .n{font-family:"Playfair Display",serif;font-size:30px;color:var(--goldt);line-height:1;min-width:1.2em}
+.bp{background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:22px}
+.bp h3{font-size:26px;text-align:center}.bp .script{text-align:center;color:var(--pink)}
+.bp dl{margin:16px 0 0}.bp dt{font-weight:700;color:var(--goldt);font-size:13px;margin-top:12px}.bp dd{margin:2px 0 0;white-space:pre-wrap}
+.note{font-size:13px;color:var(--soft)}
+a{color:var(--pink);overflow-wrap:anywhere}
+.still{display:grid;gap:10px;margin:8px 0}
+.still .s{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.still .L{font:700 34px/1 "Playfair Display",serif;color:var(--pink);text-align:center}
+.still h3{font-size:20px}.still p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.pills button{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 13px Manrope,sans-serif;cursor:pointer}
+.pills button.sel{background:var(--plum);color:#F3E9DC;border-color:var(--gold)}
+.script-card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--bg)}
+.script-card b{display:block;font-size:12px;color:var(--goldt);letter-spacing:.04em;text-transform:uppercase}
+.script-card p{margin:4px 0 8px;font-family:"Playfair Display",serif;font-size:18px}
+.script-card .btn{min-height:36px;font-size:13px;padding:4px 12px}
+.disc{font-size:13px;color:var(--soft);border-top:1px solid var(--line);margin-top:30px;padding-top:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){nav{position:static}.tabs button{padding:8px 11px;font-size:13px}.opts button{font-size:13px;padding:8px 4px}.hero-in{gap:14px}.row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 2.6em}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="hero-in">
+  <svg viewBox="0 0 100 110" aria-hidden="true">
+   <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d58a"/><stop offset=".5" stop-color="#C8A24E"/><stop offset="1" stop-color="#8a6a22"/></linearGradient></defs>
+   <path d="M50 102C20 80 4 62 4 38 4 20 17 8 32 8c8 0 14 4 18 10 4-6 10-10 18-10 15 0 28 12 28 30 0 24-16 42-46 64z" fill="none" stroke="url(#g)" stroke-width="5"/>
+   <path d="M28 52c8-2 14 1 18 6 2-9 9-16 20-17-4 4-5 8-4 12 6 0 10 3 12 7-6-2-11-1-15 3-4 5-10 8-17 8l-6 6v-8c-6-3-8-10-8-17z" fill="#E83D91"/>
+   <circle cx="62" cy="46" r="1.8" fill="#fff"/>
+  </svg>
+  <div>
+   <small>God's Access Academy</small>
+   <h1>Unbothered</h1>
+   <div class="script">Stay in character when people try you.</div>
+   <span class="chip">Pairs with the free Unbothered game</span>
+  </div>
+ </div>
+ <div class="prog"><span id="pt">0% complete</span><div class="bar"><i id="pb"></i></div></div>
+</header>
+<nav><div class="tabs" role="tablist" id="tabs"></div></nav>
+<main id="main">
+
+<section id="t-start">
+ <h2>Your peace is not up for grabs.</h2>
+ <p class="lead">Somebody is always going to try you: a rude coworker, a messy friend, an ex who knows your buttons, family who remembers who you used to be. Unbothered doesn't mean you don't feel it. It means you decide what happens next, not them.</p>
+ <div class="verse">Great peace have they which love thy law: and nothing shall offend them.<b>Psalm 119:165 (KJV)</b></div>
+ <div class="card">
+  <h3 style="font-size:22px">How to use this workbook</h3>
+  <ol>
+   <li><strong>Take the Trigger Test.</strong> 18 honest statements show what gets under your skin the most.</li>
+   <li><strong>Open your Breakthrough.</strong> Start with your top trigger, then your second.</li>
+   <li><strong>Learn the STILL pause</strong> and walk one real moment through it.</li>
+   <li><strong>Build your Scripts</strong> so you already know what to say before it happens.</li>
+   <li><strong>Use Worth It?</strong> any time you're deciding whether to respond.</li>
+   <li><strong>Finish the 14-Day Unbothered Challenge,</strong> then print your Peace Plan.</li>
+  </ol>
+  <p class="note">Your answers save automatically in this browser on this device. To keep a copy, use the Copy button on the Peace Plan tab.</p>
+ </div>
+ <div class="card">
+  <h3 style="font-size:22px">My commitment</h3>
+  <label class="q">My name<input type="text" data-k="name" placeholder="Your first name"></label>
+  <label class="q">The last time someone took me out of character<em>What happened, and what did you do? No judgment here.</em><textarea data-k="last" placeholder="Who, where, what they said, what I said back..."></textarea></label>
+  <label class="q">How I want to handle moments like that from now on<textarea data-k="want" placeholder="Calm, clear, and still myself..."></textarea></label>
+  <label class="act"><input type="checkbox" data-k="covenant"><span><strong>I'm protecting my peace.</strong> I'll be honest about what triggers me, I'll practice instead of just reading, and I'll give myself grace when I slip.</span></label>
+ </div>
+ <button class="btn main" data-go="diag">Take the Trigger Test →</button>
+</section>
+
+<section id="t-diag">
+ <h2>The Trigger Test</h2>
+ <p class="lead">Rate each statement by how true it feels <em>right now</em>. There are 18 statements and 6 trigger types. Most women have one main trigger and one that feeds it.</p>
+ <div class="card" id="stmts"></div>
+ <div class="card"><h3 style="font-size:22px">Your results</h3><p class="note" id="diagnote">Answer all 18 to see your full results.</p><div class="res" id="res"></div><div id="topbox"></div></div>
+</section>
+
+<section id="t-break">
+ <h2>Breakthroughs</h2>
+ <p class="lead">Each trigger has the same parts: what it sounds like in your head, what God says about it, someone in Scripture who faced it, deep questions, an exercise, and one action for the next 24 hours. Start with your top result.</p>
+ <div id="blocks"></div>
+</section>
+
+<section id="t-still">
+ <h2>The STILL Pause</h2>
+ <p class="lead">The moment between feeling it and reacting is where your peace is won or lost. STILL gives you five steps for that moment. Learn them here, then walk one real moment through.</p>
+ <div class="verse">Wherefore, my beloved brethren, let every man be swift to hear, slow to speak, slow to wrath.<b>James 1:19 (KJV)</b></div>
+ <div class="still" id="stillsteps"></div>
+ <div class="card">
+  <h3 style="font-size:22px">Walk a real moment through STILL</h3>
+  <p class="note">Pick a moment from this week, or one you know is coming.</p>
+  <label class="q">The moment<em>Who, where and what they said or did</em><textarea data-k="st_m"></textarea></label>
+  <label class="q">S · What I'd normally say or do right away<textarea data-k="st_s"></textarea></label>
+  <label class="q">T · Where I feel it in my body<em>Jaw, chest, stomach, hands, face getting hot...</em><input type="text" data-k="st_t"></label>
+  <label class="q">I · What I'm really feeling under the anger<em>Disrespected, unseen, embarrassed, scared, tired...</em><input type="text" data-k="st_i"></label>
+  <label class="q">L · My one-sentence prayer<textarea data-k="st_l" placeholder="Lord, help me..."></textarea></label>
+  <label class="q">L · What I'll say or do instead<textarea data-k="st_l2"></textarea></label>
+ </div>
+ <div class="card">
+  <h3 style="font-size:22px">My body's warning signs</h3>
+  <p class="note">Tap every sign you notice right before you lose your cool. Catching it early is half the battle.</p>
+  <div class="pills" id="signs"></div>
+ </div>
+</section>
+
+<section id="t-scripts">
+ <h2>Your Scripts</h2>
+ <p class="lead">When you're triggered, your mind goes blank or goes too far. Pick a situation and get three calm ways to answer. Save the ones that sound like you, then make them your own.</p>
+ <div class="verse">A soft answer turneth away wrath: but grievous words stir up anger.<b>Proverbs 15:1 (KJV)</b></div>
+ <div class="card">
+  <label class="q">The situation</label>
+  <div class="pills" id="sits"></div>
+  <div id="scriptout"></div>
+ </div>
+ <div class="card">
+  <h3 style="font-size:22px">My saved scripts</h3>
+  <ul class="log" id="saved"><li class="note">Tap "Save" on any script above.</li></ul>
+  <label class="q">My own go-to line<em>The sentence you'll use when you don't know what else to say</em><input type="text" data-k="myline" placeholder="I'm not going to do this with you right now."></label>
+ </div>
+</section>
+
+<section id="t-worth">
+ <h2>Is It Worth It?</h2>
+ <p class="lead">Not everything deserves your response. Type in what happened, answer 5 questions, and get a verdict: respond, wait, or let it go.</p>
+ <div class="verse">The discretion of a man deferreth his anger; and it is his glory to pass over a transgression.<b>Proverbs 19:11 (KJV)</b></div>
+ <div class="card">
+  <label class="q">What happened<input type="text" id="wdec" placeholder="e.g. My sister made a comment about my relationship in front of everyone"></label>
+  <div id="wqs"></div>
+  <div id="wout" style="margin-top:14px"></div>
+  <button class="btn main" id="wsave" style="margin-top:12px">Save to my peace log</button>
+ </div>
+ <div class="card"><h3 style="font-size:22px">My peace log</h3><ul class="log" id="wlog"><li class="note">Nothing saved yet.</li></ul></div>
+</section>
+
+<section id="t-days">
+ <h2>14-Day Unbothered Challenge</h2>
+ <p class="lead">Peace is a practice. One small assignment a day for two weeks. Check it off and write what happened, including the times you slipped.</p>
+ <label class="q">My start date<input type="date" data-k="start"></label>
+ <div id="days"></div>
+</section>
+
+<section id="t-plan">
+ <h2>My Peace Plan</h2>
+ <p class="lead">Fill in the last few lines. Everything else comes from your answers. Screenshot it or copy it, and keep it where you'll see it before the hard conversations.</p>
+ <div class="card">
+  <label class="q">The people or places I need my plan for most<textarea data-k="who"></textarea></label>
+  <label class="q">What I'll do when I feel the first warning sign<textarea data-k="first"></textarea></label>
+  <label class="q">Who I'll call or text when I need to vent safely<input type="text" data-k="safe"></label>
+  <label class="q">The verse I'm standing on<input type="text" data-k="stand"></label>
+ </div>
+ <div class="bp" id="bp"></div>
+ <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+  <button class="btn main" id="copy">Copy my Peace Plan</button>
+  <button class="btn" id="reset">Clear all my answers</button>
+ </p>
+ <p class="note" id="copymsg"></p>
+ <div class="callout">
+  <h3>Ready to go deeper?</h3>
+  <p>Some triggers keep coming back because the wound underneath hasn't closed yet. <strong>Healed, Not Hardened</strong> walks you through healing what keeps getting pressed, without building walls around your heart.</p>
+  <p><a class="btn main" href="https://godsaccess.com/products/healed-not-hardened" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;background:#E83D91;border-color:#E83D91;color:#fff">Get Healed, Not Hardened</a></p>
+  <p class="note" style="color:#e8d9cc">Want to practice? Play the free <a href="https://unbothered.godsaccess.com" target="_blank" rel="noopener" style="color:#ff8cc2">Unbothered game</a>.</p>
+ </div>
+</section>
+
+<p class="disc">Unbothered is faith-based personal growth, not therapy or counseling. If someone is threatening, abusing or controlling you, your safety comes first. Reach out to a trusted person, a counselor or local emergency services.</p>
+</main>
+
+<script>
+{
+const B=[
+{id:"disr",name:"Disrespect",short:"Disrespect",
+ says:["When someone talks down to me, I want to put them in their place right then.","Tone, eye rolls and smart comments get to me fast.","I replay rude moments for hours or days afterward."],
+ sounds:"\"Oh, she's not about to talk to me like that.\"",
+ v:"And David said to Abishai, and to all his servants, Behold, my son, which came forth of my bowels, seeketh my life: how much more now may this Benjamite do it? let him alone, and let him curse; for the LORD hath bidden him.",ref:"2 Samuel 16:11",
+ story:"As King David fled Jerusalem, a man named Shimei walked alongside him throwing stones and cursing him to his face. David's men offered to take his head. David said, \"Let him alone.\" He was a king with every right to respond, and he chose not to, because he trusted God with the outcome. Later, Shimei came back and begged for mercy.",
+ truth:"Their disrespect says something about them. Your response says something about you.",
+ qs:["Whose respect am I trying to win when I snap back?","When did I learn that letting something slide meant I was weak?","What would a queen who already knows her worth do in that moment?"],
+ ex:{t:"Respect from the inside out",f:["The comment or tone that gets me every time","What I'm afraid it says about me","What God says about me instead (find a verse)","How I'd respond if I didn't need their respect to feel worthy"]},
+ act:"The next time someone is rude, answer in one calm sentence or say nothing at all. Notice that you're still standing afterward."},
+{id:"lied",name:"Being Lied About",short:"Lied about",
+ says:["When someone tells my story wrong, I feel like I have to set the record straight.","I can't rest when people believe something untrue about me.","I've lost my peace defending myself to people who already decided."],
+ sounds:"\"That's not what happened, and everybody needs to know it.\"",
+ v:"No weapon that is formed against thee shall prosper; and every tongue that shall rise against thee in judgment thou shalt condemn.",ref:"Isaiah 54:17",
+ story:"When Jesus stood before Pilate surrounded by false accusations, \"he answered him to never a word; insomuch that the governor marvelled greatly\" (Matthew 27:14). Jesus wasn't weak. He knew the truth didn't need His panic to stay true. Your reputation is held by God, not by the group chat.",
+ truth:"The truth doesn't need your anxiety to stay true.",
+ qs:["Who am I really trying to convince?","What's the difference between correcting a lie and chasing one?","If they never find out the truth, what would I still have?"],
+ ex:{t:"Let God hold the record",f:["What's being said about me","Who actually needs the truth (usually far fewer people than I think)","The one calm sentence I'll say if anyone asks","What I'm handing over to God to defend"]},
+ act:"Don't post, subtweet or explain yourself for 24 hours. If someone who matters asks, use your one calm sentence."},
+{id:"unseen",name:"Being Ignored or Overlooked",short:"Overlooked",
+ says:["Being left out, ignored or forgotten hurts me more than I admit.","I get quietly bitter when other people get credit I earned.","When someone doesn't text back, my mind runs with it."],
+ sounds:"\"Nobody ever thinks about me.\"",
+ v:"And her adversary also provoked her sore, for to make her fret, because the LORD had shut up her womb.",ref:"1 Samuel 1:6",
+ story:"Year after year, Hannah was provoked by Peninnah and misunderstood by the people closest to her. Even the priest thought she was drunk while she prayed. Hannah didn't fight Peninnah. She took her pain to God, and God answered her. Being overlooked by people is never the same as being overlooked by Him.",
+ truth:"You were never invisible to God.",
+ qs:["Whose attention am I still waiting on?","What story do I tell myself when I'm left out?","Where have I been pouring out to people who don't pour back?"],
+ ex:{t:"Seen by God",f:["The moment I felt most overlooked recently","The story my mind told me about it","A time God clearly saw me and showed up","How I'll take this to God before I take it out on anyone"]},
+ act:"Write a short prayer about the person or moment that made you feel unseen, and pray it out loud before you respond to anyone."},
+{id:"bait",name:"Drama and Bait",short:"Drama",
+ says:["When people bring me gossip or drama, I usually get pulled in.","I find myself replying to things I promised myself I'd ignore.","Certain people know exactly how to bait me, and it works."],
+ sounds:"\"I wasn't going to say anything, but...\"",
+ v:"Where no wood is, there the fire goeth out: so where there is no talebearer, the strife ceaseth.",ref:"Proverbs 26:20",
+ story:"The Pharisees sent people to trap Jesus with a loaded question about taxes, hoping any answer would get Him in trouble (Matthew 22:15-22). He saw the bait, gave one wise answer, and walked away untouched: \"Render therefore unto Caesar the things which are Caesar's; and unto God the things that are God's.\" Not every question deserves the answer they want.",
+ truth:"If you don't bring the wood, the fire goes out.",
+ qs:["Who brings me drama, and what do they get out of my reaction?","What do I get out of being in the know?","What's my exit line when the conversation turns messy?"],
+ ex:{t:"Take the wood away",f:["The people or places that bring me the most drama","The bait that works on me every time","My exit line (\"I'm going to stay out of that one\")","What I'll do with the energy I save"]},
+ act:"Mute, leave or politely exit one conversation, chat or page that keeps bringing you drama."},
+{id:"fam",name:"Family and Old Buttons",short:"Family",
+ says:["The people who've known me longest can set me off the fastest.","Around family, I turn back into who I used to be.","Certain people bring up my past to put me back in my place."],
+ sounds:"\"They always do this. Every single time.\"",
+ v:"What have I now done? Is there not a cause? And he turned from him toward another.",ref:"1 Samuel 17:29-30",
+ story:"Right before David faced Goliath, his oldest brother Eliab insulted him in front of everyone, calling him prideful and asking who was watching his few sheep. David answered once, then \"turned from him toward another.\" He didn't let his brother's old view of him pull him off his assignment. A giant was waiting.",
+ truth:"You can love them and still not go back to who you were with them.",
+ qs:["Who in my family still sees the old me?","What topic or phrase pulls me back into that old role?","What does the person God is making me into do differently around them?"],
+ ex:{t:"Turn toward another",f:["The family member who knows my buttons","The button they press, in their exact words","How the old me reacts","How the new me will answer, then turn away"]},
+ act:"Before your next family visit or call, decide one topic you won't engage in and one way you'll exit if it comes up."},
+{id:"unfair",name:"Unfairness and Control",short:"Unfairness",
+ says:["Unfair treatment at work or home makes my blood boil.","When someone tries to control me, I push back hard.","I struggle to let things go when I know I'm right."],
+ sounds:"\"It's the principle of the thing.\"",
+ v:"He that is slow to anger is better than the mighty; and he that ruleth his spirit than he that taketh a city.",ref:"Proverbs 16:32",
+ story:"Nabal insulted David's men after they had protected his flocks, and David strapped on his sword to get even. Abigail, Nabal's wife, rode out calmly with gifts and wisdom and stopped him. David told her, \"blessed be thou, which hast kept me this day from coming to shed blood\" (1 Samuel 25:33). Being right didn't make revenge right. Wisdom saved everyone.",
+ truth:"You can be right and still be wise about it.",
+ qs:["Where am I fighting for the principle at the cost of my peace?","What do I actually want here: justice, an apology, or control?","Who could be my Abigail, the calm voice I listen to before I act?"],
+ ex:{t:"Wise, not just right",f:["The unfair situation I keep replaying","What I'd do if I were only trying to be right","What I'll do because I'm trying to be wise","The calm, clear request I can make (who, what, by when)"]},
+ act:"Write down the unfair thing, then wait 24 hours before you act on it. Re-read it tomorrow and decide with a clear head."}
+];
+const STILL=[["S","Stop","Don't answer yet. Close your mouth, put the phone down, or step away. Nothing has to happen in the next 10 seconds."],
+ ["T","Take a breath","Breathe in for 4 counts and out for 6, three times. A longer breath out tells your body you're safe."],
+ ["I","Identify it","Name the feeling under the anger: disrespected, unseen, embarrassed, scared, tired. Name what triggered it."],
+ ["L","Lift it up","Give it to God in one sentence: \"Lord, help me answer this the way You would.\""],
+ ["L","Lead with peace","Choose the response you'll be proud of tomorrow: a calm sentence, a boundary, a later conversation, or silence."]];
+const SIGNS=["Hot face","Tight jaw","Racing heart","Clenched fists","Tight chest","Shaky voice","Rolling eyes","Fast typing","Tears coming","Getting loud","Going quiet","Overthinking"];
+const SITS={
+ rude:["Someone is rude to me",[["Calm and clear","I'm open to talking about this, but not in that tone."],["Short exit","I'm going to step away for a minute."],["Come back later","Let's pick this up when we can both talk respectfully."]]],
+ lie:["Someone is spreading something untrue",[["Calm and clear","That's not what happened, but I'm not going to argue about it."],["Short exit","I'll let my life speak for me."],["To the source","I heard you said something about me. If you have a problem with me, I'd rather you come to me."]]],
+ left:["I was left out or ignored",[["Honest","I felt left out the other day. Can we talk about it?"],["Release","I'm going to give them grace and give it to God."],["Boundary","I'll keep showing up for people who show up for me too."]]],
+ drama:["Someone is bringing me drama",[["Kind exit","I'm going to stay out of that one."],["Redirect","I'd rather not talk about her when she's not here. What's going on with you?"],["Firm","I'm not in that conversation anymore."]]],
+ fam:["Family is pressing my buttons",[["Warm boundary","I love you, and I'm not going to talk about that today."],["Change the subject","Anyway, tell me about..."],["Leave in peace","I'm going to head out now. I love you all."]]],
+ unfair:["I'm being treated unfairly",[["Clear request","I'd like this to change. Can we talk about how to make it fair?"],["Pause","Let me think about it and get back to you tomorrow."],["Put it in writing","I'll follow up by email so we're both clear on what was agreed."]]],
+ text:["A message is trying to start something",[["Delay","I'll get back to you when I've had time to think."],["Calm reply","I see things differently, and that's okay."],["No reply","(Read it, close it, and pray before you decide whether to answer at all.)"]]]};
+const WQ=["Will this matter to me a week from now?","Is this person someone whose relationship I want to keep?","Can I respond without disrespecting myself or them?","Have I calmed down enough to say it clearly?","Will responding bring peace, not just a win?"];
+const DAYS=[
+ ["Notice it","Write down every moment you feel irritated today. Don't fix anything; just notice."],
+ ["Name it","Name your top trigger out loud and read its Breakthrough."],
+ ["Breathe","Practice 4-in, 6-out breathing three times today, even when you're calm."],
+ ["Pause once","Use the STILL pause in one real moment, even a small one."],
+ ["Unfollow the fire","Mute or leave one page, chat or conversation that keeps you heated."],
+ ["Soft answer","Answer one annoying moment with a soft, calm sentence."],
+ ["Rest","Rest and worship. Thank God for every time you held your peace this week."],
+ ["Script it","Save two scripts that sound like you and say them out loud."],
+ ["Let one go","Pick something small you've been holding on to and let it go on purpose."],
+ ["Wait 24 hours","Something bothered you? Wait a full day before you respond."],
+ ["Guard the button","Decide one topic you won't engage in with the person who knows your buttons."],
+ ["Bless them","Pray for someone who irritated you. Yes, really."],
+ ["Speak up calmly","Say one honest thing you'd normally swallow, calmly and kindly."],
+ ["Celebrate","Look back at 14 days. Write the moment you're proudest of."]
+];
+const TABS=[["start","Welcome"],["diag","Trigger Test"],["break","Breakthroughs"],["still","STILL"],["scripts","Scripts"],["worth","Worth It?"],["days","14 Days"],["plan","Peace Plan"]];
+
+let S={};try{S=JSON.parse(localStorage.getItem("unbothered")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("unbothered",JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=id=>document.getElementById(id);
+const ta=(k,label,em)=>`<label class="q">${label}${em?`<em>${em}</em>`:""}<textarea data-k="${k}"></textarea></label>`;
+const N=B.length*3;
+
+/* test */
+const order=[];for(let i=0;i<3;i++)B.forEach((b,j)=>order.push([j,i]));
+const LV=["Not me","A little","Often","That's me"];
+$("stmts").innerHTML=order.map(([j,i],n)=>`<div class="stmt"><p>${n+1}. ${B[j].says[i]}</p><div class="opts">${LV.map((l,v)=>`<button data-d="d_${B[j].id}_${i}" data-v="${v}">${l}</button>`).join("")}</div></div>`).join("");
+
+/* breakthroughs */
+$("blocks").innerHTML=B.map(b=>`<details id="b-${b.id}"><summary><h3>${b.name}</h3><span>${b.sounds}</span></summary><div class="dbody">
+<div class="verse">${b.v}<b>${b.ref} (KJV)</b></div>
+<p>${b.story}</p><p><strong style="color:var(--pink)">Truth:</strong> ${b.truth}</p>
+<h3 style="font-size:19px;margin-top:18px">Go deeper</h3>${b.qs.map((q,i)=>ta(`${b.id}_q${i}`,q)).join("")}
+<h3 style="font-size:19px;margin-top:22px">Exercise: ${b.ex.t}</h3>${b.ex.f.map((q,i)=>ta(`${b.id}_e${i}`,q)).join("")}
+<label class="act"><input type="checkbox" data-k="${b.id}_done"><span><strong>Next 24 hours:</strong> ${b.act}</span></label>
+</div></details>`).join("");
+
+/* still */
+$("stillsteps").innerHTML=STILL.map(([l,t,d])=>`<div class="s"><div class="L">${l}</div><div><h3>${t}</h3><p>${d}</p></div></div>`).join("");
+$("signs").innerHTML=SIGNS.map(s=>`<button data-sign="${s}">${s}</button>`).join("");
+
+/* scripts */
+$("sits").innerHTML=Object.entries(SITS).map(([k,[n]])=>`<button data-sit="${k}">${n}</button>`).join("");
+function scripts(){const k=S._sit;document.querySelectorAll("[data-sit]").forEach(b=>b.classList.toggle("sel",b.dataset.sit==k));
+ if(!k){$("scriptout").innerHTML='<p class="note">Pick a situation to see three ways to answer.</p>';return}
+ $("scriptout").innerHTML=SITS[k][1].map(([t,s],i)=>`<div class="script-card"><b>${t}</b><p>${esc(s)}</p><button class="btn" data-savescript="${k}|${i}">Save</button></div>`).join("")}
+function saved(){const L=S.saved||[];$("saved").innerHTML=L.length?L.map((s,i)=>`<li>${esc(s)} <button class="btn" style="min-height:30px;font-size:12px;padding:2px 10px" data-unsave="${i}">Remove</button></li>`).join(""):'<li class="note">Tap "Save" on any script above.</li>'}
+
+/* worth it */
+$("wqs").innerHTML=WQ.map((q,i)=>`<div class="stmt"><p>${i+1}. ${q}</p><div class="opts">${["Yes","Not sure","No"].map((l,v)=>`<button data-w="${i}" data-v="${2-v}">${l}</button>`).join("")}</div></div>`).join("");
+let W={};
+
+/* days */
+$("days").innerHTML=DAYS.map(([t,a],i)=>`<details><summary><div class="day"><span class="n">${i+1}</span><div><h3>${t}</h3><span>${a}</span></div></div></summary><div class="dbody">
+<label class="act"><input type="checkbox" data-k="day${i}"><span><strong>Done.</strong> ${a}</span></label>
+${ta(`day${i}_n`,"What happened? Where did I hold my peace, and where did I slip?")}</div></details>`).join("");
+
+/* tabs */
+$("tabs").innerHTML=TABS.map(([id,n])=>`<button role="tab" data-tab="${id}" id="tab-${id}">${n}</button>`).join("");
+const show=id=>{document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id=="t-"+id));
+ document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab==id));
+ S._tab=id;save();if(id=="plan")plan();window.scrollTo({top:0})};
+
+/* hydrate */
+document.querySelectorAll("[data-k]").forEach(el=>{const k=el.dataset.k;if(el.type=="checkbox")el.checked=!!S[k];else el.value=S[k]||""});
+document.querySelectorAll("[data-d]").forEach(b=>b.classList.toggle("sel",S[b.dataset.d]==+b.dataset.v));
+const signsSel=()=>{const L=S.signs||[];document.querySelectorAll("[data-sign]").forEach(b=>b.classList.toggle("sel",L.includes(b.dataset.sign)))};
+
+/* compute */
+function scores(){return B.map(b=>{let s=0,n=0;for(let i=0;i<3;i++){const v=S[`d_${b.id}_${i}`];if(v!=null){s+=v;n++}}return{b,s,n}})}
+function diag(){const sc=scores(),ans=sc.reduce((a,x)=>a+x.n,0),sorted=[...sc].sort((a,c)=>c.s-a.s);
+ $("diagnote").textContent=ans<N?`${ans} of ${N} answered.`:"Here's what gets under your skin the most:";
+ $("res").innerHTML=sorted.map((x,i)=>`<div class="row ${i==0&&ans?"top":""}"><span>${x.b.short}</span><span class="t"><i style="width:${x.s/9*100}%"></i></span><b>${x.s}/9</b></div>`).join("");
+ if(ans>=N){const [a,c]=sorted;S._top=a.b.id;S._second=c.b.id;
+  $("topbox").innerHTML=`<div class="callout"><h3>Your main trigger: ${a.b.name}</h3><p>${a.b.sounds} The one that feeds it is <strong>${c.b.name}</strong>. Work through both.</p><button class="btn" data-open="${a.b.id}">Open my Breakthrough →</button></div>`}
+ else{$("topbox").innerHTML="";delete S._top;delete S._second}}
+function worth(){const n=Object.keys(W).length;if(n<5){$("wout").innerHTML=`<p class="note">${n} of 5 answered.</p>`;return}
+ const s=Object.values(W).reduce((a,v)=>a+v,0);
+ const [v,m]=s>=9?["Respond, calmly","This one matters, and you're ready. Use one of your scripts and say it once, clearly and kindly."]:s>=6?["Wait 24 hours","Something isn't settled yet. Sleep on it, pray on it, and decide tomorrow with a clear head."]:["Let it go","This isn't worth your peace. Not answering is an answer. Hand it to God and move on with your day."];
+ $("wout").innerHTML=`<div class="callout"><div class="verdict">${v}</div><p>${m}</p></div>`;return v}
+function wlog(){const L=S.wlog||[];$("wlog").innerHTML=L.length?L.map(d=>`<li><strong>${esc(d.v)}:</strong> ${esc(d.d)}</li>`).join(""):'<li class="note">Nothing saved yet.</li>'}
+function progress(){const all=[...document.querySelectorAll("textarea[data-k],input[type=checkbox][data-k]")];
+ const done=all.filter(e=>e.type=="checkbox"?e.checked:e.value.trim()).length+Object.keys(S).filter(k=>k.startsWith("d_")).length;
+ const p=Math.round(done/(all.length+N)*100);$("pb").style.width=p+"%";$("pt").textContent=`${p}% complete`;
+ const sc=scores().reduce((a,x)=>a+x.n,0);
+ const okc={start:!!S.covenant,diag:sc>=N,still:!!(S.st_l2||"").trim(),scripts:(S.saved||[]).length>0,days:DAYS.every((d,i)=>S["day"+i]),plan:!!(S.first||"").trim()};
+ document.querySelectorAll("[data-tab]").forEach(b=>{const n=TABS.find(t=>t[0]==b.dataset.tab)[1];b.innerHTML=okc[b.dataset.tab]?`${n} <span class="ok">✓</span>`:n})}
+function plan(){const g=k=>(S[k]||"").trim();const top=B.find(b=>b.id==S._top),sec=B.find(b=>b.id==S._second);
+ const days=DAYS.filter((d,i)=>S["day"+i]).length;
+ const items=[["What gets under my skin",top?`${top.name}${sec?", fed by "+sec.name:""}`:"Take the Trigger Test to see"],
+ ["The truth I'm holding on to",top?top.truth:""],
+ ["My warning signs",(S.signs||[]).join(", ")],
+ ["Who and where I need this plan for",g("who")],
+ ["When I feel the first sign, I will",g("first")||"Stop. Take a breath. Identify it. Lift it up. Lead with peace."],
+ ["My go-to line",g("myline")],
+ ["My saved scripts",(S.saved||[]).join("\n")],
+ ["Who I'll call to vent safely",g("safe")],
+ ["Verse I'm standing on",g("stand")||(top?`${top.ref}: ${top.v}`:"")],
+ ["Challenge days completed",`${days} of 14`]];
+ $("bp").innerHTML=`<h3>${g("name")?esc(g("name"))+"'s":"My"} Peace Plan</h3><div class="script">Unbothered</div><dl>${items.map(([t,v])=>`<dt>${t}</dt><dd>${v?esc(v):'<span class="note">Not filled in yet</span>'}</dd>`).join("")}</dl>`;
+ return items}
+
+/* events */
+document.addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.type=="checkbox"?e.target.checked:e.target.value;save();progress()});
+let resetArm=0;
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.tab)show(t.dataset.tab);
+ if(t.dataset.go)show(t.dataset.go);
+ if(t.dataset.d){S[t.dataset.d]=+t.dataset.v;save();t.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("sel",b==t));diag();progress()}
+ if(t.dataset.open){show("break");const d=$("b-"+t.dataset.open);d.open=true;setTimeout(()=>d.scrollIntoView({block:"start"}),50)}
+ if(t.dataset.sign){const L=S.signs=S.signs||[];const i=L.indexOf(t.dataset.sign);i<0?L.push(t.dataset.sign):L.splice(i,1);save();signsSel()}
+ if(t.dataset.sit){S._sit=t.dataset.sit;save();scripts()}
+ if(t.dataset.savescript){const [k,i]=t.dataset.savescript.split("|");const s=SITS[k][1][+i][1];const L=S.saved=S.saved||[];if(!L.includes(s))L.push(s);save();saved();progress();t.textContent="Saved ✓"}
+ if(t.dataset.unsave){S.saved.splice(+t.dataset.unsave,1);save();saved();progress()}
+ if(t.dataset.w){W[t.dataset.w]=+t.dataset.v;t.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("sel",b==t));worth()}
+ if(t.id=="wsave"){const v=worth(),d=$("wdec").value.trim();if(!v||!d){$("wout").insertAdjacentHTML("beforeend",'<p class="note">Type what happened and answer all 5 questions first.</p>');return}
+  (S.wlog=S.wlog||[]).unshift({d,v});save();wlog();W={};$("wdec").value="";document.querySelectorAll("[data-w]").forEach(b=>b.classList.remove("sel"));$("wout").innerHTML='<p class="note">Saved to your peace log.</p>'}
+ if(t.id=="copy"){const txt=plan().map(([a,b])=>`${a}:\n${b||"-"}`).join("\n\n");
+  navigator.clipboard.writeText("UNBOTHERED: MY PEACE PLAN\n\n"+txt).then(()=>$("copymsg").textContent="Copied. Paste it into your notes or a document.",()=>$("copymsg").textContent="Copy didn't work here. Take a screenshot of your Peace Plan instead.")}
+ if(t.id=="reset"){if(!resetArm){resetArm=1;t.textContent="Tap again to erase everything";setTimeout(()=>{resetArm=0;t.textContent="Clear all my answers"},4000)}else{S={};save();location.reload()}}
+});
+
+diag();scripts();saved();signsSel();wlog();progress();show(S._tab&&$("t-"+S._tab)?S._tab:"start");
+}
+</script>
+</body>
+</html>
