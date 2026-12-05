@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build Your Brand Game World with Claude · God's Access Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Pinyon+Script&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#321827;--plum2:#4a1d36;--gold:#C8A24E;--gold2:#E9CF8A;--pink:#E83D91;--pink2:#ff6fb3;--pearl:#F3E9DC;--ink:#171416;--cream:#FBF3E6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 16px/1.6 Poppins,system-ui,sans-serif;color:var(--pearl);background:radial-gradient(120% 60% at 50% 0,#5a2340 0,var(--plum) 45%,var(--ink) 100%) fixed;min-height:100vh}
+a{color:var(--pink2)}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:700;line-height:1.15;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 120px}
+.top{position:sticky;top:0;z-index:20;background:rgba(23,20,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(200,162,78,.35)}
+.topin{max-width:860px;margin:0 auto;padding:10px 16px}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brandrow b{font:700 19px 'Cormorant Garamond',serif;color:var(--gold2);letter-spacing:.02em}
+.brandrow small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--pink2)}
+.prog{height:8px;border-radius:9px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold2));transition:width .4s}
+.proglbl{font-size:12px;color:var(--gold2);margin-top:4px}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.steps button{flex:0 0 auto;border:1px solid rgba(200,162,78,.5);background:rgba(255,255,255,.04);color:var(--pearl);border-radius:999px;padding:6px 12px;font:500 13px Poppins,sans-serif;cursor:pointer;white-space:nowrap}
+.steps button.on{background:var(--pink);border-color:var(--gold2);color:#fff}
+.steps button.done:not(.on){border-color:var(--gold2);color:var(--gold2)}
+.hero{text-align:center;padding:26px 8px 10px}
+.hero .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2)}
+.hero h1{font-size:44px;margin:10px 0 4px;background:linear-gradient(180deg,#fff6d8,var(--gold2) 45%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .script{font:400 46px/1 'Pinyon Script',cursive;color:var(--pink2);text-shadow:0 0 18px rgba(232,61,145,.7)}
+.hero p{max-width:600px;margin:14px auto 0;color:#f2dce8}
+.card{background:linear-gradient(180deg,rgba(74,29,54,.75),rgba(30,14,24,.85));border:1.5px solid rgba(200,162,78,.55);border-radius:22px;padding:22px 18px;margin:18px 0;box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 6px rgba(233,207,138,.06)}
+.stephead{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.num{flex:0 0 auto;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 24px 'Cormorant Garamond',serif;color:var(--plum);background:radial-gradient(circle at 35% 30%,#fff3c4,var(--gold2) 55%,var(--gold));box-shadow:0 0 0 4px rgba(232,61,145,.35)}
+.stephead h2{font-size:32px;color:var(--cream)}
+.stephead small{display:block;font:600 11px Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--pink2)}
+.why{font-style:italic;font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold2);margin:8px 0 14px}
+h3{font-size:24px;color:var(--gold2);margin:22px 0 8px}
+p{margin:8px 0}
+ul.clean{padding-left:20px;margin:8px 0}ul.clean li{margin:4px 0}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(200,162,78,.25);margin:8px 0;cursor:pointer}
+.check input{appearance:none;flex:0 0 auto;width:24px;height:24px;border-radius:7px;border:2px solid var(--gold);margin-top:2px;display:grid;place-items:center;cursor:pointer;background:transparent}
+.check input:checked{background:var(--pink);border-color:var(--gold2)}
+.check input:checked::after{content:"✓";color:#fff;font-weight:700;font-size:15px}
+.check.on span{color:#f7c6de}
+label.f{display:block;margin:12px 0 4px;font-weight:600;font-size:14px;color:var(--gold2)}
+label.f small{font-weight:400;color:#d9b9c9}
+input.t,textarea.t,select.t{width:100%;border-radius:12px;border:1.5px solid rgba(200,162,78,.55);background:rgba(0,0,0,.28);color:var(--cream);font:400 15px Poppins,sans-serif;padding:11px 12px;outline:none}
+input.t:focus,textarea.t:focus,select.t:focus{border-color:var(--pink2);box-shadow:0 0 0 3px rgba(232,61,145,.25)}
+textarea.t{min-height:84px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}.hero h1{font-size:36px}.hero .script{font-size:38px}.stephead h2{font-size:27px}}
+.niches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.niche{border:1.5px solid rgba(200,162,78,.45);background:rgba(255,255,255,.04);color:var(--pearl);border-radius:16px;padding:12px;text-align:left;cursor:pointer;font:500 14px/1.3 Poppins,sans-serif;min-height:74px}
+.niche b{display:block;font-size:22px;margin-bottom:4px}
+.niche.on{background:linear-gradient(180deg,#ff5fae,var(--pink));border-color:var(--gold2);color:#fff;box-shadow:0 0 20px rgba(232,61,145,.5)}
+.nichebox{margin-top:14px;padding:16px;border-radius:18px;border:1.5px dashed var(--gold);background:rgba(232,61,145,.08)}
+.nichebox h4{margin:0 0 6px;font:700 24px 'Cormorant Garamond',serif;color:var(--cream)}
+.tag{display:inline-block;border:1px solid var(--gold);border-radius:999px;padding:3px 10px;margin:3px 4px 3px 0;font-size:12.5px;color:var(--gold2)}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.game{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1.5px solid rgba(200,162,78,.4);background:rgba(255,255,255,.04);color:var(--pearl);border-radius:16px;padding:12px;cursor:pointer;font:400 13.5px/1.4 Poppins,sans-serif}
+.game .ic{font-size:26px;line-height:1}
+.game b{display:block;font-size:15px;color:var(--cream)}
+.game.on{border-color:var(--gold2);background:rgba(232,61,145,.22);box-shadow:inset 0 0 0 1px var(--gold2)}
+.game.on b::after{content:"  ✓";color:var(--gold2)}
+.promptwrap{position:relative;margin:12px 0}
+.promptlbl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.promptlbl b{font:600 13px Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--pink2)}
+pre.prompt{white-space:pre-wrap;word-wrap:break-word;margin:0;padding:14px;border-radius:14px;background:#120a10;border:1px solid rgba(233,207,138,.45);color:#f6e7d6;font:400 13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;max-height:420px;overflow:auto}
+pre.prompt .fill{color:var(--pink2);font-weight:600}
+.copy{border:0;border-radius:999px;background:var(--gold2);color:var(--plum);font:600 13px Poppins,sans-serif;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.copy.ok{background:#3bb273;color:#fff}
+.tip,.warn,.faith{border-radius:16px;padding:12px 14px;margin:12px 0;font-size:15px}
+.tip{background:rgba(233,207,138,.1);border-left:4px solid var(--gold2)}
+.warn{background:rgba(232,61,145,.12);border-left:4px solid var(--pink)}
+.faith{text-align:center;font:italic 500 20px/1.4 'Cormorant Garamond',serif;color:var(--cream);border:1px solid rgba(200,162,78,.5)}
+.faith small{display:block;font:600 11px Poppins,sans-serif;letter-spacing:.2em;color:var(--gold2);margin-top:6px;font-style:normal}
+.tip b,.warn b{color:var(--gold2)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:14px 0}
+.flow span{border:1px solid var(--gold);border-radius:12px;padding:8px 12px;background:rgba(0,0,0,.25);font-size:13.5px;text-align:center}
+.flow em{color:var(--pink2);font-style:normal;font-size:20px}
+table.t{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+table.t th,table.t td{border-bottom:1px solid rgba(200,162,78,.25);padding:8px 6px;text-align:left;vertical-align:top}
+table.t th{color:var(--gold2);font-weight:600}
+code.k{background:rgba(0,0,0,.35);border:1px solid rgba(200,162,78,.35);border-radius:6px;padding:1px 6px;font:500 13px ui-monospace,Menlo,Consolas,monospace;color:#ffd6ea}
+.nav{display:flex;gap:10px;margin-top:22px}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;border:0;background:var(--pink);color:#fff;font:600 15px Poppins,sans-serif;letter-spacing:.03em;cursor:pointer;text-decoration:none;box-shadow:0 0 0 3px rgba(200,162,78,.5),0 10px 24px rgba(232,61,145,.35);padding:0 18px}
+.btn.ghost{background:transparent;color:var(--gold2);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
+.tier{border-radius:20px;padding:18px 16px;border:1.5px solid rgba(200,162,78,.55);background:rgba(0,0,0,.25);display:flex;flex-direction:column}
+.tier.hot{border-color:var(--gold2);background:linear-gradient(180deg,rgba(232,61,145,.25),rgba(0,0,0,.3));box-shadow:0 0 30px rgba(232,61,145,.35)}
+.tier .badge{align-self:flex-start;font:600 11px Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;background:var(--gold2);color:var(--plum);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.tier h4{margin:0;font:700 26px 'Cormorant Garamond',serif;color:var(--cream)}
+.tier .price{font:700 38px 'Cormorant Garamond',serif;color:var(--gold2);margin:4px 0}
+.tier .price small{font:400 13px Poppins,sans-serif;color:#d9b9c9}
+.tier ul{padding-left:18px;margin:8px 0 14px;font-size:14px;flex:1}
+.tier .btn{min-height:44px;font-size:14px}
+.summary{display:grid;gap:8px}
+.sumrow{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.04);font-size:14px}
+.sumrow b{color:var(--gold2)}
+.foot{text-align:center;font-size:12.5px;color:#cfa9bd;margin-top:30px}
+.hide{display:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:var(--gold2);color:var(--plum);font-weight:600;padding:10px 18px;border-radius:999px;transition:transform .3s;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.mini{font-size:13px;color:#d9b9c9}
+
+.qp{margin-top:18px;padding:14px;border-radius:18px;border:1.5px dashed rgba(233,207,138,.7);background:rgba(232,61,145,.08)}
+.qp h3{margin-top:0}.qpf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0 12px}
+.result{text-align:left}.rhead{text-align:center;padding:16px;border-radius:20px;background:linear-gradient(160deg,rgba(232,61,145,.35),rgba(50,24,39,.5));border:1.5px solid var(--gold);margin-bottom:12px}
+.rhead small{letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);font-size:11.5px}.rhead h2{margin:6px 0 0}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.rgrid div{border:1px solid rgba(200,162,78,.5);border-radius:14px;padding:10px 12px;background:rgba(0,0,0,.2)}.rgrid b{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.swatches{display:flex;gap:8px;margin:12px 0}.swatches span{width:44px;height:44px;border-radius:50%;border:2px solid #fff}
+.rsteps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}.rsteps button{border:1px solid var(--gold);background:transparent;color:var(--cream);border-radius:999px;padding:6px 11px;font:500 12.5px Poppins,sans-serif;cursor:pointer}.rsteps .ok{background:rgba(62,142,107,.45);border-color:#5fd39b}
+.rbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+body.printmode #stepbar,body.printmode .prog,body.printmode #proglbl,body.printmode .nav,body.printmode .copy,body.printmode .progwrap,body.printmode #toast{display:none!important}
+body.printmode .pstep{break-before:page}
+@media print{.copy,.nav,#stepbar,.rbtns{display:none!important}.pstep{break-before:page}.prompt{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<div class="top"><div class="topin">
+ <div class="brandrow"><b>God's Access Academy</b><small>Game World Workbook</small></div>
+ <div class="prog"><i id="progbar"></i></div>
+ <div class="proglbl" id="proglbl">0% complete</div>
+ <div class="steps" id="stepbar"></div>
+</div></div>
+
+<div class="wrap">
+ <div class="hero" id="hero">
+  <div class="eyebrow">✦ Interactive workbook ✦</div>
+  <h1>Build Your Brand<br>Game World</h1>
+  <div class="script">with Claude</div>
+  <p>Turn your brand into a free, playable world your audience can't stop tapping: games, rewards, your colors, your offers, on your own web address. No coding background needed. Every step, every prompt, every click.</p>
+ </div>
+ <main id="main"></main>
+ <div class="foot">© God's Access Academy · Know Your Worth. Guard Your Access.™<br>Your answers save on this device only.</div>
+</div>
+<div class="toast" id="toast">Copied ✨</div>
+
+<!-- ============ code snippets (kept as plain text) ============ -->
+<script type="text/plain" id="code-iframe"><iframe src="https://play.YOURDOMAIN.com/" title="Play our game" allow="microphone; clipboard-write" style="width:100%;max-width:480px;height:800px;border:0;border-radius:16px;display:block;margin:0 auto;"></iframe>
+<p style="text-align:center;margin-top:12px;"><a href="https://play.YOURDOMAIN.com/" target="_blank">Open full screen / add to your phone ✨</a></p></script>
+<script type="text/plain" id="code-section">{%- assign d = section.settings.desktop_image -%}
+{%- assign m = section.settings.mobile_image -%}
+<a href="{{ section.settings.link | default: '/pages/play' }}" style="display:block;line-height:0">
+  {%- if d != blank -%}
+  <picture>
+    {%- if m != blank -%}<source media="(max-width: 749px)" srcset="{{ m | image_url: width: 1080 }}">{%- endif -%}
+    <img src="{{ d | image_url: width: 2400 }}" alt="Play our game" style="width:100%;height:auto;display:block">
+  </picture>
+  {%- endif -%}
+</a>
+{% schema %}
+{
+  "name": "Game banner",
+  "settings": [
+    { "type": "image_picker", "id": "desktop_image", "label": "Desktop image" },
+    { "type": "image_picker", "id": "mobile_image", "label": "Mobile image" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "presets": [{ "name": "Game banner" }]
+}
+{% endschema %}</script>
+<script type="text/plain" id="code-redirect"><!DOCTYPE html>
+<meta http-equiv="refresh" content="0; url=https://YOURDOMAIN.com/collections/YOUR-COLLECTION">
+<title>Your Brand</title>
+<a href="https://YOURDOMAIN.com/collections/YOUR-COLLECTION">Continue</a></script>
+
+<script>
+(function(){
+/* ---------- storage (safe) ---------- */
+const KEY='ga_gameworld_v1';
+let S={f:{},c:{},niche:'',games:[],step:0};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BOOK='mailto:hello@godsaccess.com?subject=Game%20World%20Build%20Inquiry';
+const DFY=window.GA_DFY||BOOK;
+
+/* ---------- niches ---------- */
+const NICHES={
+ faith:{ic:'👑',n:'Faith & women empowerment',w:'A royal kingdom',g:['Red flag or green flag dart toss','Purpose type reveal quiz','Affirmation mic moment','Word search of worth words'],r:'a free devotional or a free tee',cta:'courses, drop list, devotional'},
+ beauty:{ic:'💅',n:'Beauty, lashes & nails',w:'A glam studio',g:['Match puzzle with your products','Design-a-set studio (nails or lashes)','Appointment rush','Beauty personality reveal'],r:'$10 off a first appointment',cta:'booking link, product shop'},
+ hair:{ic:'💇🏾‍♀️',n:'Hair salon & barber',w:'The chair',g:['Style studio','Which style are you? quiz','Clean-up runner (catch the good products)','Before & after flip cards'],r:'a free add-on service',cta:'booking link'},
+ fitness:{ic:'🏋🏾‍♀️',n:'Fitness & wellness coach',w:'Training camp',g:['Rep rush (tap on the beat)','Healthy swap this-or-that','Daily habit streak spin','Workout personality reveal'],r:'a free week of the program',cta:'program signup, free guide'},
+ boutique:{ic:'🛍️',n:'Boutique & fashion',w:'The boutique',g:['Outfit builder','Drop day rush','Style personality reveal','Would you rather (fashion edition)'],r:'a discount code',cta:'shop, drop list'},
+ kids:{ic:'🧸',n:'Kids brand & educators',w:'Adventure park',g:['Letter hunt word search','Memory flip cards','Counting runner','Color & build studio'],r:'free printable pages for parents',cta:'parents email list, shop'},
+ food:{ic:'🍔',n:'Restaurant & food truck',w:'The kitchen',g:['Order up rush','Build-a-plate studio','Daily spin for a treat','Menu match puzzle'],r:'a free side or drink code',cta:'order online, location page'},
+ realtor:{ic:'🏡',n:'Real estate',w:'Dream home lane',g:['Dream home style quiz','Budget run (dodge the money traps)','Neighborhood trivia','Red flag or green flag (house edition)'],r:'a free home-buying guide',cta:'book a consult, listings'},
+ music:{ic:'🎤',n:'Music artist',w:'The tour',g:['Finish the lyric (your own songs only)','Mic moment karaoke','Stage runner','Lyric word search'],r:'an unreleased snippet',cta:'stream, pre-save, merch'},
+ coach:{ic:'📚',n:'Coach & course creator',w:'The academy',g:['Result reveal quiz that matches a course','Reflection card deck','Would you rather','Flip cards that teach your method'],r:'a free lesson',cta:'courses, discovery call'},
+ church:{ic:'⛪',n:'Church & ministry',w:'The sanctuary',g:['Bible verse word search','Fruit of the Spirit match','Kindness challenge spin','Faith would you rather'],r:'a free devotional',cta:'events, giving, prayer request'},
+ money:{ic:'💰',n:'Tax, credit & money coach',w:'The vault',g:['Budget rush','Money personality reveal','Scam or legit? dart toss','Credit myth flip cards'],r:'a free checklist',cta:'book a call, free guide'},
+ events:{ic:'💍',n:'Weddings & events',w:'The ballroom',g:['Plan-the-day sorter','Wedding style quiz','Would you rather (wedding edition)','Décor design studio'],r:'a free planning checklist',cta:'inquiry form, packages'},
+ author:{ic:'📖',n:'Author & books',w:'The story world',g:['Choose-your-path story chapter','Which character are you? quiz','Quote word search','Plot twist flip cards'],r:'a free bonus chapter',cta:'buy the book, newsletter'},
+ custom:{ic:'✨',n:'Something else',w:'Your own world',g:['Pick from the game menu in Step 4'],r:'your choice',cta:'your offers'}};
+
+/* ---------- game menu ---------- */
+const GAMES=[
+ ['story','📖','Story mode','Players live a day in your world and make choices. Great as the main tap-to-play cover game.'],
+ ['runner','🏃🏾‍♀️','Runner / dodge','Tap left and right to catch the good things and dodge the bad ones (red flags, debt, drama).'],
+ ['match','💎','Match puzzle','Swap tiles to match 3 of your brand icons. Use your own icons and rules, with a hint button so no one gets stuck.'],
+ ['words','🔤','Word search','Find words tied to your message. New words every round.'],
+ ['flip','🃏','Flip & match cards','Flip cards to match a word with its meaning, or a product with its benefit.'],
+ ['wyr','🤔','Would you rather','Fun two-choice questions that show your values and start conversations.'],
+ ['reveal','📜','Personality reveal','A 6–7 question quiz that reveals a "type" and points to the offer that fits it.'],
+ ['dart','🎯','Dart toss / this-or-that','Cards flip on a wall. Throw a dart at the bad ones, keep the good ones (red flags, scams, myths).'],
+ ['spin','🎡','Daily spin','A once-a-day spin for points or a small reward. Brings people back daily.'],
+ ['studio','✨','Design studio','Bling a tee, design nails, build an outfit or plate, then reveal the finished look.'],
+ ['rush','⏱️','Order rush','Beat the clock: match the order, pack it, ship it.'],
+ ['mic','🎙️','Mic moment','Players say an affirmation or lyric out loud. Include a no-mic version.'],
+ ['deck','❦','Reflection deck','Pull a card: a problem, a resource and a next step. Calm and meaningful.'],
+ ['crown','♛','Hidden phrase reveal','Guess letters to uncover a word that becomes a declaration (an original twist on guessing games).']];
+
+/* ---------- fields ---------- */
+const F=(id,label,ph,type,hint)=>({id,label,ph,type:type||'text',hint});
+const val=(id,d)=>{const v=(S.f[id]||'').trim();return v||d};
+
+/* ---------- steps ---------- */
+const STEPS=[
+{t:'Welcome',k:'The vision',why:'"Write the vision, and make it plain upon tables." Habakkuk 2:2',body:()=>`
+ <p>You're about to build what most brands only post about: a <b>free game world</b> where your audience plays, learns your message, earns rewards and walks straight into your offers.</p>
+ <h3>What you'll have at the end</h3>
+ <ul class="clean"><li>A sparkly home screen with your cover, colors and logo</li><li>3–15 original mini-games that teach your message</li><li>Points, daily streaks and rewards that bring people back</li><li>Buttons that lead to your shop, courses, booking or email list</li><li>Shareable story cards with your @handle on them</li><li>An app people can add to their phone's home screen</li><li>Your own address, like <b>play.yourbrand.com</b>, plus a spot on your website</li><li>Promo videos, captions and a launch plan</li></ul>
+ <div class="flow"><span>Pick your niche</span><em>→</em><span>Brand kit</span><em>→</em><span>Pick games</span><em>→</em><span>Build with Claude</span><em>→</em><span>Polish</span><em>→</em><span>Go live</span><em>→</em><span>Launch</span></div>
+ <h3>What you need</h3>
+ <table class="t"><tr><th>Tool</th><th>Why</th><th>Cost</th></tr>
+ <tr><td><b>Claude</b> (claude.ai)</td><td>Designs and builds your games from your words</td><td>Free to start; longer builds go smoother on a paid plan</td></tr>
+ <tr><td><b>GitHub</b> account</td><td>Free hosting for your game (GitHub Pages)</td><td>Free</td></tr>
+ <tr><td>A domain you own</td><td>For play.yourbrand.com</td><td>Optional; about $10–25 a year if you need one</td></tr>
+ <tr><td>Your website (Shopify, Wix, Squarespace…)</td><td>Where your game lives on your site</td><td>Optional</td></tr>
+ <tr><td>Your logo + 3–6 brand photos</td><td>So the world looks like <i>you</i></td><td>What you have</td></tr></table>
+ <div class="tip"><b>Time:</b> most people get a first playable version in one evening and a polished, live world over a weekend. Go at your pace. Your progress saves on this device.</div>
+ <label class="check"><input type="checkbox" data-c="w1"><span>I have a Claude account and I'm ready to build.</span></label>
+ <label class="check"><input type="checkbox" data-c="w2"><span>I'll use a computer for the uploading steps (phone is fine for playing and testing).</span></label>`},
+{t:'Niche',k:'Choose your world',why:'Your game should feel like walking into your brand.',body:()=>`
+ <p>Tap the niche closest to yours. You'll get a world theme, game ideas and a reward idea, and your prompts in Step 5 fill in automatically.</p>
+ <div class="niches">${Object.entries(NICHES).map(([k,n])=>`<button class="niche${S.niche===k?' on':''}" data-n="${k}"><b>${n.ic}</b>${n.n}</button>`).join('')}</div>
+ <div id="nichebox"></div>
+ <label class="f">Name your world <small>(examples: "God's Access World", "Glam Lab", "The Vault")</small></label>
+ <input class="t" data-f="world" placeholder="My Brand World" value="${esc(S.f.world)}">
+ <label class="f">What do you call your points? <small>(keys, gems, crowns, coins, stars…)</small></label>
+ <input class="t" data-f="points" placeholder="keys" value="${esc(S.f.points)}">
+ <label class="check"><input type="checkbox" data-c="n1"><span>I picked my niche and named my world.</span></label>`},
+{t:'Brand kit',k:'Gather your brand kit',why:'Claude can only make it look like you if you tell it who you are.',body:()=>`
+ <div class="grid2">
+ ${[F('brand','Brand name','Your Brand'),F('handle','Social handle','@yourbrand'),F('tagline','Tagline','Know your worth.'),F('domain','Your website','yourbrand.com'),
+   F('colors','Brand colors (with hex codes if you have them)','Hot pink #E83D91, gold #C8A24E, plum #321827'),F('vibe','Fonts / vibe','Luxury, sparkly, royal, feminine')].map(fi=>`<div><label class="f">${fi.label}</label><input class="t" data-f="${fi.id}" placeholder="${esc(fi.ph)}" value="${esc(S.f[fi.id])}"></div>`).join('')}
+ </div>
+ <label class="f">What you sell or offer</label><textarea class="t" data-f="offer" placeholder="Faith-based workbooks for women, rhinestone tees coming soon">${esc(S.f.offer)}</textarea>
+ <label class="f">Who your audience is</label><textarea class="t" data-f="audience" placeholder="Women 25–45 who are healing, building and choosing themselves">${esc(S.f.audience)}</textarea>
+ <h3>Your links (where the game sends people)</h3>
+ <div class="grid2">
+ ${[F('link1','Main offer link','https://yourbrand.com/collections/courses'),F('link2','Email list / drop list link','https://yourbrand.com/pages/list'),F('link3','Booking or shop link (optional)','https://yourbrand.com/pages/book')].map(fi=>`<div><label class="f">${fi.label}</label><input class="t" data-f="${fi.id}" placeholder="${esc(fi.ph)}" value="${esc(S.f[fi.id])}"></div>`).join('')}
+ </div>
+ <h3>Your photo folder</h3>
+ <ul class="clean"><li>Your <b>logo</b> as a PNG (see-through background is best)</li><li><b>3–6 photos</b>: you, your products, your space, or your AI brand face</li><li>Product or design images if you sell physical items</li></ul>
+ <div class="tip"><b>Don't want to show your face?</b> Use an AI "brand face": one consistent woman (or man) you create with an image tool and use across your content. Keep her outfit modest and on-brand, and never base her on a real person.</div>
+ <label class="check"><input type="checkbox" data-c="b1"><span>I filled in my brand details and links.</span></label>
+ <label class="check"><input type="checkbox" data-c="b2"><span>I have my logo and photos in one folder.</span></label>`},
+{t:'Games',k:'Pick your games',why:'Every game should teach your message while they have fun.',body:()=>`
+ <p>Tap 3–6 games to start. You can add more later. Starred ideas for your niche: <span id="nicheIdeas"></span></p>
+ <div class="games">${GAMES.map(([id,ic,n,d])=>`<button class="game${S.games.includes(id)?' on':''}" data-g="${id}"><span class="ic">${ic}</span><span><b>${n}</b>${d}</span></button>`).join('')}</div>
+ <p class="mini" id="gamecount"></p>
+ <h3>Keep it original (this protects you)</h3>
+ <div class="warn"><b>Ideas aren't owned, but names, art and exact rules can be.</b> Don't name your games after famous ones (Tetris, Pac-Man, Candy Crush, "Red Flags"), don't copy their look, characters or sounds, and change the rules so they're your own. Tell Claude: <i>"Make every game original. No copied names, art or exact rules from existing games."</i></div>
+ <ul class="clean"><li>Only use <b>song lyrics you wrote</b>, and Bible verses from public-domain translations like the KJV.</li><li>Kids' games: don't collect children's names, emails or photos. Point the email signup at parents.</li><li>Check that your brand name isn't someone else's trademark before you spend money on it.</li></ul>
+ <label class="f">Anything special you want in your games? <small>(optional)</small></label>
+ <textarea class="t" data-f="extra" placeholder="Use my song 'Respect Her Worth' title in the music game; red flags about texting habits">${esc(S.f.extra)}</textarea>
+ <label class="check"><input type="checkbox" data-c="g1"><span>I picked my first games.</span></label>
+ <label class="check"><input type="checkbox" data-c="g2"><span>Every game idea is original to my brand.</span></label>`},
+{t:'Build',k:'Build it with Claude',why:'You bring the vision. Claude writes the code.',body:()=>`
+ <p>Open <b>claude.ai</b>, start a new chat, attach your logo and photos, then copy and paste this prompt. Everything in pink came from your answers. Go back and change any answer and the prompt updates.</p>
+ ${promptBox('master','Your master build prompt',masterPrompt())}
+ <h3>While Claude builds</h3>
+ <ul class="clean"><li>It may take a few minutes. Let it finish before you send anything else.</li><li>When the preview shows, <b>play every game</b> on your phone before you ask for changes.</li><li>Ask Claude to <b>send you the files as a zip</b> (index.html, assets folder, icons). That's what you'll upload in Step 9.</li></ul>
+ <div class="tip"><b>One chat, one world.</b> Keep building in the same chat so Claude remembers everything. If you ever start a new chat, attach your latest zip first and say "Here are my current game files. Build on these."</div>
+ <label class="check"><input type="checkbox" data-c="c1"><span>I pasted my master prompt and got my first preview.</span></label>
+ <label class="check"><input type="checkbox" data-c="c2"><span>I downloaded my game files as a zip.</span></label>`},
+{t:'Polish',k:'Test & polish',why:'The first version is a draft. The magic is in the polish.',body:()=>`
+ <p>Play like a stranger would. Then use these ready-made fix-it prompts. Screenshots help: attach one and say what's wrong.</p>
+ <table class="t"><tr><th>If you notice…</th><th>Tell Claude</th></tr>
+ <tr><td>A game is too fast or too hard</td><td>"Slow down [game] by about 30% and make the first round easy."</td></tr>
+ <tr><td>Players get stuck</td><td>"Add a hint button and auto-reshuffle when there are no moves left."</td></tr>
+ <tr><td>Text is hard to read</td><td>"Make all text bigger and higher contrast on phones."</td></tr>
+ <tr><td>It's unclear what a game is for</td><td>"Add a one-line goal at the top of each game."</td></tr>
+ <tr><td>It looks plain</td><td>"Make the cover pop: sparkle, glow, my logo small in the corner, and a 'Play Free' ribbon."</td></tr>
+ <tr><td>Games repeat too fast</td><td>"Give [game] 5–6 rounds with a bigger word/question bank that changes every play."</td></tr>
+ <tr><td>Too many sales buttons</td><td>"Keep only one offer button at the end of each game."</td></tr></table>
+ ${promptBox('polish','Full polish pass',`Please do a full polish pass on ${val('world','my game world')}:
+- Play-test every game and fix any bugs or dead ends.
+- Make sure everything is easy to read and tap on a phone.
+- Make each game have a clear goal, a satisfying ending and a "play again" button.
+- Make sure every outside link opens correctly and has its UTM tags.
+- Show me a list of what you changed.`)}
+ <label class="check"><input type="checkbox" data-c="p1"><span>I played every game on my phone.</span></label>
+ <label class="check"><input type="checkbox" data-c="p2"><span>I asked for fixes until it felt fun and clear.</span></label>`},
+{t:'Rewards',k:'Rewards that convert',why:'Points are fun. Rewards are why they come back.',body:()=>`
+ <div class="flow"><span>Play</span><em>→</em><span>Earn ${esc(val('points','points'))}</span><em>→</em><span>Unlock a reward</span><em>→</em><span>Join your list</span><em>→</em><span>Buy</span></div>
+ <h3>Reward ideas that work</h3>
+ <ul class="clean"><li><b>Daily streak bonus</b>: extra ${esc(val('points','points'))} for coming back each day.</li><li><b>Featured game of the day</b> that earns double, so they try every game.</li><li><b>A first milestone</b> (like 150) that unlocks a discount code you create in your store.</li><li><b>A big milestone</b> (like 500) that unlocks a prize, like ${esc((NICHES[S.niche]||{}).r||'a free product')}.</li></ul>
+ ${promptBox('prize','Prize code prompt',`Add a free prize challenge to ${val('world','my game world')}:
+- When a player reaches 500 ${val('points','points')}, show a personal winner code like ABC-XXXXX-XXX. Make the last part a checksum so I can tell real codes from fake ones.
+- Tell them to join my list here and send me their code: ${val('link2','[my list link]')}
+- Build me a separate private "code checker" page where I paste a code, see if it's real, and mark it claimed on my device.
+- Also add a 150 ${val('points','points')} milestone that shows my discount code: [MYCODE].`)}
+ <div class="warn"><b>Protect yourself with a rules page.</b> Giveaways have rules in most places. On your website, post: no purchase necessary, who can enter (country and age), how many prizes, one per person, how winners are verified, when prizes ship, and that you can end it anytime. Have a lawyer glance at it if real money or big prizes are involved.</div>
+ <div class="tip"><b>Create the discount code for real</b> in your store (in Shopify: Discounts → Create discount) before you launch, so the game never hands out a code that doesn't work.</div>
+ <label class="check"><input type="checkbox" data-c="r1"><span>My rewards are set and my discount code works.</span></label>
+ <label class="check"><input type="checkbox" data-c="r2"><span>I posted a simple rules page for any giveaway.</span></label>`},
+{t:'App',k:'Make it an app',why:'One tap from their home screen, right next to their favorite apps.',body:()=>`
+ <p>Your game can be "installed" on phones without any app store. People open your link and tap <b>Add to Home Screen</b>.</p>
+ ${promptBox('pwa','Installable app prompt',`Make ${val('world','my game world')} installable as a phone app:
+- Add manifest.json with the name "${val('world','My Game World')}", my colors and start page.
+- Make app icons from my logo: 192px, 512px and an apple-touch-icon.
+- Add a service worker (sw.js) that saves the files for offline play. Only register it when the site is on https.
+- Put a version name in the cache (like "v1") and remind me to change it every time I update the game.
+- Send me the updated files as a zip.`)}
+ <h3>How players install it</h3>
+ <table class="t"><tr><th>iPhone (Safari)</th><td>Tap Share → <b>Add to Home Screen</b></td></tr><tr><th>Android (Chrome)</th><td>Tap ⋮ → <b>Install app</b> or <b>Add to Home screen</b></td></tr></table>
+ <label class="check"><input type="checkbox" data-c="a1"><span>My game has its manifest, icons and sw.js.</span></label>`},
+{t:'Go live',k:'Put it online (free)',why:'A free home on the internet for your world.',body:()=>`
+ <p>You'll use <b>GitHub Pages</b>, free hosting for websites like yours.</p>
+ <h3>A. Unzip your files</h3>
+ <ul class="clean"><li><b>Windows:</b> right-click the zip → <b>Extract All</b> → Extract.</li><li><b>Mac:</b> double-click the zip.</li><li>Open the new folder. You should see <code class="k">index.html</code>, <code class="k">assets</code>, <code class="k">icons</code>, <code class="k">manifest.json</code> and <code class="k">sw.js</code>.</li></ul>
+ <h3>B. Create your repo</h3>
+ <ul class="clean"><li>Sign in at github.com → <b>+</b> (top right) → <b>New repository</b>.</li><li>Name it something like <code class="k">${esc(slug(val('brand','mybrand')))}-world</code>, choose <b>Public</b>, then <b>Create repository</b>.</li></ul>
+ <div class="warn"><b>Already have a repo running a website?</b> Make a <b>new</b> one for the game. Uploading into an old repo replaces that site.</div>
+ <h3>C. Upload</h3>
+ <ul class="clean"><li>Click <b>uploading an existing file</b> (or Add file → Upload files).</li><li>Open your unzipped folder, press <b>Ctrl + A</b> (Mac: Cmd + A), and drag <b>everything inside the folder</b> into GitHub. Not the folder itself, and not the zip.</li><li>Wait for every file to list, then click <b>Commit changes</b>.</li></ul>
+ <h3>D. Turn on the website</h3>
+ <ul class="clean"><li><b>Settings → Pages</b> → Source: <b>Deploy from a branch</b> → Branch: <b>main</b>, folder <b>/(root)</b> → <b>Save</b>.</li><li>After 1–2 minutes, refresh. Your link appears: <code class="k">yourname.github.io/repo-name</code>. Open it and play!</li></ul>
+ <div class="warn"><b>The #1 mistake: "(1)" in file names.</b> If your computer saves a download as <code class="k">index (1).html</code> or <code class="k">sw (1).js</code>, the website ignores it. Rename it to exactly <code class="k">index.html</code> / <code class="k">sw.js</code> before uploading, and delete any "(1)" copies in GitHub.</div>
+ <div class="warn"><b>Public means public.</b> Anyone with the link can see anything in this repo. Free games and previews are perfect here. Never put a <b>paid</b> product's full content in a public repo.</div>
+ <label class="check"><input type="checkbox" data-c="h1"><span>My files are uploaded with the right names.</span></label>
+ <label class="check"><input type="checkbox" data-c="h2"><span>GitHub Pages is on and my game loads from the github.io link.</span></label>`},
+{t:'Your address',k:'Your own web address',why:'play.yourbrand.com looks like a real brand app, and it hides your GitHub name.',body:()=>{const d=val('domain','yourbrand.com').replace(/^https?:\/\//,'').replace(/\/.*$/,'').replace(/^www\./,'');return `
+ <p>On a domain you already own, you can create as many <b>subdomains</b> as you want for free. No new domain needed.</p>
+ <h3>A. At your domain company (GoDaddy, Namecheap, Squarespace Domains…)</h3>
+ <ul class="clean"><li>Open your domain → <b>DNS</b> / <b>Manage DNS</b> → <b>Add New Record</b>.</li><li><b>Type:</b> CNAME · <b>Name:</b> <code class="k">play</code> · <b>Value:</b> <code class="k">YOUR-GITHUB-USERNAME.github.io</code> → <b>Save</b>.</li></ul>
+ <div class="tip"><b>Domain connected to Shopify?</b> If you can't find DNS at your registrar, your DNS may be managed in Shopify: Settings → Domains → your domain → DNS settings. Add the same record there. Adding "play" doesn't affect your store.</div>
+ <h3>B. In GitHub</h3>
+ <ul class="clean"><li>Your game repo → <b>Settings → Pages → Custom domain</b> → <code class="k">play.${esc(d)}</code> → <b>Save</b>.</li><li>Wait 10–60 minutes until it says <b>DNS check successful</b>, then check <b>Enforce HTTPS</b>.</li><li>Open <b>https://play.${esc(d)}</b>. 🎉</li></ul>
+ <div class="tip"><b>Make more anytime:</b> <code class="k">academy</code>, <code class="k">courses</code>, <code class="k">vip</code>… Each one is a CNAME record plus its own repo with that address in Pages. Each repo can only have one address.</div>
+ <div class="warn"><b>Switch addresses before you promote.</b> Points are saved per web address, so players start fresh on a new address. Pick your final address before launch.</div>
+ <label class="check"><input type="checkbox" data-c="d1"><span>My CNAME record is added.</span></label>
+ <label class="check"><input type="checkbox" data-c="d2"><span>My game opens at my own address with the 🔒.</span></label>`}},
+{t:'Website',k:'Add it to your website',why:'Let every website visitor find the kingdom.',body:()=>`
+ <h3>A. A "Play" page (Shopify)</h3>
+ <ul class="clean"><li>Online Store → <b>Pages</b> → <b>Add page</b>. Title it with your world's name.</li><li>In the content box, click <b>&lt;&gt;</b> (Show HTML) and paste the code below. Change <code class="k">play.YOURDOMAIN.com</code> to your address.</li><li>Set it to <b>Visible</b> → <b>Save</b>.</li></ul>
+ ${codeBox('code-iframe','Game window code')}
+ <div class="tip"><b>Wix, Squarespace, WordPress:</b> add an <b>Embed / Code / Custom HTML</b> block and paste the same code.</div>
+ <h3>B. Add it to your menu</h3>
+ <ul class="clean"><li>Shopify: <b>Content → Menus</b> (or Online Store → Navigation) → <b>Main menu</b> → <b>Add menu item</b> → Link: <b>Pages</b> → your game page → <b>Save menu</b>.</li><li>Careful: "Create menu" makes a whole new menu. You want <b>Main menu → Add menu item</b>.</li></ul>
+ <h3>C. A homepage banner that never crops</h3>
+ <p>Some theme banner sections zoom, crop or darken your picture. This custom section shows your banner exactly as designed, with a separate phone version, and the whole banner is clickable.</p>
+ <ul class="clean"><li>Online Store → Themes → <b>… → Edit code</b> → <b>sections</b> folder → new file <code class="k">game-banner.liquid</code>.</li><li>Delete anything inside, paste the code below, then <b>Ctrl + S</b>.</li><li>Customize → <b>Add section → Game banner</b> → pick your desktop and mobile images and your link → <b>Save</b>.</li></ul>
+ ${codeBox('code-section','game-banner.liquid')}
+ <div class="tip"><b>Banner sizes:</b> desktop 2400×1000 with the words in the middle area, phone 1080×1350. Keep important things away from the edges.</div>
+ <h3>D. Short links (no coding)</h3>
+ <ul class="clean"><li>Shopify search bar → <b>URL redirects</b> → <b>Create URL redirect</b>: from <code class="k">/play</code> to your game address. Now <b>yourbrand.com/play</b> works, which is easy to say on a LIVE.</li></ul>
+ <h3>E. Forward a subdomain to your store (optional)</h3>
+ <p>Want <b>academy.yourbrand.com</b> to open your store's course page? Put this as the <code class="k">index.html</code> of that subdomain's repo:</p>
+ ${codeBox('code-redirect','Forwarding page')}
+ <label class="check"><input type="checkbox" data-c="s1"><span>My game has a page and a menu link on my website.</span></label>
+ <label class="check"><input type="checkbox" data-c="s2"><span>My homepage banner is up.</span></label>`},
+{t:'Launch',k:'Launch & market',why:'Most brands post quotes. You built a world. Show it off.',body:()=>`
+ <h3>A. Your cover & banners</h3>
+ ${promptBox('banner','Banner image prompt (for an AI image tool)',`Create a wide landscape image (3:2) for a website homepage banner. Image 1 is my brand face. Image 2 is my logo.
+Use the woman from image 1 exactly as she is: identical face, hairstyle, outfit and accessories. She smiles and holds up a smartphone toward the viewer; the phone screen glows with a magical game world in my colors (${val('colors','my brand colors')}).
+On the left side, a glowing medallion recreates my logo from image 2.
+Background: a dreamy ${((NICHES[S.niche]||{}).w||'brand world').toLowerCase()} in my colors with sparkle and soft light. Leave calm empty space for text.
+Do not change her face, hair or outfit. Keep her fully covered. No extra words, other brands' logos or watermarks.`)}
+ <div class="tip"><b>Then ask Claude:</b> "Add my game title, a one-line description and a 'Play Free' button onto this banner, and make a 1080×1350 phone version." AI image tools often misspell words; adding text afterward keeps it perfect. Ask Claude to put a real screenshot of your game on her phone screen too.</div>
+ <h3>B. Your videos</h3>
+ ${promptBox('video','Video prompt',`Make 3 vertical (9:16) promo videos of ${val('world','my game world')}: 15 seconds, 30 seconds and a 60–90 second walkthrough.
+- Open with this hook on screen: "What if there was a game that ${val('hook','helps you [your promise]')}?"
+- Show real taps through my best games, slow enough and zoomed in enough to read.
+- End with: "${val('world','My Game World')} · play free · link in bio · ${val('handle','@mybrand')}".`)}
+ <label class="f">Your hook <small>(finish the sentence "What if there was a game that…")</small></label>
+ <input class="t" data-f="hook" placeholder="builds your confidence and helps you dodge red flags" value="${esc(S.f.hook)}">
+ <div class="tip"><b>If your Claude can't make videos,</b> use your phone's screen recorder while you play, then add the hook text in CapCut or Instagram. Add your own music or a trending sound.</div>
+ <h3>C. Captions & bio</h3>
+ ${promptBox('caption','Caption formula',`${val('hookq','What if there was a game that '+val('hook','[your promise]')+'?')} 👑
+I built ${val('world','[world name]')} for us: free games to [benefit 1], [benefit 2] and [benefit 3].
+💎 Play free
+🗝️ Earn ${val('points','points')}
+🎁 [Your reward]
+Link in bio. Tag someone who needs this.
+#[YourBrand] #[niche] #[benefit]`)}
+ <p><b>Bio formula:</b> "I help [who] [result] through [how] 👑", then a line for your offer and a line like <b>🎮 Free [Royal] Game Room</b>. Instagram bios max out at 150 characters.</p>
+ <h3>D. Your first 30 days</h3>
+ <table class="t"><tr><th>Week 1</th><td>Launch: promo video pinned, a screenshot carousel, a Story with a link sticker every day, a Highlight like "Royal Game Room".</td></tr>
+ <tr><th>Week 2</th><td>The challenge: announce your reward with a countdown, and repost every player who tags you.</td></tr>
+ <tr><th>Week 3</th><td>Your story: why you built it. Play it on a LIVE (TikTok's Mobile Gaming mode shares your screen without your face). One clip per game.</td></tr>
+ <tr><th>Week 4</th><td>Convert: email your list, remind them about the discount code, announce winners, open "10 more spots."</td></tr></table>
+ <div class="tip"><b>Track it:</b> in Shopify, Analytics → Sessions by UTM campaign shows which games send people to your store.</div>
+ <label class="check"><input type="checkbox" data-c="l1"><span>I have my banner, cover and at least one video.</span></label>
+ <label class="check"><input type="checkbox" data-c="l2"><span>My bio link points to my game and I've posted my launch.</span></label>`},
+{t:'Grow',k:'Update, grow & fix',why:'Your world can grow with your brand. The link never changes.',body:()=>`
+ <h3>Adding a new game later</h3>
+ <ul class="clean"><li>In your repo, click the green <b>Code → Download ZIP</b> to grab your latest version.</li><li>In Claude, attach the zip: "Here's my current game. Add a new game: [idea]. Bump the cache version in sw.js. Send me only the files that changed."</li><li>Upload the changed files to the <b>same</b> repo (Add file → Upload files → Commit). Your link, website page and installed apps all update in a few minutes.</li><li>Images go inside the <b>assets</b> folder: open it first, then upload.</li></ul>
+ <h3>Quick fixes</h3>
+ <table class="t"><tr><th>Problem</th><th>Fix</th></tr>
+ <tr><td>Changes don't show up</td><td>Check the file is named exactly <code class="k">index.html</code> (no "(1)"). Wait 10 minutes, close the tab and reopen. Make sure sw.js's version changed.</td></tr>
+ <tr><td>Blank page or 404</td><td>index.html must be at the <b>top level</b> of the repo, not inside a folder. Check Pages is on (branch main, /root).</td></tr>
+ <tr><td>My subdomain won't load</td><td>Usually the DNS record is missing. Check for a CNAME with the right name pointing to <code class="k">username.github.io</code>, and that the custom domain is saved in that repo's Pages.</td></tr>
+ <tr><td>Subdomain shows an old site</td><td>It's connected! Replace that repo's index.html with the page you want.</td></tr>
+ <tr><td>Banner cropped or dark</td><td>Use the Game banner section from Step 11 instead of the theme's banner.</td></tr>
+ <tr><td>No "Custom Liquid" section</td><td>Custom themes may not have it. Create your own section file (Step 11C).</td></tr>
+ <tr><td>Images don't show</td><td>Upper/lowercase must match exactly (Logo.png ≠ logo.png), and they must be inside the assets folder.</td></tr></table>
+ <label class="check"><input type="checkbox" data-c="u1"><span>I know how to add a game and update my files.</span></label>`},
+{t:'Your world',k:'Your Game World plan',why:'Here is everything you planned, in one place. Come back to it any time.',body:()=>resultCard()},
+{t:'Done for you',k:'Want it built for you?',why:'You have the vision. If the tech isn\'t your thing, let me build your kingdom.',body:()=>`
+ <p>Everything in this workbook is exactly how I built <b>God's Access World</b>. If you'd rather skip the tech and go straight to launching, I'll build your world for you, in your colors and your niche, with your offers built in.</p>
+ <div class="tiers">
+  <div class="tier"><span class="badge">Start here</span><h4>Starter World</h4><div class="price">$497 <small>one time</small></div>
+   <ul><li>Your cover + home screen in your brand colors</li><li>3 original mini-games for your niche</li><li>Points, daily streak and your offer buttons</li><li>Live on GitHub Pages + your play.yourbrand.com address</li><li>1 round of revisions · about 7 days</li></ul>
+   <a class="btn" href="${BOOK}&body=I%27m%20interested%20in%20the%20Starter%20World" target="_blank">Book Starter</a></div>
+  <div class="tier hot"><span class="badge">Most loved</span><h4>Signature World</h4><div class="price">$997 <small>one time</small></div>
+   <ul><li>Everything in Starter, with 6–8 games including a story mode</li><li>Rewards + a verifiable prize-code challenge and a private code checker</li><li>Installable phone app</li><li>Added to your website: play page, menu link and a non-cropping homepage banner</li><li>A 30-second promo video + launch captions</li><li>2 rounds of revisions · about 14 days</li></ul>
+   <a class="btn" href="${BOOK}&body=I%27m%20interested%20in%20the%20Signature%20World" target="_blank">Book Signature</a></div>
+  <div class="tier"><span class="badge">Full royal treatment</span><h4>Royal Kingdom</h4><div class="price">$1,997 <small>one time</small></div>
+   <ul><li>Everything in Signature, with 12+ games</li><li>A custom story starring your brand face</li><li>Desktop + phone banners and a game cover with your face on it</li><li>3 videos (15s, 30s, full walkthrough) + a 30-day launch plan</li><li>30 days of tweaks after launch</li></ul>
+   <a class="btn" href="${BOOK}&body=I%27m%20interested%20in%20the%20Royal%20Kingdom" target="_blank">Book Royal</a></div>
+ </div>
+ <h3>Add-ons</h3>
+ <table class="t"><tr><td>New game added to your world</td><td><b>$127</b> each</td></tr><tr><td>Extra promo video</td><td><b>$97</b></td></tr><tr><td>Kingdom Care: 1 new seasonal game + updates every month</td><td><b>$97/mo</b></td></tr><tr><td>Done-with-you setup call (we go live together, screen share)</td><td><b>$147</b> (60 min)</td></tr></table>
+ <div class="tip"><b>Bought this workbook?</b> Mention it when you book and your workbook price comes off any build.</div>
+ <h3>Your build summary</h3>
+ <p class="mini">Copy this and send it with your booking so I can start fast.</p>
+ ${promptBox('summary','My game world summary',summaryText())}
+ <div class="faith">"Commit thy works unto the LORD, and thy thoughts shall be established."<small>PROVERBS 16:3</small></div>
+ <label class="check"><input type="checkbox" data-c="x1"><span>I finished the workbook. My world is live. 👑</span></label>`}
+];
+
+/* ---------- helpers ---------- */
+function slug(t){return String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'mybrand'}
+function hl(t){return esc(t).replace(/⁣([^⁣]*)⁣/g,'<span class="fill">$1</span>')}
+const M=v=>'⁣'+v+'⁣';
+const pv=(id,d)=>{const v=(S.f[id]||'').trim();return M(v||d)};
+function gameList(){const picked=GAMES.filter(g=>S.games.includes(g[0]));if(!picked.length)return M('- [Pick your games in Step 4]');return picked.map(([,ic,n,d])=>'- '+M(n)+': '+d).join('\n')}
+function linkList(){const L=[['link1','My main offer'],['link2','My email / drop list'],['link3','Booking or shop']].filter(([id])=>(S.f[id]||'').trim());if(!L.length)return '- '+M('[Add your links in Step 3]');return L.map(([id,l])=>'- '+l+': '+M(S.f[id].trim())).join('\n')}
+function masterPrompt(){const N=NICHES[S.niche]||{n:'[your niche]',w:'[your world theme]',r:'[your reward]'};
+ return `You're my game designer and developer. Build me a branded, mobile-first web game hub called "${pv('world','My Brand World')}" for my brand ${pv('brand','[brand name]')} (${M(N.n)}).
+
+ABOUT MY BRAND
+- What I offer: ${pv('offer','[what you sell]')}
+- My audience: ${pv('audience','[who you serve]')}
+- Tagline: ${pv('tagline','[tagline]')}
+- Colors: ${pv('colors','[your colors]')}
+- Look and vibe: ${pv('vibe','[your vibe]')}
+- Social handle: ${pv('handle','@[handle]')}
+- I attached my logo and brand photos. Use them in the game.
+
+THE WORLD
+- Theme: ${M(N.w)}, in my colors.
+- A home screen with a big, tappable cover image (my logo small in a corner, a "Play Free" ribbon), a counter for "${pv('points','points')}", and a card for every game.
+- A daily streak bonus, and a "featured game of the day" that earns double.
+
+GAMES (every game original: no copied names, art or exact rules from existing games)
+${gameList()}
+${(S.f.extra||'').trim()?'- Extra details: '+M(S.f.extra.trim())+'\n':''}
+REWARDS
+- Players earn ${pv('points','points')} in every game. Save progress on their device (localStorage wrapped in try/catch).
+- At 500 ${pv('points','points')}, they unlock ${M(N.r)}.
+
+BUTTONS THAT GROW MY BUSINESS (about one per game ending, never pushy)
+${linkList()}
+- Add UTM tags to every outside link: utm_source=${M(slug(val('world','game')))}&utm_medium=game&utm_campaign=[game name].
+- After each game, a "Make my story card" button that creates a 1080x1920 image with my handle so players can share it.
+
+TECH
+- One self-contained index.html (HTML, CSS and JavaScript together) plus an assets folder for my images.
+- Mobile-first: big tap targets, readable text, smooth on phones.
+- Show me a playable preview, tell me what you built, and send me all the files as a zip.`}
+function summaryText(){const N=NICHES[S.niche]||{n:'(not picked)'};const g=GAMES.filter(x=>S.games.includes(x[0])).map(x=>x[2]).join(', ')||'(not picked)';
+ return `Brand: ${val('brand','—')}  ${val('handle','')}
+Niche: ${N.n}
+World name: ${val('world','—')} · points called "${val('points','points')}"
+Colors: ${val('colors','—')}
+Vibe: ${val('vibe','—')}
+Offer: ${val('offer','—')}
+Audience: ${val('audience','—')}
+Games: ${g}
+Links: ${['link1','link2','link3'].map(k=>val(k,'')).filter(Boolean).join(' · ')||'—'}
+Website: ${val('domain','—')}
+Hook: ${val('hook','—')}`}
+function promptBox(id,label,text){return `<div class="promptwrap"><div class="promptlbl"><b>${esc(label)}</b><button class="copy" data-copy="${id}">Copy</button></div><pre class="prompt" id="p-${id}">${hl(text)}</pre></div>`}
+function codeBox(src,label){const t=document.getElementById(src).textContent;return `<div class="promptwrap"><div class="promptlbl"><b>${esc(label)}</b><button class="copy" data-copy="code:${src}">Copy code</button></div><pre class="prompt">${esc(t)}</pre></div>`}
+
+
+/* ---------- copy-paste prompts for every step ---------- */
+const NN=()=>M((NICHES[S.niche]||{}).n||'[your niche]');
+const fin=(id,label,ph)=>`<div><label class="f">${label}</label><input class="t" data-f="${id}" placeholder="${esc(ph)}" value="${esc(S.f[id]||'')}"></div>`;
+const fsel=(id,label,opts)=>`<div><label class="f">${label}</label><select class="t" data-f="${id}"><option value="">Choose…</option>${opts.map(o=>`<option${S.f[id]===o?' selected':''}>${esc(o)}</option>`).join('')}</select></div>`;
+function emailPrompt(){const tool=S.f.etool||'Shopify';
+ const base=`Add an email pop-up to ${pv('world','[your world name]')}.
+- Show it once, after a player finishes her first game (or after 2 minutes of playing).
+- Headline: "${pv('popup','[your pop-up headline, like: Join the Inner Court]')}". Offer: ${pv('reward','[your sign-up reward, like 50 bonus points]')}.
+- Include a "Maybe later" link that closes it and shows it only one more time, 3 days later.
+- After she joins, give the reward right away and never show the pop-up again on that device.
+- Add a small "Join" button on the home screen too, and match my colors (${pv('colors','[your colors]')}).
+`;
+ if(tool==='Shopify')return base+`- Add players to my Shopify customers tagged "game": use a regular form that posts to https://${pv('store','[yourstore.com]')}/contact with the hidden fields form_type = customer and contact[tags] = newsletter, game, and an email field named contact[email]. Open the Shopify thank-you page in a new tab so the game stays open.`;
+ return base+`- Add players to my ${M(tool)} list tagged "game". I'll paste my ${M(tool)} sign-up form embed code (or list ID) below. Use it so the email goes straight into my list:
+[paste your ${tool} form code here]`}
+const QP={
+'Welcome':{p:[['q-start','Start here: let Claude get to know your brand',()=>`I'm building a free mobile game world for my ${NN()} brand ${pv('brand','[your brand]')}. My offer is ${pv('offer','[your offer]')} and I serve ${pv('audience','[your audience]')}.
+Before we build anything, ask me 5 short questions about my audience, my message and what I want players to do after they play. Then sum up my game world plan in 5 bullet points.`]]},
+'Niche':{f:()=>fin('message','Your message (what players should learn or feel)','Know your worth and guard your heart'),p:[['q-ideas','Brainstorm your world and game ideas',()=>`Give me 3 world themes and 10 original mini-game ideas for my ${NN()} brand ${pv('brand','[your brand]')}.
+Every game should teach this message: ${pv('message','[your message]')}.
+For each game: a name, how it plays in one sentence, and how long a round takes. Keep them original: no copied names, characters or exact rules from existing games.`]]},
+'Brand kit':{p:[['q-kit','Turn your logo and photos into a brand kit',()=>`I attached my logo and brand photos for ${pv('brand','[your brand]')}.
+Pull the exact hex codes from my logo, suggest 2 fonts that fit a ${pv('vibe','[your vibe]')} vibe, and write my brand kit as a short list: colors with hex codes, fonts, my tagline (${pv('tagline','[your tagline]')}) and 3 words that describe the look.`]]},
+'Games':{f:()=>fin('message','Your message','Know your worth and guard your heart'),p:[['q-3games','Add 3 mini-games that teach your message',()=>`Add 3 new original mini-games to ${pv('world','[your world name]')} that teach ${pv('message','[your message]')}.
+- Each game has a clear one-line goal at the top, 10 to 15 rounds, and a word or question bank big enough that it changes every time someone plays.
+- Players earn ${pv('points','[points]')} in each game, then see a "play again" button and one offer button that links to ${pv('link1','[your offer link]')}.
+- Use my colors (${pv('colors','[your colors]')}) and make everything easy to tap and read on a phone.`]]},
+'Build':{p:[['q-quick','Short version: build the world',()=>`Build me a mobile game world for my ${NN()} brand called ${pv('world','[your world name]')} in these colors: ${pv('colors','[your colors with hex codes]')}.
+Brand: ${pv('brand','[your brand]')}. Offer: ${pv('offer','[your offer]')}. Points are called "${pv('points','[points]')}".
+Include a home screen with a big cover image, a points counter, a daily streak and a card for each game. Make it one self-contained index.html that works on phones, and show me a preview.`]]},
+'Polish':{p:[['q-fresh','Stop the games from repeating',()=>`My players keep seeing the same words and questions in ${pv('world','[your world name]')}. For every word, quiz and card game:
+- Give it 10 to 15 rounds.
+- Triple the size of its word or question bank.
+- Remember what each player has already seen on her device, so nothing repeats until she's played through the whole bank.`],['q-sound','Add sound and music',()=>`Add sound to ${pv('world','[your world name]')}: soft effects for taps, points, wins and wrong answers, plus background music from the MP3 files I'm attaching. Start the music after the first tap (phones block sound before that), show the song name for a few seconds, and add a mute button at the top.`]]},
+'Rewards':{f:()=>fsel('etool','Your email tool',['Shopify','Klaviyo','Mailchimp','Kit (ConvertKit)','Flodesk'])+fin('store','Your store web address','yourstore.com')+fin('popup','Pop-up headline','Join the Inner Court')+fin('reward','Sign-up reward','50 bonus points + first access to new drops'),p:[['q-email','Add an email pop-up',()=>emailPrompt()]]},
+'App':{p:[['q-app','Make it installable to the home screen',()=>`Make ${pv('world','[your world name]')} installable to the phone home screen like an app:
+- Add a manifest.json with the name "${pv('world','[your world name]')}", my colors (${pv('colors','[your colors]')}) and app icons at 192px and 512px made from my logo.
+- Add a service worker (sw.js) so it loads fast and works offline, with a version number I can bump when I update.
+- Add a small "Add to your home screen" tip on the home screen, with steps for iPhone and Android.`]]},
+'Go live':{p:[['q-files','Get your files to upload to GitHub',()=>`Give me the updated index.html and sw.js to upload to GitHub, plus any images or folders that changed.
+- Bump the version in sw.js so phones get the update.
+- Keep every file name exactly the same as before.
+- List each file and tell me exactly where it goes in my GitHub repo (main folder or which folder), step by step, like I've never used GitHub.`]]},
+'Your address':{f:()=>fsel('registrar','Where you bought your domain',['GoDaddy','Namecheap','Squarespace Domains','Google Domains','Hostinger','Other'])+fin('ghuser','Your GitHub username','yourname'),p:[['q-domain','Connect your own web address',()=>`Walk me step by step through connecting play.${pv('domain','[yourdomain.com]')} to my game on GitHub Pages. My domain is at ${pv('registrar','[GoDaddy, Namecheap, Squarespace…]')} and my GitHub username is ${pv('ghuser','[your GitHub username]')}.
+Tell me exactly what to type in each box (record type, name, value), what to put in GitHub's custom domain box, and how long it usually takes to start working.`]]},
+'Website':{f:()=>fsel('platform','Your website platform',['Shopify','Wix','Squarespace','WordPress','Stan Store','Other']),p:[['q-site','Add the game to your website',()=>`Help me add my game ${pv('world','[your world name]')} (live at play.${pv('domain','[yourdomain.com]')}) to my ${pv('platform','[Shopify / Wix / Squarespace]')} website:
+1. A "Play" page that shows the game
+2. A link in my menu
+3. A homepage banner, with a desktop and a phone version, that never crops the words
+Give me the exact clicks for ${pv('platform','[my platform]')} and any code I need to paste, and tell me exactly where to paste it.`]]},
+'Launch':{p:[['q-hooks','Launch hooks, captions and video scripts',()=>`Write my launch content for ${pv('world','[your world name]')}, a free game world for ${pv('audience','[your audience]')}:
+- 10 TikTok and Reels hooks for the first 2 seconds, each a question or a dare
+- 5 captions that invite people to play free at play.${pv('domain','[yourdomain.com]')}, with hashtags for my niche
+- A 15-second and a 30-second video script
+- A new bio line for ${pv('handle','[@yourhandle]')}`],['q-live','Plan a faceless live game night',()=>`Plan a 45-minute faceless TikTok LIVE where I screen-share ${pv('world','[your world name]')} and chat plays along. Give me the run of show minute by minute, what to say in the first 30 seconds, and 5 ways to get chat typing.`]]},
+'Grow':{f:()=>fin('newgame','Name of your next game','Crown Catcher'),p:[['q-newgame','Add a new game later',()=>`Here are my current game files (zip attached). Add a new original game to ${pv('world','[your world name]')} called ${pv('newgame','[new game name]')} that teaches ${pv('message','[your message]')}. Match the look of my other games, add it to the home screen, and give me the updated index.html and sw.js (version bumped) to upload to GitHub.`],['q-old','Your phone still shows the old version',()=>`I uploaded new files to GitHub, but my phone still shows the old version of my game. Check my sw.js version, tell me what to change, and give me the simplest steps to see the update on my phone.`]]}};
+function qp(t){const q=QP[t];if(!q)return '';return `<div class="qp"><h3>✨ Copy-paste Claude prompts</h3><p class="mini">Tap Copy and paste into a new chat at claude.ai. Pink words come from your answers; anything in [brackets] is yours to fill in.</p>${q.f?`<div class="qpf">${q.f()}</div>`:''}${q.p.map(([id,l,fn])=>promptBox(id,l,fn())).join('')}</div>`}
+const hexes=()=>((S.f.colors||'').match(/#[0-9a-fA-F]{6}\b/g)||[]).slice(0,6);
+function resultCard(){if(!ALLC)ALLC=STEPS.map((_,i)=>checksFor(i));const all=ALLC.flat(),done=all.filter(c=>S.c[c]).length,pct=all.length?Math.round(done/all.length*100):0;
+ const N=NICHES[S.niche],games=GAMES.filter(g=>S.games.includes(g[0])),cols=hexes();const nextI=STEPS.findIndex((s,i)=>ALLC[i].length&&!ALLC[i].every(c=>S.c[c]));
+ const v=(k,d)=>esc((S.f[k]||'').trim()||d);
+ return `<div class="result"><div class="rhead"><small>Your Game World plan</small><h2>${v('world','Your Game World')}</h2><div style="font:400 32px/1.2 'Pinyon Script',cursive;color:var(--pink2)">${v('tagline','your brand, your games, your list')}</div></div>
+ <div class="rgrid"><div><b>Brand</b><span>${v('brand','Add it in Step 3')}</span></div><div><b>World theme</b><span>${N?esc(N.ic+' '+N.w):'Pick a niche in Step 2'}</span></div><div><b>Your message</b><span>${v('message','Add it in Step 2')}</span></div><div><b>Players earn</b><span>${v('points','points')}</span></div>
+ <div><b>Web address</b><span>${S.f.domain?'play.'+v('domain',''):'play.yourbrand.com'}</span></div><div><b>Email pop-up</b><span>${v('etool','Choose your tool in Step 7')}${S.f.reward?' · '+v('reward',''):''}</span></div></div>
+ ${cols.length?`<div class="swatches">${cols.map(c=>`<span style="background:${c}" title="${c}"></span>`).join('')}</div>`:''}
+ <h3>Your games</h3>${games.length?games.map(g=>`<span class="tag">${esc(g[1]+' '+g[2])}</span>`).join(''):'<p class="mini">Pick your games in Step 4.</p>'}
+ <h3>Your progress · ${pct}%</h3><div class="prog"><i style="width:${pct}%"></i></div>
+ <div class="rsteps">${STEPS.map((s,i)=>ALLC[i].length?`<button data-s="${i}" class="${ALLC[i].every(c=>S.c[c])?'ok':''}">${ALLC[i].every(c=>S.c[c])?'✓':'○'} ${esc(s.t)}</button>`:'').join('')}</div>
+ ${pct===100?`<div class="tip">👑 Your world is built. Now share it every day and watch your list grow.</div>`:nextI>=0?`<button class="btn" data-s="${nextI}">Your next step: ${esc(STEPS[nextI].k)} →</button>`:''}
+ <div class="rbtns"><button class="btn ghost" onclick="window.print()">Print or save as PDF</button><a class="btn" href="${DFY}" target="_blank">Want me to build it for you? 👑</a></div></div>`}
+
+/* ---------- render ---------- */
+const checksFor=i=>{if(STEPS[i].t==='Your world')return [];const tmp=document.createElement('div');tmp.innerHTML=STEPS[i].body();return [...tmp.querySelectorAll('[data-c]')].map(e=>e.dataset.c)};
+let ALLC=null;
+function progress(){if(!ALLC)ALLC=STEPS.map((_,i)=>checksFor(i));const all=ALLC.flat();const done=all.filter(c=>S.c[c]).length;const pct=Math.round(done/all.length*100);
+ $('#progbar').style.width=pct+'%';$('#proglbl').textContent=pct+'% complete'+(pct===100?' · you did it, Queen 👑':'');
+ $$('#stepbar button').forEach((b,i)=>b.classList.toggle('done',ALLC[i].length&&ALLC[i].every(c=>S.c[c])))}
+function bar(){$('#stepbar').innerHTML=STEPS.map((s,i)=>`<button data-s="${i}" class="${i===S.step?'on':''}">${i+1}. ${s.t}</button>`).join('');
+ const on=$('#stepbar .on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
+function render(scroll){const i=S.step,s=STEPS[i];$('#hero').classList.toggle('hide',i!==0);
+ $('#main').innerHTML=`<section class="card"><div class="stephead"><div class="num">${i+1}</div><div><small>Step ${i+1} of ${STEPS.length}</small><h2>${esc(s.k)}</h2></div></div><div class="why">${esc(s.why)}</div>${s.body()}${qp(s.t)}
+  <div class="nav">${i>0?`<button class="btn ghost" data-go="-1">← Back</button>`:''}${i<STEPS.length-1?`<button class="btn" data-go="1">Next: ${esc(STEPS[i+1].t)} →</button>`:`<a class="btn" href="${BOOK}" target="_blank">Book my build 👑</a>`}</div></section>`;
+ $$('[data-c]').forEach(e=>{e.checked=!!S.c[e.dataset.c];e.closest('.check').classList.toggle('on',e.checked)});
+ nicheInfo();gameInfo();bar();progress();save();
+ if(scroll)window.scrollTo({top:i===0?0:$('#main').offsetTop-150,behavior:'smooth'})}
+function nicheInfo(){const box=$('#nichebox');const ideas=$('#nicheIdeas');const N=NICHES[S.niche];
+ if(box)box.innerHTML=N?`<div class="nichebox"><h4>${N.ic} ${esc(N.w)}</h4><p class="mini" style="margin:0 0 6px">Game ideas for ${esc(N.n)}:</p>${N.g.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}<p style="margin-top:10px"><b style="color:var(--gold2)">Reward idea:</b> ${esc(N.r)}<br><b style="color:var(--gold2)">Send players to:</b> ${esc(N.cta)}</p></div>`:'<p class="mini" style="margin-top:12px">Pick one above to see ideas.</p>';
+ if(ideas)ideas.innerHTML=N?N.g.map(g=>`<span class="tag">${esc(g)}</span>`).join(''):'<span class="mini">(pick your niche in Step 2)</span>'}
+function gameInfo(){const c=$('#gamecount');if(c)c.textContent=S.games.length?`${S.games.length} picked${S.games.length>6?' · that\'s a big world! Consider starting with 6 and adding more later.':''}`:'None picked yet.'}
+function refreshPrompts(){const live={master:masterPrompt,summary:summaryText};Object.values(QP).forEach(q=>q.p.forEach(([id,,fn])=>live[id]=fn));Object.entries(live).forEach(([id,fn])=>{const el=$('#p-'+id);if(el)el.innerHTML=hl(fn())})}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-s]');if(s){S.step=+s.dataset.s;render(true);return}
+ const g=e.target.closest('[data-go]');if(g){S.step=Math.max(0,Math.min(STEPS.length-1,S.step+ +g.dataset.go));render(true);return}
+ const n=e.target.closest('[data-n]');if(n){S.niche=n.dataset.n;$$('.niche').forEach(b=>b.classList.toggle('on',b===n));nicheInfo();save();return}
+ const gm=e.target.closest('[data-g]');if(gm){const id=gm.dataset.g;S.games=S.games.includes(id)?S.games.filter(x=>x!==id):[...S.games,id];gm.classList.toggle('on');gameInfo();save();return}
+ const cp=e.target.closest('[data-copy]');if(cp){const k=cp.dataset.copy;let text=k.startsWith('code:')?document.getElementById(k.slice(5)).textContent:($('#p-'+k)||{}).textContent||'';copy(text,cp);return}
+});
+document.addEventListener('change',e=>{const c=e.target.closest('[data-c]');if(c){S.c[c.dataset.c]=c.checked;c.closest('.check').classList.toggle('on',c.checked);progress();save()}});
+document.addEventListener('input',e=>{const f=e.target.closest('[data-f]');if(f){S.f[f.dataset.f]=f.value;save();refreshPrompts();$$('[data-f="'+f.dataset.f+'"]').forEach(o=>{if(o!==f)o.value=f.value})}});
+function copy(text,btn){const done=()=>{btn.classList.add('ok');const o=btn.textContent;btn.textContent='Copied ✓';const t=$('#toast');t.classList.add('on');setTimeout(()=>{btn.classList.remove('ok');btn.textContent=o;t.classList.remove('on')},1600)};
+ const fallback=()=>{const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()};
+ try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(done,fallback);else fallback()}catch(e){fallback()}}
+if(window.GA_PRINT||location.hash==='#print'){document.body.classList.add('printmode');$('#main').innerHTML=STEPS.map((s,i)=>`<section class="card pstep"><div class="stephead"><div class="num">${i+1}</div><div><small>Step ${i+1} of ${STEPS.length}</small><h2>${esc(s.k)}</h2></div></div><div class="why">${esc(s.why)}</div>${s.body()}${qp(s.t)}</section>`).join('');nicheInfo();gameInfo()}else render(false);
+})();
+</script>
+</body>
+</html>
