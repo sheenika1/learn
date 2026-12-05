@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Positioned Workbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Great+Vibes&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a loving, urgent mentor — royal, warm, never preachy.
+IDEA: a luxe bound workbook you open and write in, with gold-edged tabs.
+PICTURE: the workbook itself; a gold heart-keyhole crest in the plum header.
+COLOUR and TYPE: Royal Plum ground, Pearl pages, Champagne Gold rules, Signature Pink for action; Playfair + Great Vibes + Manrope.
+LAYOUT: plum header band, sticky tab row, one calm column of cards and drop-downs.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#F3E9DC,#1a0e16);--card:light-dark(#fffaf3,#26151f);--ink:light-dark(#171416,#f3e9dc);
+--soft:light-dark(#5e4b55,#cbbac2);--line:light-dark(#e2d0bd,#3f2836);--plum:#321827;--gold:#C8A24E;
+--goldt:light-dark(#8a6a22,#d9b866);--pink:light-dark(#c4246f,#ff6aab);--pinkbg:light-dark(#fde6f1,#3a1a2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+.hero{background:var(--plum);color:#F3E9DC;padding:clamp(26px,4vw,52px) max(5vw,16px) 26px;border-bottom:2px solid var(--gold)}
+.hero-in{max-width:880px;margin:auto;display:flex;gap:22px;align-items:center}
+.hero svg{flex:none;width:clamp(70px,14vw,110px);height:auto}
+.hero small{color:var(--gold);font-weight:700;font-size:13px;display:block}.chip{display:inline-block;margin-top:6px;padding:2px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-size:12px;font-weight:700;white-space:nowrap}
+.hero h1{font-size:clamp(38px,7vw,54px);margin:4px 0 2px}
+.script{font-family:"Great Vibes",cursive;color:#ff7bb8;font-size:clamp(24px,4vw,32px);line-height:1.35;padding-bottom:2px}
+.prog{max-width:880px;margin:16px auto 0;font-size:13px;color:#e8d9cc}
+.bar{height:8px;background:#ffffff22;border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#E83D91);width:0;transition:width .5s}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:880px;margin:auto;padding:10px max(3vw,12px)}
+.tabs button{flex:none;min-height:44px;white-space:nowrap;padding:8px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:600 14px Manrope,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--plum);color:#F3E9DC;border-color:var(--gold)}
+.tabs button .ok{color:var(--gold)}
+main{max-width:880px;margin:auto;padding:22px max(4vw,14px) 60px}
+section{display:none}section.on{display:block}
+section>h2{font-size:clamp(30px,5vw,40px);margin-bottom:6px}
+.lead{color:var(--soft);font-size:17px;max-width:66ch;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px;margin:14px 0}
+.verse{border-left:3px solid var(--gold);padding:10px 16px;background:var(--pinkbg);border-radius:0 12px 12px 0;margin:12px 0;font-family:"Playfair Display",serif;font-style:italic;font-size:17px}
+.verse b{display:block;font:700 13px Manrope,sans-serif;font-style:normal;color:var(--goldt);margin-top:4px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow:hidden}
+details[open]{border-color:var(--gold)}
+summary{list-style:none;cursor:pointer;padding:16px 50px 16px 18px;position:relative;min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:18px;top:12px;font-size:26px;color:var(--goldt);transition:transform .2s}
+details[open]>summary::after{transform:rotate(45deg)}
+summary h3{font-size:20px}summary span{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.dbody{padding:0 18px 18px}
+label.q{display:block;font-weight:700;margin:16px 0 6px}
+label.q em{display:block;font-weight:400;font-style:normal;color:var(--soft);font-size:14px}
+textarea,input[type=text],input[type=date]{width:100%;font:16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+textarea{min-height:92px;resize:vertical}
+textarea:focus,input:focus,button:focus-visible{outline:2px solid var(--pink);outline-offset:1px}
+.stmt{padding:12px 0;border-bottom:1px dashed var(--line)}
+.stmt p{margin:0 0 8px;font-weight:500}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}
+.opts button,.btn{min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Manrope,sans-serif;cursor:pointer}
+.opts button.sel{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn.main{background:var(--plum);color:#F3E9DC;border-color:var(--gold)}
+.res{display:grid;gap:10px;margin-top:10px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.row .t{height:12px;background:var(--line);border-radius:9px;overflow:hidden}.row .t i{display:block;height:100%;background:var(--gold)}
+.row.top .t i{background:var(--pink)}.row b{text-align:right}
+.callout{background:var(--plum);color:#F3E9DC;border-radius:16px;padding:18px;margin:16px 0;border:1px solid var(--gold)}
+.callout h3{color:#ff8cc2;font-size:24px;margin-bottom:6px}
+.act{display:flex;gap:12px;align-items:flex-start;background:var(--pinkbg);border-radius:12px;padding:12px 14px;margin-top:16px}
+.act input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--pink)}
+.act strong{color:var(--pink)}
+.sl{margin:12px 0}.sl div{display:flex;justify-content:space-between;font-weight:600;font-size:15px}
+.sl input{width:100%;accent-color:var(--pink);height:30px}
+.big{font-family:"Playfair Display",serif;font-size:clamp(34px,7vw,48px);color:var(--pink);line-height:1}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.verdict{font-family:"Playfair Display",serif;font-size:28px}
+.log li{margin:6px 0}
+.day{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.day .n{font-family:"Playfair Display",serif;font-size:30px;color:var(--goldt);line-height:1}
+.bp{background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:22px}
+.bp h3{font-size:26px;text-align:center}.bp .script{text-align:center;color:var(--pink)}
+.bp dl{margin:16px 0 0}.bp dt{font-weight:700;color:var(--goldt);font-size:13px;margin-top:12px}.bp dd{margin:2px 0 0;white-space:pre-wrap}
+.note{font-size:13px;color:var(--soft)}
+a{color:var(--pink);overflow-wrap:anywhere}
+.series{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.series div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;font-size:13px;color:var(--soft)}
+.series b{display:block;font:600 15px "Playfair Display",serif;color:var(--ink);margin:2px 0}
+.series .here{border:2px solid var(--gold);background:var(--pinkbg)}
+.series .here i{color:var(--pink);font-style:normal;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){nav{position:static}.tabs button{padding:8px 11px;font-size:13px}.opts button{font-size:13px;padding:8px 4px}.hero-in{gap:14px}.row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 2.6em}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="hero-in">
+  <svg viewBox="0 0 100 110" aria-hidden="true">
+   <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d58a"/><stop offset=".5" stop-color="#C8A24E"/><stop offset="1" stop-color="#8a6a22"/></linearGradient></defs>
+   <path d="M50 102C20 80 4 62 4 38 4 20 17 8 32 8c8 0 14 4 18 10 4-6 10-10 18-10 15 0 28 12 28 30 0 24-16 42-46 64z" fill="none" stroke="url(#g)" stroke-width="5"/>
+   <circle cx="50" cy="44" r="10" fill="#E83D91"/><path d="M44 52h12l4 26H40z" fill="#E83D91"/>
+   <circle cx="47" cy="41" r="3" fill="#fff" opacity=".6"/>
+  </svg>
+  <div>
+   <small>God's Access Academy</small>
+   <h1>Positioned</h1>
+   <div class="script">Stop drifting. Walk in your assignment.</div>
+   <span class="chip">Book 2 of 3 in the series</span>
+  </div>
+ </div>
+ <div class="prog"><span id="pt">0% complete</span><div class="bar"><i id="pb"></i></div></div>
+</header>
+<nav><div class="tabs" role="tablist" id="tabs"></div></nav>
+<main id="main">
+
+<section id="t-start">
+ <h2>You already heard Him.</h2>
+ <p class="lead">This isn't a course about finding your purpose. You've sensed it for a while. This workbook is about the gap between knowing and doing: the real reasons you haven't started, and what you're going to do about it this week.</p>
+ <div class="series"><div>Book 1<b>Uncover Your Purpose</b>Find it</div><div class="here">Book 2<b>Positioned</b><i>Walk in it · you are here</i></div><div>Book 3<b>Guard Your Access</b>Protect it</div></div>
+ <div class="verse">Therefore to him that knoweth to do good, and doeth it not, to him it is sin.<b>James 4:17 (KJV)</b></div>
+ <div class="card">
+  <h3 style="font-size:22px">How to use this workbook</h3>
+  <ol>
+   <li><strong>Take the Diagnosis.</strong> Be honest, not holy. It finds the main thing holding you back.</li>
+   <li><strong>Go to your Breakthrough.</strong> Open the drop-down for your top block first, then your second.</li>
+   <li><strong>Do the audits.</strong> Where Your Oil Goes and The Cost of Staying show what waiting is costing you.</li>
+   <li><strong>Use the Alignment Filter</strong> any time you face a decision.</li>
+   <li><strong>Finish the 7-Day Obedience Challenge,</strong> then print your Blueprint.</li>
+  </ol>
+  <p class="note">Your answers save automatically in this browser on this device. To keep a copy, use the Copy button on the Blueprint tab.</p>
+ </div>
+ <div class="card">
+  <h3 style="font-size:22px">My commitment</h3>
+  <label class="q">My name<input type="text" data-k="name" placeholder="Your first name"></label>
+  <label class="q">What I believe God has been nudging me to do<em>Don't polish it. Write it the way it sounds in your head.</em><textarea data-k="nudge" placeholder="Start the ministry, write the book, open the business, go back to school..."></textarea></label>
+  <label class="q">How long I've been sitting on it<input type="text" data-k="howlong" placeholder="e.g. 3 years"></label>
+  <label class="act"><input type="checkbox" data-k="covenant"><span><strong>I'm done waiting.</strong> I'll answer honestly, I won't skip the uncomfortable questions, and I'll take the actions, even the small ones.</span></label>
+ </div>
+ <button class="btn main" data-go="diag">Start the Diagnosis →</button>
+</section>
+
+<section id="t-diag">
+ <h2>The Diagnosis</h2>
+ <p class="lead">Rate each statement by how true it feels <em>right now</em>. There are 21 statements and 7 possible blocks. Most women have one main block and one supporting block.</p>
+ <div class="card" id="stmts"></div>
+ <div class="card"><h3 style="font-size:22px">Your results</h3><p class="note" id="diagnote">Answer all 21 to see your full results.</p><div class="res" id="res"></div><div id="topbox"></div></div>
+</section>
+
+<section id="t-break">
+ <h2>Breakthroughs</h2>
+ <p class="lead">Each block has the same parts: what it sounds like in your head, what God says about it, a woman or man in Scripture who faced it, deep questions, an exercise, and one action for the next 24 hours. Start with your top result.</p>
+ <div id="blocks"></div>
+</section>
+
+<section id="t-oil">
+ <h2>Where Your Oil Goes</h2>
+ <p class="lead">You get 168 hours a week. Move the sliders to match a <em>normal</em> week, not your best week. This shows how much of your oil actually goes to your assignment.</p>
+ <div class="verse">And the foolish said unto the wise, Give us of your oil; for our lamps are gone out.<b>Matthew 25:8 (KJV)</b></div>
+ <div class="card" id="sliders"></div>
+ <div class="grid2">
+  <div class="card"><div class="note">Hours to your assignment</div><div class="big" id="oilA">0</div><div class="note" id="oilP"></div></div>
+  <div class="card"><div class="note">Hours not accounted for</div><div class="big" id="oilL">0</div><div class="note">Unaccounted hours usually leak into scrolling, worry and other people's emergencies.</div></div>
+ </div>
+ <div class="card">
+  <label class="q">What surprised me most about my week?<textarea data-k="oil1"></textarea></label>
+  <label class="q">Who or what is taking oil they didn't earn?<em>Name it. A person, an app, a habit, a role you never agreed to.</em><textarea data-k="oil2"></textarea></label>
+  <label class="q">Where will I take back 3 hours this week, and what will I put in them?<textarea data-k="oil3"></textarea></label>
+ </div>
+</section>
+
+<section id="t-cost">
+ <h2>The Cost of Staying</h2>
+ <p class="lead">We count the cost of starting all day long. We almost never count the cost of <em>not</em> starting. These questions do.</p>
+ <div class="verse">For which of you, intending to build a tower, sitteth not down first, and counteth the cost, whether he have sufficient to finish it?<b>Luke 14:28 (KJV)</b></div>
+ <div id="cost"></div>
+</section>
+
+<section id="t-filter">
+ <h2>The Alignment Filter</h2>
+ <p class="lead">Type in a real decision you're facing: an opportunity, a relationship, a purchase, a yes you're about to give. Run it through 5 questions. Use this whenever you need it.</p>
+ <div class="card">
+  <label class="q">The decision<input type="text" id="fdec" placeholder="e.g. Taking on a second job, saying yes to leading the women's group"></label>
+  <div id="fqs"></div>
+  <div id="fout" style="margin-top:14px"></div>
+  <button class="btn main" id="fsave" style="margin-top:12px">Save to my decision log</button>
+ </div>
+ <div class="card"><h3 style="font-size:22px">My decision log</h3><ul class="log" id="flog"><li class="note">No decisions saved yet.</li></ul></div>
+</section>
+
+<section id="t-seven">
+ <h2>7-Day Obedience Challenge</h2>
+ <p class="lead">Faith has to move before you see the result. One small, specific act of obedience a day. Check it off and write what happened, including the resistance you felt.</p>
+ <label class="q">My start date<input type="date" data-k="start"></label>
+ <div id="days"></div>
+</section>
+
+<section id="t-bp">
+ <h2>My Assignment Blueprint</h2>
+ <p class="lead">Fill in the last few lines. Everything else comes from your answers. This one page is your plan, so put it where you'll see it every day.</p>
+ <div class="card">
+  <label class="q">My assignment, in one sentence<em>"God has assigned me to ___ for ___ so that ___."</em><textarea data-k="assign"></textarea></label>
+  <label class="q">My next 3 moves (in order)<textarea data-k="moves" placeholder="1.&#10;2.&#10;3."></textarea></label>
+  <label class="q">My accountability partner and when I'll check in<input type="text" data-k="partner"></label>
+  <label class="q">The verse I'm standing on<input type="text" data-k="stand"></label>
+ </div>
+ <div class="bp" id="bp"></div>
+ <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+  <button class="btn main" id="copy">Copy my Blueprint</button>
+  <button class="btn" id="reset">Clear all my answers</button>
+ </p>
+ <p class="note" id="copymsg"></p>
+ <div class="callout">
+  <h3>Ready to go deeper?</h3>
+  <p>Protect what you just started with <strong>Guard Your Access</strong>, Book 3 of the series. Map who gets close to you and your calling, spot the red flags, and build boundaries with grace.</p>
+  <p><a class="btn main" href="https://godsaccess.com/products/guard-your-access-workbook" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;background:#E83D91;border-color:#E83D91;color:#fff">Get Guard Your Access</a></p>
+ </div>
+</section>
+</main>
+
+<script>
+{
+const B=[
+{id:"fail",name:"Fear of Failure",short:"Failure",
+ says:["If I try and it doesn't work, I'll feel like I wasted my time and looked foolish.","I keep picturing everything that could go wrong.","I'd rather not start than start and fall flat."],
+ sounds:"\"What if I put everything into it and it flops?\"",
+ v:"And I was afraid, and went and hid thy talent in the earth: lo, there thou hast that is thine.",ref:"Matthew 25:25",
+ story:"The servant with one talent wasn't lazy. He was scared. He played it safe to avoid losing anything, and safe was exactly what his master rebuked. In God's economy, burying the gift is the real failure. Trying and stumbling isn't.",
+ truth:"Failure isn't the opposite of obedience. Hiding is.",
+ qs:["What exactly am I afraid will happen if it fails? Be specific: who finds out, what do I lose?","When did I first learn that failing meant I wasn't enough?","What have I already 'buried' because I was afraid?"],
+ ex:{t:"Worst, best, most likely",f:["Worst case, and how God could still use it","Best case, if it goes the way He showed me","Most likely case, if I'm honest","What I'd do this week if I knew the outcome was already covered"]},
+ act:"Do one thing you've been avoiding because it might fail. Make it small enough that you can't talk yourself out of it."},
+{id:"people",name:"Fear of People's Judgment",short:"People",
+ says:["I worry about what family, church folks or old friends would say if I really went for it.","I shrink my ideas so they sound less 'extra.'","I wait for someone's approval before I move."],
+ sounds:"\"Who does she think she is?\"",
+ v:"The fear of man bringeth a snare: but whoso putteth his trust in the LORD shall be safe.",ref:"Proverbs 29:25",
+ story:"God told young Jeremiah, \"Be not afraid of their faces: for I am with thee to deliver thee\" (Jeremiah 1:8). God didn't promise people would clap. He promised He'd be there. Their faces were never the assignment.",
+ truth:"You can't be led by God and managed by people at the same time.",
+ qs:["Whose opinion am I protecting? List names.","What's the actual sentence I'm afraid they'll say?","If they never approve, would God's call still be true?"],
+ ex:{t:"The approval audit",f:["The people whose approval I've been waiting for","What they've actually done with their own calling","What God has already said about me","The version of my assignment I've been watering down, and the full version"]},
+ act:"Tell one safe person exactly what you're called to do, out loud, without shrinking it or joking it away."},
+{id:"over",name:"Overwhelm and Complexity",short:"Overwhelm",
+ says:["It feels too big. I don't even know where to start.","Every time I think about it I see 50 steps and freeze.","I keep researching instead of doing."],
+ sounds:"\"I need to figure everything out first.\"",
+ v:"For who hath despised the day of small things?",ref:"Zechariah 4:10",
+ story:"Nehemiah rebuilt Jerusalem's wall in 52 days, section by section. Each family repaired the part in front of their own house (Nehemiah 3). No one built the whole wall. They built their piece, and the wall got finished.",
+ truth:"God gives the vision whole, but He gives the steps one at a time.",
+ qs:["What am I trying to figure out that isn't my job right now?","What's the one part of the wall that's 'in front of my house' this month?","What would 'done for today' look like on a hard day?"],
+ ex:{t:"Break the wall into sections",f:["The full vision, in one sentence","3 milestones (big sections of the wall)","The first milestone broken into 5 small tasks","One task I can do in 15 minutes"]},
+ act:"Set a timer for 15 minutes and do the 15-minute task. Stop when the timer stops, even if you're on a roll."},
+{id:"worth",name:"Unworthiness and Self-Doubt",short:"Unworthiness",
+ says:["Other women are more qualified, more polished or more 'together' than me.","My past disqualifies me from this.","I feel like a fraud when I imagine actually doing it."],
+ sounds:"\"Why would God pick me?\"",
+ v:"And the angel of the LORD appeared unto him, and said unto him, The LORD is with thee, thou mighty man of valour.",ref:"Judges 6:12",
+ story:"Gideon was hiding from his enemies when God called him a mighty man of valour. Gideon argued back: his family was poor, and he was the least in his father's house (Judges 6:15). God didn't argue about his résumé. He said, \"Surely I will be with thee.\" God calls you by what He sees, not by what you've been.",
+ truth:"Your qualification is His presence, not your past.",
+ qs:["What do I believe disqualifies me?","Whose voice does that sound like?","What has God already brought me through that proves He's with me?"],
+ ex:{t:"Lie to truth",f:["The lie I've been believing about myself","Where it came from","What God says instead (find a verse)","My truth, rewritten in first person"]},
+ act:"Write your truth on a card and read it out loud morning and night. Say it the way Gideon was addressed: as who God says you are."},
+{id:"dist",name:"Distraction and Busyness",short:"Distraction",
+ says:["My days fill up with everybody else's needs before I get to mine.","I scroll or watch TV when I planned to work on it.","I say yes to things I don't actually have time for."],
+ sounds:"\"I'll start when things calm down.\"",
+ v:"I am doing a great work, so that I cannot come down: why should the work cease, whilst I leave it, and come down to you?",ref:"Nehemiah 6:3",
+ story:"While Nehemiah was building, his enemies invited him to meetings four times. He said no four times. Distraction rarely looks evil. It looks like a reasonable invitation, an urgent text or a favor. Busy isn't the same as fruitful.",
+ truth:"Things don't calm down. You decide what gets your oil.",
+ qs:["What 'meetings on the plain of Ono' keep pulling me down off the wall?","What do I reach for when the work gets uncomfortable?","Who benefits from me staying busy?"],
+ ex:{t:"Stop-doing list",f:["3 things I'll stop doing or say no to","The boundary sentence I'll use (\"I'm doing a great work...\")","When my protected assignment time will be each week","What I'll do when I'm tempted to come down"]},
+ act:"Protect one hour today for your assignment. Phone in another room, door closed, and tell your household it's sacred time."},
+{id:"hurt",name:"Unhealed Hurt",short:"Hurt",
+ says:["Something someone did to me still affects how I see myself.","I tried before and got hurt, so I'm scared to try again.","I'm still angry at people or at God about how things turned out."],
+ sounds:"\"Last time I trusted, it cost me.\"",
+ v:"But as for you, ye thought evil against me; but God meant it unto good, to bring to pass, as it is this day, to save much people alive.",ref:"Genesis 50:20",
+ story:"Joseph was betrayed by his brothers, lied about and forgotten in prison. He didn't pretend it didn't hurt; he wept loudly. But he let God reframe it. The pit was part of the path to his assignment. Hurt that isn't healed turns into a wall. Hurt that's surrendered turns into a testimony.",
+ truth:"What happened to you can become what God uses through you.",
+ qs:["What hurt am I still carrying into my calling?","What did that experience make me believe about myself, people or God?","Who could I help because of what I survived?"],
+ ex:{t:"The release",f:["What happened, written plainly","What it cost me","What I'm choosing to release to God (a prayer in my own words)","What God could make of this, the 'meant it unto good' version"]},
+ act:"Pray your release prayer out loud. If you need to, reach out to a pastor, counselor or trusted person to talk it through. Healing doesn't have to be done alone."},
+{id:"perf",name:"Perfectionism and Waiting",short:"Perfection",
+ says:["I'm waiting for the right time, enough money or a clearer sign.","If it's not excellent, I don't want anyone to see it.","I've started over more than once because it wasn't good enough."],
+ sounds:"\"When I'm more ready, I'll start.\"",
+ v:"He that observeth the wind shall not sow; and he that regardeth the clouds shall not reap.",ref:"Ecclesiastes 11:4",
+ story:"A farmer who waits for perfect weather never plants. Peter didn't get a calm sea before he stepped out of the boat (Matthew 14). He got one word: \"Come.\" The water didn't settle first. Jesus held him anyway.",
+ truth:"Ready is a decision, not a feeling.",
+ qs:["What 'perfect conditions' am I waiting for?","What would the honest, simple first version look like?","What is perfectionism protecting me from feeling?"],
+ ex:{t:"Good enough to start",f:["The perfect conditions I've been waiting for","The simplest first version of my assignment","What it needs to be good enough to share","My launch date for the first version"]},
+ act:"Create the first version of something, ugly and unfinished, and show it to one person today."}
+];
+const OIL=[["Sleep",49],["Job / work",40],["Commute and errands",8],["Family and caregiving",20],["Church and worship",4],["Scrolling, TV and games",14],["Other people's emergencies",5],["Worry and overthinking",7],["Rest and self-care",4],["My assignment",2]];
+const COST=[
+ {t:"If nothing changes in 1 year",s:"Picture this exact day next year",q:["If I keep doing exactly what I'm doing, where will I be one year from today?","How will I feel about myself when I look back on this year?"]},
+ {t:"If nothing changes in 5 years",s:"The long cost",q:["What will I have missed out on: income, impact, peace, joy?","What will my children or the people watching me have learned from me waiting?"]},
+ {t:"Who's waiting on your obedience",s:"Your assignment is attached to people",q:["Who is supposed to be helped, healed or reached through what I'm called to do?","What happens to them if I keep waiting?"]},
+ {t:"What staying is really protecting",s:"The comfort trap",q:["What does staying stuck let me avoid?","What is that comfort actually costing me?"]},
+ {t:"The 80-year-old you",s:"A letter from your future self",q:["Write a short letter from yourself at 80 to yourself today. What does she want you to know? What does she beg you to start?"]}
+];
+const FQ=["Does this move me closer to what God called me to?","Can I do this without compromising my peace or my values?","Have I actually prayed about it, not just thought about it?","Am I saying yes out of obedience, not fear, guilt or people-pleasing?","Would I still choose this if no one ever saw it or applauded it?"];
+const DAYS=[
+ ["Name it","Write your assignment in one sentence and read it out loud three times."],
+ ["Say it","Tell one safe person what you're called to do, with no shrinking and no jokes."],
+ ["Start small","Do your 15-minute task. It doesn't have to be good, just done."],
+ ["Guard it","Remove one distraction for the whole day: an app, a habit or a 'yes' you owe no one."],
+ ["Face it","Do the smallest version of the thing you've been most afraid of."],
+ ["Rest in it","Rest and worship. Review the week and thank God for every small step."],
+ ["Show it","Share, post, apply, sign up or launch something. Leave evidence of your obedience."]
+];
+const TABS=[["start","Welcome"],["diag","Diagnosis"],["break","Breakthroughs"],["oil","Oil"],["cost","Cost"],["filter","Filter"],["seven","7 Days"],["bp","Blueprint"]];
+
+let S={};try{S=JSON.parse(localStorage.getItem("positioned")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("positioned",JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=id=>document.getElementById(id);
+const ta=(k,label,em)=>`<label class="q">${label}${em?`<em>${em}</em>`:""}<textarea data-k="${k}"></textarea></label>`;
+
+/* diagnosis */
+const order=[];for(let i=0;i<3;i++)B.forEach((b,j)=>order.push([j,i]));
+const LV=["Not me","A little","Often","That's me"];
+$("stmts").innerHTML=order.map(([j,i],n)=>`<div class="stmt"><p>${n+1}. ${B[j].says[i]}</p><div class="opts">${LV.map((l,v)=>`<button data-d="d_${B[j].id}_${i}" data-v="${v}">${l}</button>`).join("")}</div></div>`).join("");
+
+/* breakthroughs */
+$("blocks").innerHTML=B.map(b=>`<details id="b-${b.id}"><summary><h3>${b.name}</h3><span>${b.sounds}</span></summary><div class="dbody">
+<div class="verse">${b.v}<b>${b.ref} (KJV)</b></div>
+<p>${b.story}</p><p><strong style="color:var(--pink)">Truth:</strong> ${b.truth}</p>
+<h3 style="font-size:19px;margin-top:18px">Go deeper</h3>${b.qs.map((q,i)=>ta(`${b.id}_q${i}`,q)).join("")}
+<h3 style="font-size:19px;margin-top:22px">Exercise: ${b.ex.t}</h3>${b.ex.f.map((q,i)=>ta(`${b.id}_e${i}`,q)).join("")}
+<label class="act"><input type="checkbox" data-k="${b.id}_done"><span><strong>Next 24 hours:</strong> ${b.act}</span></label>
+</div></details>`).join("");
+
+/* oil */
+$("sliders").innerHTML=OIL.map(([n,d],i)=>`<div class="sl"><div><span>${n}</span><span><output id="o${i}"></output> hrs</span></div><input type="range" min="0" max="${i==0?84:70}" step="1" data-k="oil_${i}" aria-label="${n} hours per week"></div>`).join("");
+
+/* cost */
+$("cost").innerHTML=COST.map((c,i)=>`<details><summary><h3>${c.t}</h3><span>${c.s}</span></summary><div class="dbody">${c.q.map((q,j)=>ta(`cost_${i}_${j}`,q)).join("")}</div></details>`).join("");
+
+/* filter */
+$("fqs").innerHTML=FQ.map((q,i)=>`<div class="stmt"><p>${i+1}. ${q}</p><div class="opts">${["Yes","Not sure","No"].map((l,v)=>`<button data-f="${i}" data-v="${2-v}">${l}</button>`).join("")}</div></div>`).join("");
+let F={};
+
+/* days */
+$("days").innerHTML=DAYS.map(([t,a],i)=>`<details><summary><div class="day"><span class="n">${i+1}</span><div><h3>${t}</h3><span>${a}</span></div></div></summary><div class="dbody">
+<label class="act"><input type="checkbox" data-k="day${i}"><span><strong>Done.</strong> ${a}</span></label>
+${ta(`day${i}_n`,"What happened, and what resistance did I feel?")}</div></details>`).join("");
+
+/* tabs */
+$("tabs").innerHTML=TABS.map(([id,n])=>`<button role="tab" data-tab="${id}" id="tab-${id}">${n}</button>`).join("");
+const show=id=>{document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id=="t-"+id));
+ document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab==id));
+ S._tab=id;save();if(id=="bp")blueprint();window.scrollTo({top:0})};
+
+/* hydrate */
+document.querySelectorAll("[data-k]").forEach(el=>{const k=el.dataset.k;
+ if(el.type=="checkbox")el.checked=!!S[k];else if(el.type=="range")el.value=S[k]??OIL[+k.split("_")[1]][1];else el.value=S[k]||""});
+document.querySelectorAll("[data-d]").forEach(b=>b.classList.toggle("sel",S[b.dataset.d]==+b.dataset.v));
+
+/* compute */
+function scores(){return B.map(b=>{let s=0,n=0;for(let i=0;i<3;i++){const v=S[`d_${b.id}_${i}`];if(v!=null){s+=v;n++}}return{b,s,n}})}
+function diag(){const sc=scores(),ans=sc.reduce((a,x)=>a+x.n,0),sorted=[...sc].sort((a,c)=>c.s-a.s);
+ $("diagnote").textContent=ans<21?`${ans} of 21 answered.`:"Here's what's been holding you back:";
+ $("res").innerHTML=sorted.map((x,i)=>`<div class="row ${i==0&&ans?"top":""}"><span>${x.b.short}</span><span class="t"><i style="width:${x.s/9*100}%"></i></span><b>${x.s}/9</b></div>`).join("");
+ if(ans>=21){const [a,c]=sorted;S._top=a.b.id;S._second=c.b.id;
+  $("topbox").innerHTML=`<div class="callout"><h3>Your main block: ${a.b.name}</h3><p>${a.b.sounds} Your supporting block is <strong>${c.b.name}</strong>. These two usually feed each other. Work through both.</p><button class="btn" data-open="${a.b.id}">Open my Breakthrough →</button></div>`}
+ else{$("topbox").innerHTML="";delete S._top}
+}
+function oil(){let t=0;OIL.forEach((o,i)=>{const v=+S[`oil_${i}`]||+(S[`oil_${i}`]??o[1]);$("o"+i).textContent=v;t+=v});
+ const a=+(S.oil_9??OIL[9][1]);$("oilA").textContent=a;$("oilP").textContent=`${(a/168*100).toFixed(1)}% of your week`;
+ $("oilL").textContent=168-t;$("oilL").style.color=168-t<0?"var(--soft)":"";if(168-t<0)$("oilL").nextElementSibling.textContent="Over 168 hours. Something is double-booked; adjust until it fits.";
+ else $("oilL").nextElementSibling.textContent="Unaccounted hours usually leak into scrolling, worry and other people's emergencies."}
+function filter(){const n=Object.keys(F).length;if(n<5){$("fout").innerHTML=`<p class="note">${n} of 5 answered.</p>`;return}
+ const s=Object.values(F).reduce((a,v)=>a+v,0);
+ const [v,m]=s>=9?["Aligned","Move forward with peace. Put it on your calendar and act on it."]:s>=6?["Pray more","Something isn't settled. Sit with the questions you answered 'Not sure' or 'No' before you commit."]:["Not your assignment","This is likely a distraction, however good it looks. A graceful no protects your yes."];
+ $("fout").innerHTML=`<div class="callout"><div class="verdict">${v}</div><p>${m}</p></div>`;return v}
+function flog(){const L=S.flog||[];$("flog").innerHTML=L.length?L.map(d=>`<li><strong>${esc(d.v)}:</strong> ${esc(d.d)}</li>`).join(""):`<li class="note">No decisions saved yet.</li>`}
+function progress(){const all=[...document.querySelectorAll("textarea[data-k],input[type=checkbox][data-k]")];
+ const done=all.filter(e=>e.type=="checkbox"?e.checked:e.value.trim()).length+Object.keys(S).filter(k=>k.startsWith("d_")).length;
+ const p=Math.round(done/(all.length+21)*100);$("pb").style.width=p+"%";$("pt").textContent=`${p}% complete`;
+ const sc=scores().reduce((a,x)=>a+x.n,0);
+ const okc={diag:sc>=21,seven:DAYS.every((d,i)=>S["day"+i]),start:!!S.covenant,bp:!!(S.assign||"").trim()};
+ document.querySelectorAll("[data-tab]").forEach(b=>{const n=TABS.find(t=>t[0]==b.dataset.tab)[1];b.innerHTML=okc[b.dataset.tab]?`${n} <span class="ok">✓</span>`:n})}
+function blueprint(){const g=k=>(S[k]||"").trim();const top=B.find(b=>b.id==S._top),sec=B.find(b=>b.id==S._second);
+ const days=DAYS.filter((d,i)=>S["day"+i]).length;
+ const items=[["My assignment",g("assign")||g("nudge")],["What's been blocking me",top?`${top.name}${sec?", supported by "+sec.name:""}`:"Take the Diagnosis to see"],
+ ["The lie I'm done believing",g("worth_e0")],["My truth",g("worth_e3")||(top?top.truth:"")],
+ ["Hours a week I'm giving my assignment",String(S.oil_9??OIL[9][1])],["Where I'm taking oil back",g("oil3")],
+ ["My next 3 moves",g("moves")],["Accountability",g("partner")],["Verse I'm standing on",g("stand")||(top?`${top.ref}: ${top.v}`:"")],
+ ["Obedience days completed",`${days} of 7`]];
+ $("bp").innerHTML=`<h3>${g("name")?esc(g("name"))+"'s":"My"} Assignment Blueprint</h3><div class="script">Positioned</div><dl>${items.map(([t,v])=>`<dt>${t}</dt><dd>${v?esc(v):'<span class="note">Not filled in yet</span>'}</dd>`).join("")}</dl>`;
+ return items}
+
+/* events */
+document.addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.type=="checkbox"?e.target.checked:e.target.type=="range"?+e.target.value:e.target.value;save();if(k.startsWith("oil_"))oil();progress()});
+document.addEventListener("change",e=>{if(e.target.type=="checkbox"){progress()}});
+let resetArm=0;
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.tab)show(t.dataset.tab);
+ if(t.dataset.go)show(t.dataset.go);
+ if(t.dataset.d){S[t.dataset.d]=+t.dataset.v;save();t.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("sel",b==t));diag();progress()}
+ if(t.dataset.open){show("break");const d=$("b-"+t.dataset.open);d.open=true;setTimeout(()=>d.scrollIntoView({block:"start"}),50)}
+ if(t.dataset.f){F[t.dataset.f]=+t.dataset.v;t.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("sel",b==t));filter()}
+ if(t.id=="fsave"){const v=filter(),d=$("fdec").value.trim();if(!v||!d){$("fout").insertAdjacentHTML("beforeend",'<p class="note">Type the decision and answer all 5 questions first.</p>');return}
+  (S.flog=S.flog||[]).unshift({d,v});save();flog();F={};$("fdec").value="";document.querySelectorAll("[data-f]").forEach(b=>b.classList.remove("sel"));$("fout").innerHTML='<p class="note">Saved to your log.</p>'}
+ if(t.id=="copy"){const txt=blueprint().map(([a,b])=>`${a}:\n${b||"-"}`).join("\n\n");
+  navigator.clipboard.writeText("POSITIONED: MY ASSIGNMENT BLUEPRINT\n\n"+txt).then(()=>$("copymsg").textContent="Copied. Paste it into your notes or a document.",()=>$("copymsg").textContent="Copy didn't work here. Take a screenshot of your Blueprint instead.")}
+ if(t.id=="reset"){if(!resetArm){resetArm=1;t.textContent="Tap again to erase everything";setTimeout(()=>{resetArm=0;t.textContent="Clear all my answers"},4000)}else{S={};save();location.reload()}}
+});
+
+diag();oil();flog();progress();show(S._tab&&$("t-"+S._tab)?S._tab:"start");
+}
+</script>
+</body>
+</html>
