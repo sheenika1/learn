@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Full Access: The Brand Ecosystem Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, faith-led big sister; luxe but practical
+   IDEA: a royal planner — tabbed chapters you write in, like a bound workbook
+   PICTURE: a crown command center — you in the middle, your apps orbiting
+   COLOUR and TYPE: Royal Plum, Champagne Gold, Signature Pink on Pearl; Playfair Display + Poppins, no bold
+   LAYOUT: hero, sticky chapter tabs, one chapter open at a time, tools inline */
+:root{color-scheme:light dark;--bg:light-dark(#F7F0E6,#1A0E16);--card:light-dark(#FFFFFF,#26151F);--ink:light-dark(#2A1622,#F3E9DC);--soft:light-dark(#6B5260,#C9B6BF);--plum:light-dark(#321827,#F3E9DC);--pink:#E83D91;--gold:#C8A24E;--line:light-dark(#E6D7C6,#3D2533);--field:light-dark(#FBF7F1,#1F111A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;font-weight:300;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.1;text-wrap:balance;color:var(--plum);margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px;margin-top:1.4em}
+p{margin:0 0 1em;max-width:70ch}a{color:var(--pink)}strong,b{font-weight:400}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#321827;color:#F3E9DC;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{color:#F3E9DC;font-size:clamp(38px,6vw,64px);line-height:1.02}
+.hero h1 em{color:#E8C877;font-style:italic}
+.kick{color:#E8C877;font-size:15px;margin-bottom:14px}
+.hero p{color:#E5D6DD;font-size:17px}
+.prog{margin-top:24px;max-width:420px}
+.bar{height:10px;border-radius:99px;background:#4A2A3B;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#E83D91,#E8C877);transition:width .6s}
+.prog small{display:block;margin-top:8px;color:#E5D6DD}
+.orbit{aspect-ratio:1;max-width:460px;width:100%;justify-self:center}
+.orbit svg{width:100%;height:100%}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.orbit{max-width:320px}}
+</style>
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <div class="kick">God's Access Academy · High-ticket blueprint</div>
+      <h1>Full Access: <em>from the front door to the world.</em></h1>
+      <p>The complete brand ecosystem blueprint: domain, store, academy, game world, voice, email, socials and traffic, built in ten layers and connected so every piece leads to the next.</p>
+      <div class="prog"><div class="bar"><i id="pbar"></i></div><small id="ptext">0 of 0 build steps done</small></div>
+    </div>
+    <div class="orbit" aria-label="You at the center, with your apps orbiting around you">
+      <svg viewBox="0 0 400 400" role="img">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#E83D91" stop-opacity=".45"/><stop offset="1" stop-color="#321827" stop-opacity="0"/></radialGradient>
+          <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1D98E"/><stop offset="1" stop-color="#B8893A"/></linearGradient>
+        </defs>
+        <circle cx="200" cy="200" r="190" fill="url(#glow)"/>
+        <circle cx="200" cy="200" r="150" fill="none" stroke="#C8A24E" stroke-opacity=".5" stroke-dasharray="2 6"/>
+        <circle cx="200" cy="200" r="98" fill="none" stroke="#C8A24E" stroke-opacity=".35"/>
+        <g id="nodes"></g>
+        <circle cx="200" cy="200" r="62" fill="#4A2338" stroke="url(#gold)" stroke-width="3"/>
+        <path d="M170 212 L166 182 L182 196 L200 172 L218 196 L234 182 L230 212 Z" fill="url(#gold)"/>
+        <rect x="170" y="214" width="60" height="8" rx="3" fill="url(#gold)"/>
+        <circle cx="200" cy="168" r="4" fill="#E83D91"/>
+        <text x="200" y="244" text-anchor="middle" fill="#F3E9DC" font-family="Playfair Display,serif" font-size="15">Your brand</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.tabs .row{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+.tabs a{flex:none;scroll-snap-align:start;text-decoration:none;color:var(--soft);padding:10px 14px;border-radius:99px;font-size:14px;min-height:44px;display:flex;align-items:center;gap:6px}
+.tabs a[aria-current=true]{background:#321827;color:#F3E9DC}
+:root[data-theme=dark] .tabs a[aria-current=true]{background:#E83D91;color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs a[aria-current=true]{background:#E83D91;color:#fff}}
+.tabs a .dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.tabs a.done .dot{background:var(--gold)}
+</style>
+<nav class="tabs" aria-label="Chapters"><div class="row" id="tabrow"></div></nav>
+
+<style>
+.panel{display:none}.panel.on{display:block}
+.lead{font-size:18px;color:var(--soft);max-width:65ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.5vw,28px);margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.grid .card{margin:0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Playfair Display",serif;font-weight:500;color:var(--plum);font-size:16px}
+label{display:block;font-size:14px;color:var(--soft);margin:12px 0 4px}
+input,textarea,select{width:100%;font:16px Poppins,sans-serif;font-weight:300;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-height:44px}
+textarea{min-height:88px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+button{font:15px Poppins,sans-serif;font-weight:400;border:0;border-radius:99px;padding:11px 20px;min-height:44px;cursor:pointer;background:#321827;color:#F3E9DC}
+button.alt{background:transparent;color:var(--plum);border:1px solid var(--gold)}
+button.pink{background:var(--pink);color:#fff}
+.out{white-space:pre-wrap;background:var(--field);border:1px dashed var(--gold);border-radius:14px;padding:16px;font-size:15px;margin-top:12px;min-height:60px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:#E83D91}
+.check.ok span{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--gold)}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:light-dark(#F6E4EA,#3D2533);color:var(--plum);margin:0 6px 6px 0}
+details{border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin:10px 0;background:var(--card)}
+summary{cursor:pointer;padding:12px 0;font-family:"Playfair Display",serif;font-size:18px;color:var(--plum);min-height:44px}
+.mine{border-left:4px solid var(--gold);background:light-dark(#FBF4E4,#2C1A20);border-radius:0 14px 14px 0;padding:14px 18px;margin:16px 0}
+.mine b{display:block;font-family:"Playfair Display",serif;color:var(--plum);font-size:17px;margin-bottom:4px}
+.big{font-family:"Playfair Display",serif;font-size:clamp(36px,6vw,56px);color:var(--pink);line-height:1}
+.warn{color:var(--pink);font-size:15px;margin-top:8px}
+.note{font-size:13px;color:var(--soft)}
+.copy{font-size:13px;padding:6px 14px;min-height:36px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<main class="band"><div class="wrap">
+
+<!-- START -->
+<section class="panel" id="start" data-t="Start here">
+  <h2>Start here: from front door to world</h2>
+  <p class="lead">Most brands are a page and a prayer. An ecosystem is different: every piece hands people to the next one, from the first video they see to the product they buy and the world they come back to.</p>
+  <div class="grid">
+    <div class="card"><h3 style="margin-top:0">What you'll build</h3><p>A domain and branded email, a store as your front door, an academy of interactive products, a playable brand world, a voice and story engine, an email list, social pages that point home, and the traffic to fill it.</p></div>
+    <div class="card"><h3 style="margin-top:0">How it works</h3><p>Ten layers, built in order. Each layer has the steps, the tools, the copy-and-paste settings and a checklist. Tick steps as you finish them; your progress saves in this browser.</p></div>
+    <div class="card"><h3 style="margin-top:0">Your three paths</h3><p>Build it yourself with this blueprint, or hand it to me with the Full Access VIP Build. The last chapter helps you choose.</p></div>
+  </div>
+  <div class="card">
+    <div class="grid">
+      <div><label for="s_brand">Your brand name</label><input id="s_brand" data-k="s_brand" placeholder="Your brand"></div>
+      <div><label for="s_dom">Your domain (or the one you want)</label><input id="s_dom" data-k="s_dom" placeholder="yourbrand.com"></div>
+      <div><label for="s_gh">Your GitHub username (create it in Layer 5)</label><input id="s_gh" data-k="s_gh" placeholder="yourname"></div>
+    </div>
+    <p class="note">These three fill in your settings throughout the blueprint, including your exact DNS records.</p>
+  </div>
+  <div class="mine"><b>From my own build</b>I built this exact ecosystem for my own brand: a Shopify store at the front door, an academy of interactive workbooks on a learn subdomain, a game arcade on a play subdomain with separate worlds, an AI-voiced podcast, a cinema series, an email welcome gift and social pages that all lead home. This blueprint is every step, in order.</div>
+  <p class="note">Education only, not legal, tax or financial advice. Prices, plans and app features change; check each provider before you buy. Not affiliated with any company named.</p>
+</section>
+
+<!-- MAP -->
+<section class="panel" id="map" data-t="Your ecosystem map">
+  <h2>Your ecosystem map</h2>
+  <p class="lead">Ten layers. Pick the ones you're building now; your build map, platform count and time estimate update as you choose.</p>
+  <style>.layers{display:grid;gap:8px;margin:18px 0}.ly{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer}.ly input{width:22px;height:22px;min-height:0;accent-color:#E83D91}.ly .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#321827;color:#F3E9DC;font-family:"Playfair Display",serif;font-size:18px}.ly.on{border-color:var(--pink)}.ly small{display:block;color:var(--soft);font-size:14px}.ly .pf{font-size:13px;color:var(--soft);text-align:right}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}</style>
+  <div class="layers" id="layers"></div>
+  <div class="card">
+    <div class="stats">
+      <div><p class="note">Platforms in your build</p><div class="big" id="st_p">0</div></div>
+      <div><p class="note">Estimated DIY hours</p><div class="big" id="st_h">0</div></div>
+      <div><p class="note">VIP Build fit</p><div class="big" id="st_v" style="font-size:28px">Pick layers</div></div>
+    </div>
+    <p id="st_note" class="note" style="margin-top:10px"></p>
+  </div>
+  <p class="note">Hours are planning estimates for a first-time builder working from this blueprint; your pace will vary.</p>
+</section>
+
+<!-- L1 -->
+<section class="panel" id="l1" data-t="1 · Foundation">
+  <h2>Layer 1: Brand foundation</h2>
+  <p class="lead">Decide who you are before you build where you live. Everything later copies from this page.</p>
+  <h3>Steps</h3>
+  <ol>
+    <li>Name and tagline. Check the name is free as a domain, on TikTok, Instagram, Pinterest and YouTube, and run a basic trademark search before you fall in love.</li>
+    <li>Business setup. Decide LLC or DBA with a professional. Get an EIN, a business bank account and sales tax registration if you sell taxable products in your state.</li>
+    <li>Brand kit: 5 colors with hex codes, 2 fonts, logo, tagline, voice in 3 words.</li>
+    <li>Your brand face. Your own photos, or an original AI-generated muse who becomes the face of your marketing. Save 6 to 10 reference images so she looks the same everywhere.</li>
+    <li>Your buyer, by her moment: what she's going through right now, not a label.</li>
+  </ol>
+  <div class="card">
+    <h3 style="margin-top:0">Your brand kit</h3>
+    <div class="grid">
+      <div><label for="k_tag">Tagline</label><input id="k_tag" data-k="k_tag"></div>
+      <div><label for="k_col">Colors (hex)</label><input id="k_col" data-k="k_col" placeholder="#321827, #C8A24E, #E83D91"></div>
+      <div><label for="k_font">Fonts</label><input id="k_font" data-k="k_font"></div>
+      <div><label for="k_voice">Voice in 3 words</label><input id="k_voice" data-k="k_voice"></div>
+      <div><label for="k_her">Her moment</label><input id="k_her" data-k="k_her"></div>
+      <div><label for="k_face">Brand face plan</label><input id="k_face" data-k="k_face" placeholder="My photos, or an AI muse"></div>
+    </div>
+  </div>
+  <div class="card" id="ck-l1"></div>
+</section>
+
+<!-- L2 -->
+<section class="panel" id="l2" data-t="2 · Domain and email">
+  <h2>Layer 2: Domain, email and DNS</h2>
+  <p class="lead">Your domain is your address. One domain can hold your store, your academy and your worlds using subdomains, so people always see your name, never someone else's.</p>
+  <h3>Steps</h3>
+  <ol>
+    <li>Buy your domain at a registrar such as GoDaddy. Turn on auto-renew and privacy.</li>
+    <li>Set up branded email (like hello@yourbrand.com) through your email provider.</li>
+    <li>Plan your subdomains: the main domain for the store, learn for your academy, play for your world, one more per extra world.</li>
+    <li>Add the DNS records below in your registrar's DNS settings. Changes can take up to 48 hours, usually less.</li>
+    <li>Authenticate your email domain inside Shopify so store emails come from your address.</li>
+  </ol>
+  <div class="card">
+    <h3 style="margin-top:0">Your DNS records</h3>
+    <p class="note">Filled in from your answers on Start here. Shopify and GitHub show these same values in their own setup screens; if theirs differ, use theirs.</p>
+    <table class="stack"><thead><tr><th>Type</th><th>Name</th><th>Points to</th><th>What it does</th></tr></thead><tbody id="dns"></tbody></table>
+    <div class="btns"><button class="pink" data-copy="dnstext">Copy records</button></div>
+    <div id="dnstext" hidden></div>
+  </div>
+  <div class="mine"><b>From my own build</b>My store sits on my main domain, my workbooks on learn, my arcade on play, and each game world on its own subdomain. Buyers never see my GitHub username.</div>
+  <div class="card" id="ck-l2"></div>
+</section>
+
+<!-- L3 -->
+<section class="panel" id="l3" data-t="3 · Front door">
+  <h2>Layer 3: The front door, your Shopify store</h2>
+  <p class="lead">The store is where every road ends: products, payments, email capture and your brand story in one place.</p>
+  <h3>Steps</h3>
+  <ol>
+    <li>Start a Shopify plan and choose a theme. Set your brand colors, fonts and logo in the theme settings.</li>
+    <li>Pages: Home, Shop, Academy, About, Contact, FAQ, and a World page for your games.</li>
+    <li>Collections: one per product line, such as Academy, Apparel, Drops.</li>
+    <li>Policies: refund, privacy, terms, shipping. Digital products usually say all sales final.</li>
+    <li>Payments and taxes: Shopify Payments, payouts to your business bank, tax settings for your state.</li>
+    <li>Apps: Digital Downloads or Shopify's digital products app for workbooks; a print-on-demand app if you sell apparel; Shopify Email; Shopify Forms for signups.</li>
+    <li>Connect your domain (Layer 2 records) and set it as primary.</li>
+    <li>Menu: Shop · Academy · World · About. Footer: follow buttons for every social page.</li>
+    <li>Place a test order with a private 100%-off code to check checkout and delivery, then archive the test order.</li>
+  </ol>
+  <div class="card" id="ck-l3"></div>
+</section>
+
+<!-- L4 -->
+<section class="panel" id="l4" data-t="4 · Academy">
+  <h2>Layer 4: The academy, interactive products</h2>
+  <p class="lead">Your knowledge becomes products buyers click through, not PDFs they forget. Each one is an interactive workbook plus a printable PDF with a QR code.</p>
+  <h3>The product formula</h3>
+  <ol>
+    <li>Pick one transformation: "from stuck to started," "from hurt to healed."</li>
+    <li>Ask Claude to build it as an interactive workbook in phases, with reflection prompts, checklists, and a personal result at the end. Give it your brand kit.</li>
+    <li>Host it on your learn subdomain (Layer 5), one folder per product: learn.yourbrand.com/product-name.</li>
+    <li>Make the PDF version with a cover, a QR code to the interactive link, and the full content to print.</li>
+    <li>Create the product in Shopify, upload the PDF as the download, write the listing and SEO, add it to your Academy collection.</li>
+    <li>Ladder them: a free gift, a $7 to $27 starter, a $37 to $47 deeper course, then a bundle or done-for-you.</li>
+  </ol>
+  <div class="card">
+    <h3 style="margin-top:0">Plan your first 3 products</h3>
+    <table class="stack"><thead><tr><th>Product</th><th>Transformation</th><th>Price</th></tr></thead><tbody id="prods"></tbody></table>
+  </div>
+  <div class="mine"><b>From my own build</b>Every product in my academy is an interactive workbook in its own folder on my learn subdomain, with a PDF whose QR code opens it. A buyer gets both in one download.</div>
+  <div class="card" id="ck-l4"></div>
+</section>
+
+<!-- L5 -->
+<section class="panel" id="l5" data-t="5 · GitHub hosting">
+  <h2>Layer 5: GitHub Pages, free hosting on your own domain</h2>
+  <p class="lead">GitHub Pages hosts your workbooks and worlds for free. You upload the file, point a subdomain at it, and it's live under your name.</p>
+  <h3>Set up a repo, step by step</h3>
+  <ol>
+    <li>Create a free GitHub account. Your username shows in no public link once your subdomain is connected.</li>
+    <li>New repository. Name it for the job: learn, play, or the name of a world. Set it to Public.</li>
+    <li>Add file, then Upload files. Upload the page as index.html at the top, or inside a folder per product (learn/product-name/index.html). Commit.</li>
+    <li>Settings, then Pages. Source: deploy from the main branch, root folder. Save.</li>
+    <li>Under Custom domain, type your subdomain, such as learn.yourbrand.com, and save. GitHub adds a CNAME file for you.</li>
+    <li>At your registrar, add the CNAME record from Layer 2 for that subdomain.</li>
+    <li>Back in Pages, tick Enforce HTTPS once it's available, often within an hour.</li>
+    <li>Test the link on your phone. Then put it in the PDF's QR code and in your Shopify menu.</li>
+  </ol>
+  <h3>Updating later</h3>
+  <p>Open the file in GitHub, upload the new version with the same name, commit. The live page updates in a few minutes. Claude Code can also make edits directly in the repo for you.</p>
+  <div class="card" id="ck-l5"></div>
+</section>
+
+<!-- L6 -->
+<section class="panel" id="l6" data-t="6 · Your world">
+  <h2>Layer 6: Your brand world</h2>
+  <p class="lead">A free, playable world keeps her coming back: games, quizzes and challenges in your colors, each one ending with a soft link to a product or your drop list.</p>
+  <h3>Build the world</h3>
+  <ol>
+    <li>Choose the hub: one arcade page at play.yourbrand.com that links to each world.</li>
+    <li>Pick 3 to 5 starter games tied to your message: a would-you-rather, a quiz with a personal result, a memory or match game, a choose-your-path story, a daily affirmation spin.</li>
+    <li>Ask Claude to build each game as a single interactive page in your brand kit, with your music or sounds and a button that leads to a matching product.</li>
+    <li>Host the hub in a play repo, each bigger world in its own repo and subdomain (Layer 5).</li>
+    <li>Add a World page on your Shopify store that links or embeds the hub, and a "Play free games" link in every bio.</li>
+    <li>Add your email signup inside the world: "Join the list for new games and drops."</li>
+  </ol>
+  <div class="card">
+    <h3 style="margin-top:0">Your starter games</h3>
+    <table class="stack"><thead><tr><th>Game</th><th>Message it teaches</th><th>Leads to</th></tr></thead><tbody id="games"></tbody></table>
+  </div>
+  <div class="mine"><b>From my own build</b>My arcade lives on its own play subdomain, with separate worlds for peace, standards, purpose and renewal, each linking back to a matching course. I play it on TikTok LIVE without showing my face.</div>
+  <div class="card" id="ck-l6"></div>
+</section>
+
+<!-- L7 -->
+<section class="panel" id="l7" data-t="7 · Voice and story">
+  <h2>Layer 7: Voice and story engine</h2>
+  <p class="lead">Faceless doesn't mean voiceless. AI voices, characters and cinematic shorts let you show up every week without being on camera.</p>
+  <table class="stack"><thead><tr><th>Piece</th><th>Tool</th><th>How</th></tr></thead><tbody>
+    <tr><td>Podcast with characters</td><td>ElevenLabs</td><td>Write dialogue with Claude, each line labelled by speaker; pick a voice per character; generate and export audio for YouTube and your world</td></tr>
+    <tr><td>Cinematic series</td><td>Higgsfield or OpenArt</td><td>Use a 4-clip story (Hook, Build, Turn, Payoff) and a consistent character from your reference images</td></tr>
+    <tr><td>Brand music</td><td>Suno or your own catalog</td><td>Background tracks for games, reels and episodes; only use music you have rights to</td></tr>
+    <tr><td>Editing</td><td>CapCut</td><td>Captions, cuts, templates for weekly episodes</td></tr>
+  </tbody></table>
+  <div class="card">
+    <div class="grid">
+      <div><label for="v_show">Your series or podcast name</label><input id="v_show" data-k="v_show"></div>
+      <div><label for="v_char">Your characters</label><input id="v_char" data-k="v_char"></div>
+      <div><label for="v_day">Release day</label><input id="v_day" data-k="v_day" placeholder="Wednesdays"></div>
+    </div>
+  </div>
+  <div class="card" id="ck-l7"></div>
+</section>
+
+<!-- L8 -->
+<section class="panel" id="l8" data-t="8 · Capture">
+  <h2>Layer 8: Capture, your email list</h2>
+  <p class="lead">Social pages can disappear. Your list is the one audience you own.</p>
+  <ol>
+    <li>Make a free gift that matches your first paid product: a devotional, checklist, mini workbook.</li>
+    <li>Add a signup form to your store (pop-up and footer) and inside your world.</li>
+    <li>Build a welcome automation in Shopify Email: deliver the gift, tell your story, share a quick win, offer a starter product with a discount.</li>
+    <li>Add a keyword auto-DM with ManyChat so commenters get your free gift link.</li>
+    <li>Send one email a week: a story, a tip, a link.</li>
+  </ol>
+  <div class="card" id="ck-l8"></div>
+</section>
+
+<!-- L9 -->
+<section class="panel" id="l9" data-t="9 · Social pages">
+  <h2>Layer 9: Social pages that lead home</h2>
+  <p class="lead">One handle everywhere, one bio formula, one link that leads home. Start with two platforms you'll actually post on.</p>
+  <h3>Bio formula</h3>
+  <p>Who you serve + what you give + proof or personality + one link. Example: "Faith-based self-care for women · courses, free games, podcast · play free below."</p>
+  <table class="stack"><thead><tr><th>Platform</th><th>Best for</th><th>Setup must-dos</th></tr></thead><tbody>
+    <tr><td>TikTok</td><td>Story videos, lives, discovery</td><td>Business account, link in bio, pinned intro video</td></tr>
+    <tr><td>Instagram</td><td>Reels, carousels, DMs</td><td>Professional account, highlights for Shop, World, Podcast</td></tr>
+    <tr><td>Facebook</td><td>Ads account, groups, older buyers</td><td>Page connected to Instagram and Meta Business Suite</td></tr>
+    <tr><td>Pinterest</td><td>Search traffic that lasts months</td><td>Business account, claim your domain, connect your Shopify catalog</td></tr>
+    <tr><td>YouTube</td><td>Shorts, podcast episodes, search</td><td>Channel art, links to store and world, playlists</td></tr>
+  </tbody></table>
+  <div class="card">
+    <label for="h_handle">Your handle on every platform</label><input id="h_handle" data-k="h_handle" placeholder="@yourbrand">
+    <label for="h_bio">Your bio</label><textarea id="h_bio" data-k="h_bio"></textarea>
+  </div>
+  <div class="card" id="ck-l9"></div>
+</section>
+
+<!-- L10 -->
+<section class="panel" id="l10" data-t="10 · Traffic and run">
+  <h2>Layer 10: Traffic, ads and running it weekly</h2>
+  <p class="lead">An ecosystem without traffic is a beautiful empty house. Turn on the lights.</p>
+  <ol>
+    <li>Install tracking through your store's ad apps: Facebook and Instagram, TikTok, Pinterest, Google and YouTube.</li>
+    <li>Add the pixels to your world and academy pages too, so players can be retargeted.</li>
+    <li>Post daily on your two main platforms using a weekly content plan.</li>
+    <li>Boost your best organic post first. Then test 3 hooks in 3 formats at $10 to $20 a day.</li>
+    <li>Set up your brand brain: one Claude Project with your brand kit, product list and links, so every task starts already knowing your brand.</li>
+    <li>Weekly rhythm: plan Sunday, build Monday, create Tuesday, release Wednesday, ads check Thursday, sales recap Friday.</li>
+  </ol>
+  <p>Your companion workbook, Access Granted: The AI CEO Playbook, goes deep on prompts, automations, agents, app connections and ads.</p>
+  <div class="card" id="ck-l10"></div>
+</section>
+
+<!-- VIP -->
+<section class="panel" id="vip" data-t="Full Access VIP Build">
+  <h2>Full Access VIP Build: I build it for you</h2>
+  <p class="lead">For the woman who wants the whole ecosystem and doesn't have the time or the tech patience. You bring the vision; I build and connect everything from the front door to the world.</p>
+  <style>.price{display:flex;flex-wrap:wrap;gap:16px;align-items:baseline}.price .big{font-size:clamp(44px,8vw,72px)}</style>
+  <div class="card">
+    <div class="price"><div class="big">$1,997</div><div>or 3 payments of $697</div></div>
+    <p style="margin-top:12px">Up to 5 platforms included. Ready in about 21 business days after your onboarding form and content are in.</p>
+  </div>
+  <h3>What counts as a platform</h3>
+  <p>Each of these is one platform: your Shopify store, your brand world (hub plus up to 5 games on one subdomain), your academy subdomain, and each social page (TikTok, Instagram, Facebook, Pinterest, YouTube). Your domain, email setup, DNS, brand kit and brand brain are included and don't count toward the 5.</p>
+  <h3>Included</h3>
+  <ul>
+    <li>Brand kit and AI brand brain (your colors, fonts, voice, products and links set up as reusable instructions)</li>
+    <li>Domain connection, branded email setup and all DNS records</li>
+    <li>Shopify store: theme in your brand, core pages, policies, up to 10 products, menus and follow buttons</li>
+    <li>One interactive workbook product with its PDF and QR code, listed in your store</li>
+    <li>Your brand world on its own subdomain: a hub with up to 5 branded games, each linking to your products</li>
+    <li>GitHub hosting set up in your account, so you own everything</li>
+    <li>Email capture plus a 3-email welcome automation</li>
+    <li>Social pages branded and connected (counted in your 5 platforms): bios, links, pinned post copy</li>
+    <li>Tracking pixels installed for your connected ad platforms</li>
+    <li>A 30-day content plan and a launch checklist</li>
+    <li>Two rounds of revisions, and a recorded handoff guide written for you</li>
+  </ul>
+  <h3>Add-ons</h3>
+  <table class="stack"><thead><tr><th>Add-on</th><th>Price</th></tr></thead><tbody>
+    <tr><td>Each extra platform beyond 5</td><td>$250</td></tr>
+    <tr><td>Each extra interactive workbook with PDF and QR</td><td>$297</td></tr>
+    <tr><td>Extra game world on its own subdomain (up to 5 games)</td><td>$497</td></tr>
+    <tr><td>AI podcast pilot: 2 voiced characters, 1 episode</td><td>$297</td></tr>
+    <tr><td>Custom brand jingle</td><td>Ask for a quote</td></tr>
+    <tr><td>Monthly care plan: updates, up to 5 product uploads, fixes</td><td>$250 a month</td></tr>
+  </tbody></table>
+  <h3>Not included</h3>
+  <ul>
+    <li>Your Shopify plan, domain, paid apps, voice or AI tool subscriptions, printing and ad spend</li>
+    <li>Running your ads or posting your daily content</li>
+    <li>Legal, tax or trademark filings</li>
+  </ul>
+  <h3>You provide</h3>
+  <ul>
+    <li>Logins or collaborator access for each platform, your domain, and your Shopify plan</li>
+    <li>Your brand basics, product ideas, photos or brand-face images, and timely approvals</li>
+  </ul>
+  <h3>How it works</h3>
+  <ol>
+    <li>Apply by email with the subject "Full Access VIP Build" to hello@godsaccess.com.</li>
+    <li>Discovery call and your choice of 5 platforms.</li>
+    <li>Payment and onboarding form.</li>
+    <li>Build, reviews, then handoff and launch.</li>
+  </ol>
+  <div class="mine"><b>Course credit</b>Bought this blueprint? Your $297 counts toward the VIP Build if you book within 14 days of your purchase.</div>
+  <p class="note">Payments are non-refundable once work begins; any unused amount can be applied as credit toward another service. Timelines start when your onboarding form, access and content are complete. Spots are limited each month.</p>
+</section>
+
+<!-- RESULT -->
+<section class="panel" id="result" data-t="Your build path">
+  <h2>Your build path</h2>
+  <p class="lead">Four questions. You'll get the path that fits your time, comfort and goals.</p>
+  <div class="card" id="quiz"></div>
+  <div class="btns"><button class="pink" id="qgo">Show my path</button></div>
+  <div class="card" id="qres" hidden></div>
+</section>
+
+</div></main>
+
+<style>footer{background:#321827;color:#E5D6DD;font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}</style>
+<footer class="band"><div class="wrap"><span>© God's Access Academy. For personal use by the purchaser; please don't share or resell.</span><span>Know Your Worth. Guard Your Access.</span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={};try{S=JSON.parse(localStorage.getItem('fullaccess')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('fullaccess',JSON.stringify(S))}catch(e){}};
+
+const panels=$$('.panel');
+$('#tabrow').innerHTML=panels.map(p=>`<a href="#${p.id}" data-id="${p.id}"><span class="dot"></span>${esc(p.dataset.t)}</a>`).join('');
+const show=()=>{const id=location.hash.slice(1)||'start';const t=panels.find(p=>p.id===id)?id:'start';panels.forEach(p=>p.classList.toggle('on',p.id===t));$$('#tabrow a').forEach(a=>{a.setAttribute('aria-current',a.dataset.id===t);if(a.dataset.id===t)a.scrollIntoView({block:'nearest',inline:'nearest'})})};
+addEventListener('hashchange',()=>{show();scrollTo({top:$('.tabs').offsetTop,behavior:'smooth'})});
+
+const orb=['Domain','Store','Academy','World','Voice','Email','Socials','Ads'];
+$('#nodes').innerHTML=orb.map((n,i)=>{const a=i/orb.length*Math.PI*2-Math.PI/2,x=200+150*Math.cos(a),y=200+150*Math.sin(a);return`<line x1="200" y1="200" x2="${x}" y2="${y}" stroke="#C8A24E" stroke-opacity=".25"/><circle cx="${x}" cy="${y}" r="30" fill="#4A2338" stroke="#E83D91" stroke-width="1.5"/><text x="${x}" y="${y+4}" text-anchor="middle" fill="#F3E9DC" font-family="Poppins,sans-serif" font-size="11">${n}</text>`}).join('');
+
+/* layers: [id, name, detail, platforms, hours] */
+const L=[['l1','Brand foundation','Name, business setup, brand kit, brand face',0,4],['l2','Domain and email','Domain, branded email, DNS, subdomains',0,2],['l3','Front door store','Shopify store, pages, policies, payments',1,10],['l4','Academy','Interactive workbook + PDF + QR products',1,6],['l5','GitHub hosting','Free hosting on your own subdomains',0,2],['l6','Brand world','Game hub and starter games',1,8],['l7','Voice and story','Podcast, cinema series, music',0,5],['l8','Capture','Free gift, signup forms, welcome emails',0,3],['l9','Social pages','Up to 5 platforms, bios, links',2,3],['l10','Traffic and run','Tracking, ads, weekly rhythm, brand brain',0,4]];
+$('#layers').innerHTML=L.map((l,i)=>`<label class="ly ${S['ly'+i]?'on':''}"><span class="n">${i+1}</span><span>${esc(l[1])}<small>${esc(l[2])}</small></span><span class="pf"><input type="checkbox" data-ly="${i}" ${S['ly'+i]?'checked':''} aria-label="${esc(l[1])}"></span></label>`).join('');
+const stats=()=>{let p=0,h=0,n=0;L.forEach((l,i)=>{if(S['ly'+i]){n++;h+=l[4];p+=i===8?(+S.socials||2):l[3]}});$('#st_p').textContent=p;$('#st_h').textContent=h;
+ const v=$('#st_v'),nt=$('#st_note');if(!n){v.textContent='Pick layers';nt.textContent='';return}
+ if(p<=5){v.textContent='Fits the VIP Build';nt.textContent=`${p} of 5 included platforms.`}else{v.textContent=`5 + ${p-5} add-on`;nt.textContent=`${p-5} extra platform${p-5>1?'s':''} at $250 each in the VIP Build.`}};
+$('#layers').insertAdjacentHTML('afterend',`<div class="card"><label for="soc">How many social platforms will you set up?</label><select id="soc" data-k="socials">${[1,2,3,4,5].map(n=>`<option ${String(S.socials||2)===String(n)?'selected':''}>${n}</option>`).join('')}</select></div>`);
+document.addEventListener('change',e=>{const i=e.target.dataset.ly;if(i!=null){S['ly'+i]=e.target.checked;e.target.closest('.ly').classList.toggle('on',e.target.checked);save();stats()}});
+
+/* checklists */
+const CK={l1:['Name checked on domain and socials','Basic trademark search done','Business setup decided with a professional','Brand kit filled in','Brand face chosen, reference images saved'],
+l2:['Domain bought, auto-renew on','Branded email working','Subdomains planned','DNS records added','Email domain authenticated in Shopify'],
+l3:['Theme branded','Core pages live','Collections made','Policies published','Payments and taxes set','Apps installed','Domain connected and primary','Menu and follow buttons set','Test order placed'],
+l4:['First product chosen','Interactive workbook built','PDF with QR code made','Listed in Shopify with SEO','Product ladder planned'],
+l5:['GitHub account created','Repo created and file uploaded','Pages turned on','Custom domain set','HTTPS enforced','Tested on phone'],
+l6:['Hub built','3 to 5 games built','Each game links to a product','World page on store','Signup inside the world'],
+l7:['Series or podcast named','Character voices chosen','First episode made','Release day set'],
+l8:['Free gift made','Signup forms live','Welcome automation on','Keyword auto-DM set'],
+l9:['Handle secured everywhere','Bio written','Two main platforms set up','Pinterest catalog connected','Links lead home'],
+l10:['Pixels installed on store','Pixels on world and academy','Weekly content plan in place','First ad test running','Brand brain Project set up']};
+const all=[];
+for(const[k,items]of Object.entries(CK)){$('#ck-'+k).innerHTML='<h3 style="margin-top:0">Checklist</h3>'+items.map((t,i)=>{const id=`ck_${k}_${i}`;all.push(id);return`<label class="check ${S[id]?'ok':''}"><input type="checkbox" data-ck="${id}" ${S[id]?'checked':''}><span>${esc(t)}</span></label>`}).join('')}
+const prog=()=>{const d=all.filter(i=>S[i]).length;$('#pbar').style.width=(d/all.length*100)+'%';$('#ptext').textContent=`${d} of ${all.length} build steps done`;for(const k of Object.keys(CK)){const a=$(`#tabrow a[data-id="${k}"]`);if(a)a.classList.toggle('done',all.filter(i=>i.startsWith('ck_'+k+'_')).every(i=>S[i]))}};
+document.addEventListener('change',e=>{const c=e.target.dataset.ck;if(c){S[c]=e.target.checked;e.target.closest('.check').classList.toggle('ok',e.target.checked);save();prog()}});
+
+/* tables */
+$('#prods').innerHTML=[0,1,2].map(i=>`<tr><td><input data-k="pr${i}n" aria-label="Product ${i+1}"></td><td><input data-k="pr${i}t" aria-label="Transformation ${i+1}"></td><td><input data-k="pr${i}p" aria-label="Price ${i+1}" inputmode="decimal"></td></tr>`).join('');
+$('#games').innerHTML=[0,1,2,3,4].map(i=>`<tr><td><input data-k="gm${i}n" aria-label="Game ${i+1}"></td><td><input data-k="gm${i}m" aria-label="Message ${i+1}"></td><td><input data-k="gm${i}l" aria-label="Leads to ${i+1}"></td></tr>`).join('');
+
+/* DNS */
+const dns=()=>{const d=(S.s_dom||'yourbrand.com').trim().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\/.*$/,'')||'yourbrand.com';const g=(S.s_gh||'yourname').trim()||'yourname';
+ const rows=[['A','@','23.227.38.65',`Sends ${d} to your Shopify store`],['CNAME','www','shops.myshopify.com',`Sends www.${d} to your Shopify store`],['CNAME','learn',`${g}.github.io`,`learn.${d} for your academy`],['CNAME','play',`${g}.github.io`,`play.${d} for your world`],['CNAME','(world name)',`${g}.github.io`,`One more per extra world`]];
+ $('#dns').innerHTML=rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+ $('#dnstext').textContent=rows.map(r=>r.slice(0,3).join('  ')).join('\n')};
+
+/* quiz */
+const Q=[['How many hours a week can you give your build?',['10 or more','4 to 9','3 or fewer']],['How do you feel about tech settings like DNS and GitHub?',['I like figuring it out','I can follow clear steps','Please don\'t make me']],['When do you want to launch?',['No rush, I want to learn','In the next 2 months','As soon as possible']],['What matters most right now?',['Saving money','Learning the skills','Saving time']]];
+$('#quiz').innerHTML=Q.map((q,i)=>`<fieldset style="border:0;padding:0;margin:0 0 18px"><legend style="font-family:'Playfair Display',serif;font-size:19px;color:var(--plum);margin-bottom:6px">${i+1}. ${esc(q[0])}</legend>${q[1].map((o,j)=>`<label class="check"><input type="radio" name="q${i}" value="${j}" ${S['q'+i]==j?'checked':''}><span>${esc(o)}</span></label>`).join('')}</fieldset>`).join('');
+document.addEventListener('change',e=>{if(/^q\d$/.test(e.target.name||'')){S[e.target.name]=+e.target.value;save()}});
+const RES=[['Build it yourself','You have the time and the curiosity. Work one layer a week in order and you\'ll have a full ecosystem in about 10 weeks.','#l1','Start with Layer 1'],['Build it in sprints','Follow the blueprint two layers at a time, and hand off the parts that slow you down, like DNS or GitHub, as add-ons.','#map','Plan your layers'],['The Full Access VIP Build','Your time is worth more than the learning curve. Let me build and connect it, and you step in to run it.','#vip','See the VIP Build']];
+$('#qgo').addEventListener('click',()=>{let s=0,n=0;Q.forEach((_,i)=>{if(S['q'+i]!=null){s+=S['q'+i];n++}});const r=$('#qres');r.hidden=false;if(n<Q.length){r.innerHTML='<p>Answer all four questions to see your path.</p>';return}
+ const t=s<=2?0:s<=5?1:2,x=RES[t];r.innerHTML=`<p class="note">Your path</p><h2>${esc(x[0])}</h2><p>${esc(x[1])}</p><p><a href="${x[2]}">${esc(x[3])}</a></p>`});
+
+/* fields */
+$$('[data-k]').forEach(el=>{const k=el.dataset.k;if(S[k]!=null&&S[k]!=='')el.value=S[k]});
+const refresh=()=>{dns();stats()};
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(k){S[k]=e.target.value;save();refresh()}});
+document.addEventListener('change',e=>{const k=e.target.dataset.k;if(k){S[k]=e.target.value;save();refresh()}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=document.getElementById(b.dataset.copy).textContent;const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(err){b.textContent='Copy blocked, select the table'}setTimeout(()=>b.textContent=o,1800)});
+refresh();prog();show();
+}
+</script>
+</body>
+</html>
