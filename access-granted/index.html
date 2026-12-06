@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Access Granted: The AI CEO Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, faith-led big sister; luxe but practical
+   IDEA: a royal planner — tabbed chapters you write in, like a bound workbook
+   PICTURE: a crown command center — you in the middle, your apps orbiting
+   COLOUR and TYPE: Royal Plum, Champagne Gold, Signature Pink on Pearl; Playfair Display + Poppins, no bold
+   LAYOUT: hero, sticky chapter tabs, one chapter open at a time, tools inline */
+:root{color-scheme:light dark;--bg:light-dark(#F7F0E6,#1A0E16);--card:light-dark(#FFFFFF,#26151F);--ink:light-dark(#2A1622,#F3E9DC);--soft:light-dark(#6B5260,#C9B6BF);--plum:light-dark(#321827,#F3E9DC);--pink:#E83D91;--gold:#C8A24E;--line:light-dark(#E6D7C6,#3D2533);--field:light-dark(#FBF7F1,#1F111A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;font-weight:300;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.1;text-wrap:balance;color:var(--plum);margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px;margin-top:1.4em}
+p{margin:0 0 1em;max-width:70ch}a{color:var(--pink)}strong,b{font-weight:400}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#321827;color:#F3E9DC;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{color:#F3E9DC;font-size:clamp(38px,6vw,64px);line-height:1.02}
+.hero h1 em{color:#E8C877;font-style:italic}
+.kick{color:#E8C877;font-size:15px;margin-bottom:14px}
+.hero p{color:#E5D6DD;font-size:17px}
+.prog{margin-top:24px;max-width:420px}
+.bar{height:10px;border-radius:99px;background:#4A2A3B;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#E83D91,#E8C877);transition:width .6s}
+.prog small{display:block;margin-top:8px;color:#E5D6DD}
+.orbit{aspect-ratio:1;max-width:460px;width:100%;justify-self:center}
+.orbit svg{width:100%;height:100%}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.orbit{max-width:320px}}
+</style>
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <div class="kick">God's Access Academy · The AI CEO Playbook</div>
+      <h1>Access Granted: <em>stop doing everything.</em> Start directing it.</h1>
+      <p>Prompts, automations, AI agents, app integrations and ads, built into one system so your brand grows while you keep your job, your peace and your family first.</p>
+      <div class="prog"><div class="bar"><i id="pbar"></i></div><small id="ptext">0 of 0 action steps done</small></div>
+    </div>
+    <div class="orbit" aria-label="You at the center, with your apps orbiting around you">
+      <svg viewBox="0 0 400 400" role="img">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#E83D91" stop-opacity=".45"/><stop offset="1" stop-color="#321827" stop-opacity="0"/></radialGradient>
+          <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1D98E"/><stop offset="1" stop-color="#B8893A"/></linearGradient>
+        </defs>
+        <circle cx="200" cy="200" r="190" fill="url(#glow)"/>
+        <circle cx="200" cy="200" r="150" fill="none" stroke="#C8A24E" stroke-opacity=".5" stroke-dasharray="2 6"/>
+        <circle cx="200" cy="200" r="98" fill="none" stroke="#C8A24E" stroke-opacity=".35"/>
+        <g id="nodes"></g>
+        <circle cx="200" cy="200" r="62" fill="#4A2338" stroke="url(#gold)" stroke-width="3"/>
+        <path d="M170 212 L166 182 L182 196 L200 172 L218 196 L234 182 L230 212 Z" fill="url(#gold)"/>
+        <rect x="170" y="214" width="60" height="8" rx="3" fill="url(#gold)"/>
+        <circle cx="200" cy="168" r="4" fill="#E83D91"/>
+        <text x="200" y="244" text-anchor="middle" fill="#F3E9DC" font-family="Playfair Display,serif" font-size="15">You, the CEO</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.tabs .row{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+.tabs a{flex:none;scroll-snap-align:start;text-decoration:none;color:var(--soft);padding:10px 14px;border-radius:99px;font-size:14px;min-height:44px;display:flex;align-items:center;gap:6px}
+.tabs a[aria-current=true]{background:#321827;color:#F3E9DC}
+:root[data-theme=dark] .tabs a[aria-current=true]{background:#E83D91;color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs a[aria-current=true]{background:#E83D91;color:#fff}}
+.tabs a .dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.tabs a.done .dot{background:var(--gold)}
+</style>
+<nav class="tabs" aria-label="Chapters"><div class="row" id="tabrow"></div></nav>
+
+<style>
+.panel{display:none}.panel.on{display:block}
+.lead{font-size:18px;color:var(--soft);max-width:65ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.5vw,28px);margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.grid .card{margin:0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Playfair Display",serif;font-weight:500;color:var(--plum);font-size:16px}
+label{display:block;font-size:14px;color:var(--soft);margin:12px 0 4px}
+input,textarea,select{width:100%;font:16px Poppins,sans-serif;font-weight:300;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-height:44px}
+textarea{min-height:88px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+button{font:15px Poppins,sans-serif;font-weight:400;border:0;border-radius:99px;padding:11px 20px;min-height:44px;cursor:pointer;background:#321827;color:#F3E9DC}
+button.alt{background:transparent;color:var(--plum);border:1px solid var(--gold)}
+button.pink{background:var(--pink);color:#fff}
+.out{white-space:pre-wrap;background:var(--field);border:1px dashed var(--gold);border-radius:14px;padding:16px;font-size:15px;margin-top:12px;min-height:60px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:#E83D91}
+.check.ok span{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--gold)}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:light-dark(#F6E4EA,#3D2533);color:var(--plum);margin:0 6px 6px 0}
+details{border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin:10px 0;background:var(--card)}
+summary{cursor:pointer;padding:12px 0;font-family:"Playfair Display",serif;font-size:18px;color:var(--plum);min-height:44px}
+.mine{border-left:4px solid var(--gold);background:light-dark(#FBF4E4,#2C1A20);border-radius:0 14px 14px 0;padding:14px 18px;margin:16px 0}
+.mine b{display:block;font-family:"Playfair Display",serif;color:var(--plum);font-size:17px;margin-bottom:4px}
+.big{font-family:"Playfair Display",serif;font-size:clamp(36px,6vw,56px);color:var(--pink);line-height:1}
+.warn{color:var(--pink);font-size:15px;margin-top:8px}
+.note{font-size:13px;color:var(--soft)}
+.copy{font-size:13px;padding:6px 14px;min-height:36px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<main class="band"><div class="wrap">
+
+<!-- START -->
+<section class="panel" id="start" data-t="Start here">
+  <h2>Start here: your crown is not a to-do list</h2>
+  <p class="lead">You don't need more ideas. You need a system that turns the ideas you already have into finished, selling products without you carrying every step in your head.</p>
+  <div class="grid">
+    <div class="card"><h3 style="margin-top:0">What this workbook builds</h3><p>A brand brain that remembers your voice, prompts that work the first time, tasks that run on a schedule, a team of AI agents, apps that talk to each other, and ads that reach the right woman.</p></div>
+    <div class="card"><h3 style="margin-top:0">How to use it</h3><p>Do chapters 1 to 4 first. Then take one chapter a week. Tick the action steps as you go: your progress bar above fills, and your answers stay saved in this browser.</p></div>
+    <div class="card"><h3 style="margin-top:0">What you need</h3><p>A Claude account (a paid plan unlocks connectors and more), your brand basics, and 30 to 60 minutes a session. No coding required.</p></div>
+  </div>
+  <div class="card">
+    <label for="f_name">Your name</label><input id="f_name" data-k="name" placeholder="What should this workbook call you?">
+    <label for="f_why">Why are you building this business? Write it like a prayer or a promise.</label><textarea id="f_why" data-k="why"></textarea>
+  </div>
+  <div class="mine"><b>From my own build</b>I run a faith-based apparel brand, an academy of interactive workbooks, a game arcade, an AI-voiced podcast, a music catalog and a website service, around a full-time job. Everything in this workbook is what I use, or what I'm building next. You'll see my real examples in these gold boxes.</div>
+  <p class="note">This workbook is education, not legal, tax, financial or advertising-compliance advice. App features and prices change often; check each platform before you rely on a detail. Not affiliated with or endorsed by any app named here.</p>
+</section>
+
+<!-- 1 FOUNDATIONS -->
+<section class="panel" id="basics" data-t="1 · Foundations">
+  <h2>Chapter 1: Claude foundations</h2>
+  <p class="lead">Before systems, the basics: what Claude is, which model to pick, what context to give it, and the five mistakes that cause generic answers.</p>
+  <h3>What Claude is</h3>
+  <div class="grid">
+    <div class="card"><h3 style="margin-top:0">Chat assistant</h3><p>Ask anything, think out loud, get a second brain at 11 pm after the kids are asleep.</p></div>
+    <div class="card"><h3 style="margin-top:0">Writing partner</h3><p>Captions, product listings, emails, scripts, workbook chapters, all in your voice once it knows your voice.</p></div>
+    <div class="card"><h3 style="margin-top:0">Research helper</h3><p>Searches the web, reads your files, compares options and summarizes what matters, with sources you can check.</p></div>
+    <div class="card"><h3 style="margin-top:0">Workflow builder</h3><p>Builds interactive pages, connects to your apps, runs tasks on a schedule and works through multi-step jobs.</p></div>
+  </div>
+  <h3>Pick the right model</h3>
+  <table class="stack"><thead><tr><th>Model family</th><th>Think of it as</th><th>Use it for</th></tr></thead><tbody>
+    <tr><td>Opus</td><td>Deep reasoning</td><td>Course outlines, full workbooks, business strategy, long documents, building pages and code</td></tr>
+    <tr><td>Sonnet</td><td>Everyday work</td><td>Captions, emails, product listings, scripts, most daily tasks</td></tr>
+    <tr><td>Haiku</td><td>Fast and simple</td><td>Quick rewrites, hashtags, reformatting, short answers</td></tr>
+  </tbody></table>
+  <p class="note">Switch models from the model menu in the chat box. As of December 2026 the lineup includes Opus, Sonnet and Haiku at version 5.5, plus a higher tier above Opus; names, versions and what your plan includes change over time.</p>
+  <h3>The five ingredients of context</h3>
+  <p>Claude only knows what you tell it. Before a big request, check that you've given it all five.</p>
+  <div id="ctxck"></div>
+  <h3>Common mistakes, and the fix</h3>
+  <table class="stack"><thead><tr><th>Mistake</th><th>What it looks like</th><th>The fix</th></tr></thead><tbody>
+    <tr><td>No context</td><td>"Write me a caption."</td><td>Say who it's for, what it sells and where it's posting</td></tr>
+    <tr><td>Vague prompts</td><td>"Make it better."</td><td>Say what better means: shorter, warmer, more urgent, more luxe</td></tr>
+    <tr><td>No examples</td><td>Describing the vibe in words only</td><td>Attach a screenshot, a past post or a page you love</td></tr>
+    <tr><td>Wrong model</td><td>A full course on the fastest model, or a hashtag list on the deepest one</td><td>Match the model to the job (table above)</td></tr>
+    <tr><td>Starting over every time</td><td>Re-explaining your brand in every new chat</td><td>Use Projects and instructions (Chapter 4)</td></tr>
+  </tbody></table>
+  <div class="card" id="ck-basics"></div>
+</section>
+
+<!-- 2 EMPIRE -->
+<section class="panel" id="empire" data-t="2 · Your empire">
+  <h2>Chapter 2: Map your empire before you grow it</h2>
+  <p class="lead">Every brand, page and product you own costs daily attention. Before adding anything new, see what you have and where it leads.</p>
+  <style>.funnel{display:grid;gap:8px;margin:20px 0}.fst{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}.fst div:first-child{background:#321827;color:#F3E9DC;border-radius:12px;padding:12px 14px;font-family:"Playfair Display",serif;font-size:17px;text-align:center}.fst:nth-child(2) div:first-child{background:#5A2A45}.fst:nth-child(3) div:first-child{background:#8E2F63}.fst:nth-child(4) div:first-child{background:#E83D91}.fst:nth-child(5) div:first-child{background:#C8A24E;color:#321827}@media(max-width:600px){.fst{grid-template-columns:1fr}}</style>
+  <h3>The money path every creation should feed</h3>
+  <div class="funnel">
+    <div class="fst"><div>Attract</div><div>Free value people find: short videos, a podcast, games, songs, Pins, quotes</div></div>
+    <div class="fst"><div>Capture</div><div>A free gift in exchange for an email: a devotional, a checklist, a mini course</div></div>
+    <div class="fst"><div>Convert</div><div>A low-price first buy, $7 to $27: a workbook or template</div></div>
+    <div class="fst"><div>Grow</div><div>A bigger course, bundle or product drop, $47 to $197</div></div>
+    <div class="fst"><div>Premium</div><div>Done-for-you, coaching or a limited drop, $297 and up</div></div>
+  </div>
+  <p>Rule: if something you make doesn't point to the next step down this path, it's a hobby. Hobbies are allowed. Just know which is which.</p>
+  <div class="card">
+    <h3 style="margin-top:0">Your brand inventory</h3>
+    <p class="note">List up to 6 brands, pages or products. Choose an honest status.</p>
+    <table class="stack"><thead><tr><th>Brand or product</th><th>Status</th><th>Path step</th><th>Where it sends people</th></tr></thead><tbody id="inv"></tbody></table>
+    <p class="warn" id="invwarn"></p>
+  </div>
+  <div class="mine"><b>From my own build</b>My wins all followed one pattern: one clear idea, a written brand rule set (colors, voice, scripture version), one product format (interactive workbook + PDF with a QR code), then a sales home (Shopify). My leaks: too many social handles, rebuilding my brand rules in every new chat, and starting a new course before promoting the last one. Chapter 12 is how I plug them.</div>
+  <div class="card" id="ck-empire"></div>
+</section>
+
+<!-- 2 PROMPTS -->
+<section class="panel" id="prompts" data-t="3 · Prompt mastery">
+  <h2>Chapter 3: Prompt like a creative director</h2>
+  <p class="lead">A great prompt is a creative brief. Tell Claude who it's working for, what done looks like and what to avoid, and most rewrites disappear.</p>
+  <div class="mine" style="border-left-color:var(--pink)"><b>The quick formula</b>Role + Task + Context + Format = better output. "Act as my copywriter (role). Write 3 product captions (task) for my faith-based workbook for moms (context). Under 150 characters each, as a numbered list (format)." R.O.Y.A.L. below is the brand-builder version of the same idea.</div>
+  <h3>The R.O.Y.A.L. formula</h3>
+  <table class="stack"><thead><tr><th>Letter</th><th>Stands for</th><th>Example</th></tr></thead><tbody>
+    <tr><td>R</td><td>Role and reader</td><td>"Act as my course designer. The buyer is a mom rebuilding her confidence after a hard season."</td></tr>
+    <tr><td>O</td><td>Outcome</td><td>"An interactive workbook plus a printable PDF with a QR code page, about 20 pages."</td></tr>
+    <tr><td>Y</td><td>Your brand rules</td><td>"Big-sister voice, KJV verses, plum and champagne gold, no bold text."</td></tr>
+    <tr><td>A</td><td>Assets and examples</td><td>"Match the structure of my last workbook. Attached: my outline and two brand images."</td></tr>
+    <tr><td>L</td><td>Limits and launch</td><td>"Add a not-a-substitute-for-therapy disclaimer. End with a link to my course collection."</td></tr>
+  </tbody></table>
+  <div class="card">
+    <h3 style="margin-top:0">Build your prompt</h3>
+    <label for="r_r">R · Role and reader</label><input id="r_r" data-k="r_r" placeholder="Act as my ___. The reader is ___.">
+    <label for="r_o">O · Outcome</label><input id="r_o" data-k="r_o" placeholder="Create a ___ in ___ format.">
+    <label for="r_y">Y · Your brand rules</label><input id="r_y" data-k="r_y" placeholder="Voice, colors, fonts, words to use or avoid">
+    <label for="r_a">A · Assets and examples</label><input id="r_a" data-k="r_a" placeholder="What you'll attach or what to match">
+    <label for="r_l">L · Limits and launch</label><input id="r_l" data-k="r_l" placeholder="What not to do, and the call to action">
+    <div class="out" id="r_out"></div>
+    <div class="btns"><button class="pink" data-copy="r_out">Copy my prompt</button></div>
+  </div>
+  <h3>Five power moves</h3>
+  <ol>
+    <li>Ask for questions first: "Before you build, ask me up to 5 questions you need answered."</li>
+    <li>Show, don't describe: attach a screenshot or past product and say "match this feel, not this content."</li>
+    <li>Ask for options, then pick: "Give me 3 directions, one line each, labelled A, B, C."</li>
+    <li>Name your commands: a short word that stands for a whole set of instructions.</li>
+    <li>Critique before you ship: "Review this as a skeptical buyer scrolling TikTok. Fix the top three reasons she'd leave."</li>
+  </ol>
+  <div class="mine"><b>From my own build</b>For my AI videos I named an upgrade command "MAKE IT MORE NIK." One phrase tells Claude: warmer, more faith-rooted, more glam, more me. My videos follow a 4-clip story formula: Hook, Build, Turn, Payoff.</div>
+  <div class="card">
+    <h3 style="margin-top:0">Create your signature commands</h3>
+    <p class="note">Starter set below. Add your own; paste the whole list into your Project instructions in Chapter 4.</p>
+    <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;align-items:end">
+      <div><label for="c_n">Command</label><input id="c_n" placeholder="GLOW IT UP"></div>
+      <div><label for="c_d">What it means</label><input id="c_d" placeholder="Upgrade visuals to luxury pink and gold"></div>
+      <button id="c_add">Add</button>
+    </div>
+    <div class="out" id="c_out"></div>
+    <div class="btns"><button class="pink" data-copy="c_out">Copy commands</button></div>
+  </div>
+  <div class="card" id="ck-prompts"></div>
+</section>
+
+<!-- 3 BRAND BRAIN -->
+<section class="panel" id="brain" data-t="4 · Brand brain">
+  <h2>Chapter 4: Build a brand brain so you never re-explain yourself</h2>
+  <p class="lead">Most overwhelm comes from starting every chat from zero. Claude has four places to hold your brand so it shows up already knowing you.</p>
+  <div class="grid">
+    <div class="card"><h3 style="margin-top:0">Projects</h3><p>A workspace per brand. Its instructions apply to every chat inside it, and its knowledge files (brand guide, product list, past workbooks) are always on hand.</p><span class="tag">Set up first</span></div>
+    <div class="card"><h3 style="margin-top:0">Skills</h3><p>A saved, reusable playbook for one kind of job, like "build an interactive workbook + PDF + QR page." Ask Claude to turn a process you repeat into a skill.</p><span class="tag">Your secret weapon</span></div>
+    <div class="card"><h3 style="margin-top:0">Memory</h3><p>Claude can remember facts and preferences across chats when memory is on. Tell it plainly what to remember, and correct it when something changes.</p><span class="tag">Turn on in settings</span></div>
+    <div class="card"><h3 style="margin-top:0">Styles and preferences</h3><p>Your standing rules for every answer: tone, length, formatting, what to never include.</p><span class="tag">Set once</span></div>
+  </div>
+  <h3>One Project per lane</h3>
+  <p>Keep it to 3 to 5 Projects. More than that and you're back to scattered. Example lanes: your main brand, your course academy, your music, your client service, your day-job reference.</p>
+  <div class="card">
+    <h3 style="margin-top:0">Your brand kit, ready to paste</h3>
+    <p class="note">Fill this once. Copy the result into a Project's instructions.</p>
+    <div class="grid">
+      <div><label for="b_n">Brand name and tagline</label><input id="b_n" data-k="b_n"></div>
+      <div><label for="b_a">Who she is (your buyer, by her moment, not her label)</label><input id="b_a" data-k="b_a"></div>
+      <div><label for="b_v">Voice in 3 words</label><input id="b_v" data-k="b_v" placeholder="warm, direct, faith-rooted"></div>
+      <div><label for="b_c">Colors with hex codes</label><input id="b_c" data-k="b_c"></div>
+      <div><label for="b_f">Fonts</label><input id="b_f" data-k="b_f"></div>
+      <div><label for="b_x">Never do or say</label><input id="b_x" data-k="b_x"></div>
+      <div><label for="b_p">Product ladder with prices</label><input id="b_p" data-k="b_p"></div>
+      <div><label for="b_l">Key links (shop, freebie, socials)</label><input id="b_l" data-k="b_l"></div>
+    </div>
+    <div class="out" id="b_out"></div>
+    <div class="btns"><button class="pink" data-copy="b_out">Copy Project instructions</button></div>
+  </div>
+  <h3>Power user setup</h3>
+  <ol>
+    <li>Project: one workspace per lane.</li>
+    <li>Instructions: your brand kit and signature commands, pasted into the Project.</li>
+    <li>Files: brand guide, product list, best past work, uploaded as Project knowledge.</li>
+    <li>Templates: your favorite prompts saved in a file inside the Project (copy them from the Prompt vault).</li>
+    <li>Output format: tell it how you want things back every time, such as "tables for plans, numbered steps for how-tos, captions under 150 characters."</li>
+    <li>Review loop: after each draft, ask "What would make this better?", fix the top three, then save what you learned back into the instructions.</li>
+  </ol>
+  <div class="mine"><b>From my own build</b>My brand rules live in writing: exact hex colors, KJV for scripture, spell supplied wording exactly, no bold in workbooks, never call a print file ready without checking it. Writing them once saved me from repeating them in every chat.</div>
+  <div class="card" id="ck-brain"></div>
+</section>
+
+<!-- 5 CREATE -->
+<section class="panel" id="create" data-t="5 · Create and research">
+  <h2>Chapter 5: Artifacts, writing and research systems</h2>
+  <p class="lead">Stop asking for random pieces. Ask for finished things you can use, built the same way every time.</p>
+  <h3>Artifacts: finished things, not just answers</h3>
+  <p>An artifact is something Claude builds that lives outside the chat: you can open it, edit it, share a link to it and come back to it. This workbook is one.</p>
+  <table class="stack"><thead><tr><th>Artifact</th><th>What you can make</th><th>How to ask</th></tr></thead><tbody>
+    <tr><td>Interactive docs</td><td>Workbooks, planners, guides, course pages</td><td>"Build this as an interactive workbook with tabs, fill-in fields and checklists."</td></tr>
+    <tr><td>Charts</td><td>Sales over time, best sellers, follower growth</td><td>"Chart my monthly sales from this file."</td></tr>
+    <tr><td>Apps</td><td>Calculators, quizzes, mini games, price tools</td><td>"Make a quiz app that tells her which workbook fits her."</td></tr>
+    <tr><td>Dashboards</td><td>One page with your key numbers</td><td>"Build a dashboard of orders, revenue and top products."</td></tr>
+    <tr><td>Visual outputs</td><td>Slide decks, sheets, designs, flyers, mockups, whiteboards</td><td>"Make a slide deck for my workshop" or "design a flyer for my drop."</td></tr>
+  </tbody></table>
+  <h3>Your writing system</h3>
+  <p>One template per kind of writing. Copy, fill the capitals, paste.</p>
+  <div id="wsys"></div>
+  <h3>Your research system</h3>
+  <p>Claude can search the web and read your files. Always ask for sources and check the ones that matter before you post or spend.</p>
+  <div id="rsys"></div>
+  <div class="mine"><b>From my own build</b>Every workbook I sell, my game arcade and this playbook started as an artifact. I ask for it interactive first, then the printable PDF version.</div>
+  <div class="card" id="ck-create"></div>
+</section>
+
+<!-- 6 AUTOMATE -->
+<section class="panel" id="automate" data-t="6 · Automate">
+  <h2>Chapter 6: Automate the busywork</h2>
+  <p class="lead">If you do it every week the same way, it shouldn't need you. Three kinds of automation cover almost everything.</p>
+  <table class="stack"><thead><tr><th>Type</th><th>Best for</th><th>Examples</th></tr></thead><tbody>
+    <tr><td>Claude scheduled tasks</td><td>Thinking jobs on a timer: plans, drafts, recaps</td><td>Monday content plan; Friday sales recap from Shopify; first-of-month product review</td></tr>
+    <tr><td>Platform automations</td><td>Things that happen inside one app</td><td>Shopify Flow tags and alerts; Shopify Email welcome series; ManyChat keyword DMs; Pinterest auto-Pins from your catalog</td></tr>
+    <tr><td>Zapier or Make</td><td>Moving data between apps that don't talk</td><td>New order to a Google Sheet; new buyer to an email tag; new YouTube Short to a Pin draft</td></tr>
+  </tbody></table>
+  <h3>The five automation tools in Claude</h3>
+  <table class="stack"><thead><tr><th>Tool</th><th>What it is</th><th>Use it when</th></tr></thead><tbody>
+    <tr><td>Skills</td><td>Saved playbooks Claude loads for a kind of job</td><td>You repeat the same process: workbook builds, listings, video packages</td></tr>
+    <tr><td>Agents</td><td>Specialist helpers with their own instructions (Chapter 7)</td><td>A lane needs ongoing work: content, ads, customer care</td></tr>
+    <tr><td>Connectors</td><td>Your apps plugged into Claude (Chapter 8)</td><td>The work lives in Shopify, Canva, Gmail, Notion and similar</td></tr>
+    <tr><td>MCP</td><td>Model Context Protocol, the open standard connectors run on</td><td>An app gives you an MCP link: add it as a custom connector</td></tr>
+    <tr><td>Scheduled tasks</td><td>A prompt that runs on a timer</td><td>Weekly plans, recaps and daily drafts</td></tr>
+  </tbody></table>
+  <div class="card">
+    <h3 style="margin-top:0">How many hours could you get back?</h3>
+    <table class="stack"><thead><tr><th>Task you repeat</th><th>Minutes each</th><th>Times a month</th></tr></thead><tbody id="tt"></tbody></table>
+    <p style="margin-top:16px">Time this costs you every month</p>
+    <div class="big" id="tt_out">0 hrs</div>
+    <p class="note">If automation handles even half, that's the time you get back for rest, family or your next launch.</p>
+  </div>
+  <h3>Scheduled task prompts to copy</h3>
+  <div id="sched"></div>
+  <p class="note">Scheduled tasks and connectors depend on your Claude plan. Each run starts fresh, so write every scheduled prompt so it stands on its own.</p>
+  <div class="mine"><b>From my own build</b>I use a ManyChat keyword so a commenter gets my workbook link in DMs automatically, and a Shopify welcome email that delivers a free 30-day devotional plus a discount. Set once, works while I sleep or work my day job.</div>
+  <div class="card" id="ck-automate"></div>
+</section>
+
+<!-- 5 AGENTS -->
+<section class="panel" id="agents" data-t="7 · Agent team">
+  <h2>Chapter 7: Hire your AI agent team</h2>
+  <p class="lead">An agent is a specialist with a job description: its own instructions, knowledge and tools. Build each one as a Claude Project (or a skill) and talk to it like staff.</p>
+  <div id="agentlist"></div>
+  <div class="card">
+    <h3 style="margin-top:0">Design your own agent</h3>
+    <div class="grid">
+      <div><label for="a_n">Agent name</label><input id="a_n" data-k="a_n" placeholder="Launch Manager"></div>
+      <div><label for="a_j">Its one job</label><input id="a_j" data-k="a_j" placeholder="Take a finished product to a live launch in 7 days"></div>
+      <div><label for="a_i">What it needs to know</label><input id="a_i" data-k="a_i" placeholder="My brand kit, product list, launch calendar"></div>
+      <div><label for="a_t">Tools it uses</label><input id="a_t" data-k="a_t" placeholder="Shopify, Canva, Gmail"></div>
+      <div><label for="a_o">What it hands back</label><input id="a_o" data-k="a_o" placeholder="A checklist, captions, emails, an ad brief"></div>
+      <div><label for="a_r">Rules it never breaks</label><input id="a_r" data-k="a_r" placeholder="Never publish without my approval"></div>
+    </div>
+    <div class="out" id="a_out"></div>
+    <div class="btns"><button class="pink" data-copy="a_out">Copy agent instructions</button></div>
+  </div>
+  <div class="mine"><b>From my own build</b>My first agent was a "Cinematic Storytelling Agent" that turns an idea into a full AI video prompt package. Next came a Creative Director system with my 4-clip formula. Each one started as a prompt I kept retyping.</div>
+  <div class="card" id="ck-agents"></div>
+</section>
+
+<!-- 6 APPS -->
+<section class="panel" id="apps" data-t="8 · App stack">
+  <h2>Chapter 8: Your integration stack</h2>
+  <p class="lead">The goal is fewer tabs, not more apps. Pick one tool per job, connect it, and stop copying and pasting between them.</p>
+  <h3>How to connect apps to Claude</h3>
+  <ol>
+    <li>In Claude, open Settings, then Connectors, and browse the directory. Many apps (Shopify, Canva, Notion, Gmail, Google Calendar, Google Drive, Stripe) connect in one click on paid plans.</li>
+    <li>For an app that gives you a connector link (ElevenLabs offers one), choose "Add custom connector" and paste it.</li>
+    <li>Sign in, approve what it can access, then ask in plain words: "Pull last week's Shopify orders and tell me my best seller."</li>
+  </ol>
+  <div class="card">
+    <label for="appf">Filter by job</label>
+    <select id="appf"><option value="">All jobs</option></select>
+    <table class="stack" style="margin-top:12px"><thead><tr><th>App</th><th>Job</th><th>What it does for you</th><th>How it connects</th><th>Using it</th></tr></thead><tbody id="applist"></tbody></table>
+  </div>
+  <div class="mine"><b>From my own build</b>My podcast characters are voiced in ElevenLabs: a library voice for one host and a clone for the other. I write the dialogue with Claude, marked line by line for each speaker, then generate the audio.</div>
+  <div class="card" id="ck-apps"></div>
+</section>
+
+<!-- 7 ADS -->
+<section class="panel" id="ads" data-t="9 · Ads and targeting">
+  <h2>Chapter 9: Ads that find the right woman</h2>
+  <p class="lead">In 2026 the platforms' AI does most of the targeting. Your job is three things: tracking that's set up right, creative that speaks to one woman, and patience while the system learns.</p>
+  <h3>Where to advertise, and why</h3>
+  <table class="stack"><thead><tr><th>Platform</th><th>AI campaign type</th><th>Best for</th><th>Quick start</th></tr></thead><tbody>
+    <tr><td>Facebook and Instagram</td><td>Advantage+ (automated audience, placements and creative variations)</td><td>Workbooks, apparel, freebie signups</td><td>Install the Facebook and Instagram app on Shopify to connect your pixel and catalog</td></tr>
+    <tr><td>TikTok</td><td>Smart+ with Symphony creative tools; Spark Ads boost your own organic posts</td><td>Story-led products, your best-performing videos</td><td>Install the TikTok app on Shopify; boost a post that's already getting shares</td></tr>
+    <tr><td>Pinterest</td><td>Performance+, with one-click shopping campaigns from the Shopify integration</td><td>Planners, apparel, quotes, faith content; people plan and buy here</td><td>Install the Pinterest app on Shopify and sync your catalog</td></tr>
+    <tr><td>YouTube</td><td>Google Demand Gen and Shorts ads</td><td>Song promos, longer story content</td><td>Install the Google and YouTube app on Shopify</td></tr>
+  </tbody></table>
+  <h3>Target the right woman the right way</h3>
+  <ol>
+    <li>Let creative do the targeting. Call her out by her moment in the first 2 seconds: "If you keep saying yes to people who drain you..."</li>
+    <li>Start broad. Use the platform's AI audience and give it signals (women, a realistic age range, interests like faith, self-care, small business) rather than tight boxes.</li>
+    <li>Retarget warm people: site visitors in the last 30 days, people who watched half your video, your email list, people who played your free games.</li>
+    <li>Build lookalikes from buyers once you have at least 100.</li>
+    <li>Speak in first person. Avoid "Are you depressed?" or "Single moms, this is for you." Platforms restrict ads that assert a viewer's personal traits. Say "I was the woman who..." instead.</li>
+  </ol>
+  <div class="card">
+    <h3 style="margin-top:0">Ad math: what can you afford to pay for a sale?</h3>
+    <div class="grid">
+      <div><label for="m_p">Product price ($)</label><input id="m_p" type="number" inputmode="decimal" data-k="m_p" value="27"></div>
+      <div><label for="m_c">Cost per sale: fees, printing, shipping ($)</label><input id="m_c" type="number" inputmode="decimal" data-k="m_c" value="2"></div>
+      <div><label for="m_d">Daily ad budget ($)</label><input id="m_d" type="number" inputmode="decimal" data-k="m_d" value="15"></div>
+      <div><label for="m_n">Days of testing</label><input id="m_n" type="number" inputmode="numeric" data-k="m_n" value="7"></div>
+    </div>
+    <div class="grid" style="margin-top:16px">
+      <div><p class="note">Break-even cost per sale</p><div class="big" id="m_be">$0</div></div>
+      <div><p class="note">Total test spend</p><div class="big" id="m_ts">$0</div></div>
+      <div><p class="note">Sales needed to break even</p><div class="big" id="m_sn">0</div></div>
+    </div>
+    <p id="m_tip" style="margin-top:12px"></p>
+  </div>
+  <h3>The 3 x 3 creative test</h3>
+  <p>Test 3 hooks on the same offer, each in 3 formats (talking or voiceover video, faceless B-roll with text, a static image or carousel). Give it 5 to 7 days without touching it. Keep the winner, kill the rest, then test 3 new hooks against the winner. Raise a winning budget about 20% every few days instead of doubling it overnight.</p>
+  <h3>Tracking checklist</h3>
+  <div id="trackck"></div>
+  <div class="mine"><b>From my own build</b>I once had an organic post keep getting shares every day for over 100 days. That's exactly the post to boost as a Spark Ad. When my Meta ads were flagged for personal attributes, switching the copy to first person fixed it.</div>
+  <p class="note">Platform features and policies change. Check each ad platform's current policy before launching. Results vary; no ad result is guaranteed.</p>
+  <div class="card" id="ck-ads"></div>
+</section>
+
+<!-- 10 CODE -->
+<section class="panel" id="code" data-t="10 · Claude Code">
+  <h2>Chapter 10: Claude Code, for when you build sites, games and tools</h2>
+  <p class="lead">Claude Code is Claude working directly inside your project's files. If you host workbooks or games on GitHub Pages, this is how you fix, update and build them without being a programmer.</p>
+  <table class="stack"><thead><tr><th>It can</th><th>What that means</th><th>Example for your brand</th></tr></thead><tbody>
+    <tr><td>Explain code</td><td>Tells you in plain words what a file does</td><td>"Explain how the score works in my game, like I'm new to this."</td></tr>
+    <tr><td>Debug</td><td>Finds and fixes what's broken</td><td>"The Join the Drop button doesn't open on phones. Find out why and fix it."</td></tr>
+    <tr><td>Refactor</td><td>Cleans up code so it's easier to reuse</td><td>"Turn this one game into a template I can copy for new games."</td></tr>
+    <tr><td>Build workflows</td><td>Writes small tools that do repeat jobs</td><td>"Make a script that turns each workbook page into a PDF with a QR code page."</td></tr>
+    <tr><td>Work with files</td><td>Reads, edits, renames and organizes many files at once</td><td>"Resize all my product photos to 2048 px and rename them by product."</td></tr>
+  </tbody></table>
+  <h3>Safe habits</h3>
+  <ul>
+    <li>Ask it to explain its plan before it changes anything.</li>
+    <li>Work on a copy or a branch, check the result, then publish.</li>
+    <li>Never paste passwords, API keys or customer data into files you publish.</li>
+    <li>Commit small changes with a clear note so you can always go back.</li>
+  </ul>
+  <div class="mine"><b>From my own build</b>My game arcade, each game world and my Academy workbooks each live in their own GitHub repo on their own subdomain. Claude Code is how a non-coder keeps all of that running.</div>
+  <div class="card" id="ck-code"></div>
+</section>
+
+<!-- 8 LEVEL UP -->
+<section class="panel" id="levelup" data-t="11 · Level-up moves">
+  <h2>Chapter 11: Level-up moves you haven't tried yet</h2>
+  <p class="lead">Pick two. Not ten. Two moves done well beat ten started.</p>
+  <div id="moves"></div>
+  <div class="card" id="ck-levelup"></div>
+</section>
+
+<!-- 9 OS -->
+<section class="panel" id="os" data-t="12 · Anti-overwhelm">
+  <h2>Chapter 12: The anti-overwhelm operating system</h2>
+  <p class="lead">You're not lazy or scattered. You're a builder with too many open doors. This chapter closes some, gently.</p>
+  <h3>The Crown Rule: 1 · 3 · 1</h3>
+  <div class="grid">
+    <div class="card"><div class="big">1</div><p>Lead brand for the next 90 days. Everything else is on pause or autopilot.</p></div>
+    <div class="card"><div class="big">3</div><p>Live offers you actively promote. Not twelve. Three.</p></div>
+    <div class="card"><div class="big">1</div><p>New build per month, and only after the last one is promoted.</p></div>
+  </div>
+  <div class="card">
+    <div class="grid">
+      <div><label for="o_l">My 1 lead brand</label><input id="o_l" data-k="o_l"></div>
+      <div><label for="o_3">My 3 live offers</label><textarea id="o_3" data-k="o_3"></textarea></div>
+      <div><label for="o_p">My parking lot (ideas I'm saving, not starting)</label><textarea id="o_p" data-k="o_p"></textarea></div>
+    </div>
+  </div>
+  <h3>A weekly rhythm that fits around a full-time job</h3>
+  <table class="stack"><thead><tr><th>Day</th><th>Focus</th><th>Time</th><th>Claude does</th></tr></thead><tbody>
+    <tr><td>Sunday</td><td>Plan and batch</td><td>60 min</td><td>Turns your scheduled content plan into scripts and captions</td></tr>
+    <tr><td>Monday</td><td>Build</td><td>60 min</td><td>Drafts the product or page you're working on</td></tr>
+    <tr><td>Tuesday</td><td>Create content</td><td>45 min</td><td>Writes hooks, voice scripts, Pin descriptions</td></tr>
+    <tr><td>Wednesday</td><td>Post your weekly series</td><td>20 min</td><td>Repurposes the episode into clips and emails</td></tr>
+    <tr><td>Thursday</td><td>Ads check</td><td>15 min</td><td>Reads results and suggests one change</td></tr>
+    <tr><td>Friday</td><td>Sales recap and community</td><td>30 min</td><td>Scheduled recap of the week's sales</td></tr>
+    <tr><td>Saturday</td><td>Rest or a live</td><td>Optional</td><td>Nothing. Rest is part of the plan.</td></tr>
+  </tbody></table>
+  <h3>Your 90-day plan</h3>
+  <div class="grid">
+    <div class="card"><h3 style="margin-top:0">Days 1 to 30: Foundation</h3><p>Brand brain set up, tracking installed, welcome email live, one offer with a clear funnel.</p><label for="g1">My month 1 goal</label><input id="g1" data-k="g1"></div>
+    <div class="card"><h3 style="margin-top:0">Days 31 to 60: Traffic</h3><p>Daily posting system running, Pinterest feeding, first $10 to $20 a day ad tests.</p><label for="g2">My month 2 goal</label><input id="g2" data-k="g2"></div>
+    <div class="card"><h3 style="margin-top:0">Days 61 to 90: Scale</h3><p>Scale the winning ad, add a bundle or upsell, invite affiliates or creators.</p><label for="g3">My month 3 goal</label><input id="g3" data-k="g3"></div>
+  </div>
+  <div class="card" id="ck-os"></div>
+</section>
+
+<!-- VAULT -->
+<section class="panel" id="vault" data-t="Prompt vault">
+  <h2>The prompt vault</h2>
+  <p class="lead">Copy, fill the blanks, paste. Words in capitals are blanks for you to replace.</p>
+  <div class="card"><label for="vq">Search the vault</label><input id="vq" placeholder="ads, workbook, email, voice..."></div>
+  <div id="vlist"></div>
+</section>
+
+<!-- RESULT -->
+<section class="panel" id="result" data-t="Your result">
+  <h2>Your CEO bottleneck</h2>
+  <p class="lead">Answer five questions. You'll get your bottleneck type and the three chapters to work first.</p>
+  <div class="card" id="quiz"></div>
+  <div class="btns"><button class="pink" id="qgo">Show my result</button></div>
+  <div class="card" id="qres" hidden></div>
+</section>
+
+</div></main>
+
+<style>footer{background:#321827;color:#E5D6DD;font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}footer a{color:#E8C877}</style>
+<footer class="band"><div class="wrap"><span>© God's Access Academy. For personal use by the purchaser; please don't share or resell.</span><span>Know Your Worth. Guard Your Access.</span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={};try{S=JSON.parse(localStorage.getItem('aiceo')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('aiceo',JSON.stringify(S))}catch(e){}};
+
+/* tabs */
+const panels=$$('.panel');
+$('#tabrow').innerHTML=panels.map(p=>`<a href="#${p.id}" data-id="${p.id}"><span class="dot"></span>${esc(p.dataset.t)}</a>`).join('');
+const show=()=>{const id=(location.hash.slice(1)||'start');const t=panels.find(p=>p.id===id)?id:'start';panels.forEach(p=>p.classList.toggle('on',p.id===t));$$('#tabrow a').forEach(a=>{a.setAttribute('aria-current',a.dataset.id===t);if(a.dataset.id===t)a.scrollIntoView({block:'nearest',inline:'nearest'})})};
+addEventListener('hashchange',()=>{show();scrollTo({top:$('.tabs').offsetTop,behavior:'smooth'})});
+
+/* orbit nodes */
+const orb=['Shopify','Canva','Pinterest','ElevenLabs','TikTok','Meta','Email','Notion'];
+$('#nodes').innerHTML=orb.map((n,i)=>{const a=i/orb.length*Math.PI*2-Math.PI/2,x=200+150*Math.cos(a),y=200+150*Math.sin(a);return`<line x1="200" y1="200" x2="${x}" y2="${y}" stroke="#C8A24E" stroke-opacity=".25"/><circle cx="${x}" cy="${y}" r="30" fill="#4A2338" stroke="#E83D91" stroke-width="1.5"/><text x="${x}" y="${y+4}" text-anchor="middle" fill="#F3E9DC" font-family="Poppins,sans-serif" font-size="10.5">${n}</text>`}).join('');
+
+/* checklists */
+const CK={
+basics:['Learn the four things Claude does','Switch models once to feel the difference','Use the five-ingredient context check on your next big request','Spot which common mistake you make most'],
+empire:['List every brand, page and product in the inventory','Mark which step of the money path each one feeds','Choose what pauses for 90 days'],
+prompts:['Build one prompt with R.O.Y.A.L. and use it today','Write at least 5 signature commands','Ask Claude to critique one product as a skeptical buyer'],
+brain:['Fill in your brand kit','Finish the 6-step power user setup','Create one Project per lane (3 to 5 total)','Upload your brand guide and product list as Project knowledge','Ask Claude to turn your most repeated process into a skill'],
+create:['Make one interactive artifact','Save your writing templates in a Project','Run one research brief with sources before your next launch'],
+automate:['Count your hours in the calculator','Set up one scheduled task','Turn on a welcome email for new subscribers','Set up one keyword auto-DM'],
+agents:['Pick your first 2 agents from the team list','Create a Project for each with its instructions','Give each agent one real task this week'],
+apps:['Connect your store to Claude','Connect your design tool to Claude','Connect your voice or email tool','Remove one app you pay for but don\'t use'],
+ads:['Install pixels through your store\'s ad apps','Pick one offer and one platform to test first','Make 3 hooks x 3 formats','Run a 7-day test without touching it'],
+code:['Ask Claude Code to explain one file in your site','Fix one small thing on your site with it','Have it build one repeat-job tool'],
+levelup:['Choose your 2 level-up moves','Schedule time this week to start the first one'],
+os:['Name your 1 lead brand','Name your 3 live offers','Move everything else to the parking lot','Put the weekly rhythm in your calendar','Write your 3 monthly goals']};
+const allCk=[];
+for(const[k,items]of Object.entries(CK)){const box=$('#ck-'+k);box.innerHTML='<h3 style="margin-top:0">Action steps</h3>'+items.map((t,i)=>{const id=`ck_${k}_${i}`;allCk.push(id);return`<label class="check ${S[id]?'ok':''}"><input type="checkbox" data-ck="${id}" ${S[id]?'checked':''}><span>${esc(t)}</span></label>`}).join('')}
+const extraCk=['Pixel or tag installed on your store','Pixel added to your free game or freebie pages','Purchase and signup events showing in each ads manager','Server-side tracking (Conversions API) turned on through the store app','A thank-you page or email confirms each signup'];
+$('#trackck').innerHTML=extraCk.map((t,i)=>{const id='ck_track_'+i;allCk.push(id);return`<label class="check ${S[id]?'ok':''}"><input type="checkbox" data-ck="${id}" ${S[id]?'checked':''}><span>${esc(t)}</span></label>`}).join('');
+const prog=()=>{const d=allCk.filter(i=>S[i]).length;$('#pbar').style.width=(d/allCk.length*100)+'%';$('#ptext').textContent=`${d} of ${allCk.length} action steps done`;
+ for(const k of Object.keys(CK)){const ids=allCk.filter(i=>i.startsWith('ck_'+k+'_'));const a=$(`#tabrow a[data-id="${k}"]`);if(a)a.classList.toggle('done',ids.every(i=>S[i]))}};
+document.addEventListener('change',e=>{const c=e.target.dataset.ck;if(c){S[c]=e.target.checked;e.target.closest('.check').classList.toggle('ok',e.target.checked);save();prog()}});
+
+/* context checklist */
+const CX=[['Your goal','What you want and what done looks like'],['Your files','Attach the outline, past product or data'],['Your examples','Show something you love, even a competitor'],['Your audience','Who she is, in her moment'],['Your constraints','Length, price, voice, words to avoid, deadline']];
+$('#ctxck').innerHTML=CX.map((c,i)=>`<label class="check ${S['cx'+i]?'ok':''}"><input type="checkbox" data-cx="cx${i}" ${S['cx'+i]?'checked':''}><span>${esc(c[0])}: ${esc(c[1])}</span></label>`).join('');
+document.addEventListener('change',e=>{const m=e.target.dataset.cx;if(m){S[m]=e.target.checked;e.target.closest('.check').classList.toggle('ok',e.target.checked);save()}});
+const sys=(el,arr,pre)=>{$(el).innerHTML=arr.map((v,i)=>`<details><summary>${esc(v[0])}</summary><div class="out" id="${pre}${i}">${esc(v[1])}</div><div class="btns"><button class="copy alt" data-copy="${pre}${i}">Copy</button></div></details>`).join('')};
+sys('#wsys',[['Emails',"Write an email to AUDIENCE about TOPIC. Goal: GOAL. Subject line under 45 characters, a warm opening, 3 short paragraphs, one clear link to OFFER. My brand voice."],
+['Reports',"Turn these notes or numbers into a one-page report: PASTE. Start with the main finding, then what changed, then 3 next steps. Use a table where it helps."],
+['Posts',"Write 3 posts about TOPIC for PLATFORM: one story, one tip, one soft sell for OFFER. Each with a hook line, under LENGTH, and 3 to 5 hashtags."],
+['Scripts',"Write a SECONDS-second video script about TOPIC: hook in the first 2 seconds, 3 beats, a call to action. Mark on-screen text and voiceover separately."],
+['Presentations',"Build a slide deck for TALK OR WORKSHOP: 8 to 10 slides, one idea per slide, speaker notes under each, ending with an offer for OFFER."]],'ws');
+sys('#rsys',[['Summaries',"Summarize this in 5 bullets, then tell me the one thing I should act on: PASTE OR ATTACH."],
+['Comparisons',"Compare OPTION A, OPTION B and OPTION C for MY GOAL in a table: price, pros, cons, best for. Search the web for current details and link your sources."],
+['Briefs',"Research TOPIC and give me a one-page brief: what's happening, who it affects, what it means for my brand, and 3 content ideas. Include sources."],
+['Source review',"Check these claims before I post them: PASTE. For each, tell me if it's supported, with a source, or if I should cut it."],
+['Insights',"Here are my sales and post results: PASTE. What patterns do you see, what's working, and what 2 changes would you test next?"]],'rs');
+
+/* inventory */
+const stat=['Idea','Building','Live, not promoted','Selling','Paused'],step=['Attract','Capture','Convert','Grow','Premium','Hobby'];
+$('#inv').innerHTML=Array.from({length:6},(_,i)=>`<tr><td><input data-k="inv${i}n" aria-label="Brand ${i+1}"></td><td><select data-k="inv${i}s" aria-label="Status ${i+1}"><option value=""></option>${stat.map(s=>`<option>${s}</option>`).join('')}</select></td><td><select data-k="inv${i}p" aria-label="Path step ${i+1}"><option value=""></option>${step.map(s=>`<option>${s}</option>`).join('')}</select></td><td><input data-k="inv${i}w" aria-label="Sends people to ${i+1}"></td></tr>`).join('');
+const invCheck=()=>{let b=0,l=0;for(let i=0;i<6;i++){if(S['inv'+i+'s']==='Building')b++;if(S['inv'+i+'s']==='Live, not promoted')l++}$('#invwarn').textContent=b>1?`You have ${b} things in "Building." Finish one before starting another.`:l>0?`You have ${l} live product${l>1?'s':''} nobody is being sent to. Promote before you build.`:''};
+
+/* time calculator */
+const tasks=['Writing captions','Making product images','Answering DMs','Checking sales and stats','Uploading products','Planning content'];
+$('#tt').innerHTML=tasks.map((t,i)=>`<tr><td><input data-k="tt${i}n" value="${esc(S['tt'+i+'n']??t)}" aria-label="Task"></td><td><input type="number" inputmode="numeric" data-k="tt${i}m" value="${esc(S['tt'+i+'m']??20)}" aria-label="Minutes"></td><td><input type="number" inputmode="numeric" data-k="tt${i}f" value="${esc(S['tt'+i+'f']??8)}" aria-label="Times a month"></td></tr>`).join('');
+const ttCalc=()=>{let m=0;for(let i=0;i<6;i++)m+=(+$(`[data-k="tt${i}m"]`).value||0)*(+$(`[data-k="tt${i}f"]`).value||0);$('#tt_out').textContent=(m/60).toFixed(1)+' hrs'};
+
+/* scheduled prompts */
+const SCH=[['Monday content plan','Every Monday 7 am',"Using my brand kit in this Project, plan this week's content for BRAND: 5 short videos (hook, 4 scenes, caption, hashtags), 3 Pins with keyword-rich descriptions, and 1 email. Each piece points to OFFER. Put it in a table by day."],
+['Friday sales recap','Every Friday 6 pm',"Pull this week's orders from my Shopify store. Tell me revenue, orders, best seller, and which product got zero sales. Compare to last week. End with one action I should take next week."],
+['Daily quote card','Every day 6 am',"Write today's faith-based quote for women about THEME, under 20 words, with a KJV verse reference and a caption under 150 characters ending with a soft call to OFFER."],
+['Monthly product check','1st of each month',"Review my product list. Which products haven't been promoted in 30 days? Suggest one bundle, one price test and one product to retire."]];
+$('#sched').innerHTML=SCH.map((s,i)=>`<details><summary>${esc(s[0])} · ${esc(s[1])}</summary><div class="out" id="sc${i}">${esc(s[2])}</div><div class="btns"><button class="copy alt" data-copy="sc${i}">Copy</button></div></details>`).join('');
+
+/* agents */
+const AG=[['Content Director','Turns one idea into a week of posts','Plans and writes short videos with a 4-clip story (Hook, Build, Turn, Payoff), captions, Pins and emails, in my voice. Always ends with a soft call to one offer.'],
+['Course Architect','Builds workbooks and courses','Builds interactive workbooks in phases with reflection prompts and a personal result at the end, plus a printable PDF with a QR code page. Follows my brand kit exactly.'],
+['Ad Strategist','Plans and reads ads','Writes 5 angles per product (pain, desire, identity, proof, urgency) in first person, suggests a 3x3 test, and reads results weekly. Never makes claims about a viewer\'s personal traits.'],
+['Store Manager','Keeps the shop tidy','Writes product titles, descriptions, SEO and collection copy; reviews sales weekly; flags products with no sales. Asks before changing anything live.'],
+['Voice Producer','Writes audio for AI voices','Writes podcast and voiceover scripts as natural dialogue with pauses and emotion cues, each line labelled by speaker, ready for a voice tool.'],
+['Customer Care','Answers buyers kindly','Drafts replies to buyer emails and DMs using my policies, FAQ and access links. Warm, short, and never promises refunds outside my policy.'],
+['Music Manager','Promotes and licenses songs','Writes song pitches, sync-licensing descriptions, release captions and 15-second hook ideas for each track.']];
+$('#agentlist').innerHTML=AG.map((a,i)=>`<details><summary>${esc(a[0])} · ${esc(a[1])}</summary><div class="out" id="ag${i}">You are my ${esc(a[0])}. ${esc(a[2])} Use the brand kit and files in this Project. Ask me questions when something is unclear. Show drafts for my approval before anything is published.</div><div class="btns"><button class="copy alt" data-copy="ag${i}">Copy instructions</button></div></details>`).join('');
+
+/* apps */
+const AP=[['Shopify','Sell','Your store for digital and physical products','Claude connector; ad apps inside Shopify'],
+['Stripe','Sell','Payment links for services and simple offers','Claude connector'],
+['Stan Store','Sell','Link-in-bio store for digital products','Zapier or Make'],
+['Printful or a print vendor','Sell','Print-on-demand apparel','Shopify app'],
+['Canva','Create','Templates, quote cards, mockups; autofill a template with new text','Claude connector'],
+['ElevenLabs','Create','AI voices for podcasts, voiceovers, characters','Custom connector in Claude'],
+['Higgsfield or OpenArt','Create','AI video and images with consistent characters','Claude connector where available'],
+['Suno','Create','Music and song drafts from your lyrics','Manual: write prompts with Claude'],
+['CapCut','Create','Video editing, captions, templates','Manual'],
+['Notion','Organize','Content calendar, product database, SOPs','Claude connector'],
+['Google Drive, Gmail, Calendar','Organize','Files, inbox and schedule Claude can read and draft in','Claude connectors'],
+['Shopify Email or Klaviyo','Email','Welcome series, abandoned cart, post-purchase','Shopify app'],
+['ManyChat','Email','Keyword auto-DMs on Instagram, Facebook and TikTok','Zapier or Make'],
+['Zapier or Make','Automate','Moves data between apps that don\'t talk','Connects to most apps'],
+['Shopify Flow','Automate','Store automations: tag buyers, alerts, low-stock','Built into Shopify'],
+['Pinterest','Grow','Search-driven traffic; catalog Pins; Performance+ ads','Pinterest app on Shopify'],
+['Meta (Facebook and Instagram)','Grow','Advantage+ ads, retargeting, shop','Facebook and Instagram app on Shopify'],
+['TikTok','Grow','Spark Ads, Smart+ campaigns, TikTok Shop','TikTok app on Shopify'],
+['YouTube and Google','Grow','Shorts, Demand Gen ads, search','Google and YouTube app on Shopify'],
+['GitHub Pages','Host','Free hosting for interactive workbooks and games on your own subdomain','Manual; your domain DNS']];
+const jobs=[...new Set(AP.map(a=>a[1]))];$('#appf').innerHTML+=jobs.map(j=>`<option>${j}</option>`).join('');
+const apps=()=>{const f=$('#appf').value;$('#applist').innerHTML=AP.map((a,i)=>[a,i]).filter(([a])=>!f||a[1]===f).map(([a,i])=>`<tr><td>${esc(a[0])}</td><td>${esc(a[1])}</td><td>${esc(a[2])}</td><td>${esc(a[3])}</td><td><select data-k="app${i}" aria-label="Using ${esc(a[0])}"><option value=""></option><option ${S['app'+i]==='Using'?'selected':''}>Using</option><option ${S['app'+i]==='Want'?'selected':''}>Want</option><option ${S['app'+i]==='Skip'?'selected':''}>Skip</option></select></td></tr>`).join('')};
+$('#appf').addEventListener('change',apps);
+
+/* level up */
+const MV=[['Let Claude work your store','Connect Shopify and ask for bulk product descriptions, SEO fixes, collection copy and weekly sales reports in chat.','Easy'],
+['Autopilot your Pinterest','Sync your Shopify catalog so every product becomes a Pin, then pin 1 to 3 fresh designs a day. Pinterest content keeps working for months.','Easy'],
+['Voice your content without your voice','Use AI voices for faceless reels, podcast episodes and course walkthroughs.','Easy'],
+['Boost your best organic post','Turn a post already getting shares into a Spark Ad or a boosted post with a small daily budget.','Easy'],
+['Build a 5-email welcome series','Deliver the freebie, tell your story, share a win, make a soft offer, then a deadline offer.','Medium'],
+['Turn your process into a skill','Ask Claude to package how you build workbooks (or videos, or stores) into a reusable skill you call by name.','Medium'],
+['Let Claude use a browser for you','With a browser extension, Claude can click through repetitive web tasks like updating listings, while you approve each step.','Medium'],
+['Start an affiliate or creator program','Give creators a code and a commission; they post, you pay only on sales.','Medium'],
+['Compile Shorts into long-form','Stitch a week of short episodes into one longer YouTube video for watch time and search.','Medium'],
+['License your own music to your ads','Use songs you own as ad soundtracks, and pitch them to creators for their content.','Medium'],
+['Bundle and raise your average order','Group 3 related workbooks into one bundle at a discount and offer it after the first purchase.','Medium'],
+['Build a sales dashboard','Have Claude turn your monthly sales export into a dashboard you check in two minutes.','Medium'],
+['Sell done-for-you','Offer to build for women what you teach in your workbooks, at a premium price.','Advanced'],
+['Run a limited drop with preorders','Announce a drop date, collect preorders and emails first, and fund production with the preorders.','Advanced']];
+$('#moves').innerHTML=MV.map((m,i)=>`<label class="check ${S['mv'+i]?'ok':''}"><input type="checkbox" data-mv="mv${i}" ${S['mv'+i]?'checked':''}><span><span class="tag">${m[2]}</span>${esc(m[0])}. ${esc(m[1])}</span></label>`).join('');
+document.addEventListener('change',e=>{const m=e.target.dataset.mv;if(m){S[m]=e.target.checked;e.target.closest('.check').classList.toggle('ok',e.target.checked);save()}});
+
+/* vault */
+const V=[['Product','Workbook builder',"Act as my course designer. Build an interactive workbook called TITLE for WHO SHE IS, in 4 phases with reflection prompts, drop-down choices and a personal result type at the end. Then outline a printable PDF version with a QR code access page. Follow my brand kit. Ask me 5 questions before you start."],
+['Product','Product idea validator',"Here are 3 product ideas: IDEAS. For each, tell me who buys it, what she searches for, the price she'd pay, the free content that leads to it, and a 1 to 10 score for how fast I could sell it. Be honest."],
+['Product','Sales page',"Write a single-scroll sales page for PRODUCT at PRICE: hero, her pain in her words, the turn, what's inside, who it's for and not for, FAQ, final call to action. First person, my brand voice."],
+['Content','Hook generator',"HOOK ME: give me 10 first lines for a TikTok about TOPIC, under 8 words each, for women who FEELING."],
+['Content','4-clip video',"Write a 4-clip AI video: Clip 1 Hook, Clip 2 Build, Clip 3 Turn, Clip 4 Payoff, 8 seconds each. Character: CHARACTER. For each clip give setting, wardrobe, action, camera move and one line of voiceover. End pointing to OFFER."],
+['Content','Repurpose',"REPURPOSE this into a Reel script, a carousel (7 slides), 3 Pin titles with descriptions, and a short email: PASTE."],
+['Content','Podcast dialogue',"Write a podcast scene between SPEAKER 1 and SPEAKER 2 about TOPIC, 3 minutes, natural with pauses, laughter cues and interruptions. Label each line with the speaker's name for a voice tool."],
+['Ads','Ad angles',"Write 5 ad angles for PRODUCT: pain, desire, identity, proof, urgency. Each with primary text under 125 characters, a headline under 40, and a visual idea. First person only; never state the viewer's personal traits."],
+['Ads','Ad results reader',"Here are my ad results: PASTE. Which ad should I keep, which should I turn off, and what one new hook should I test next? Explain in plain words."],
+['Ads','Audience map',"Describe my ideal buyer for PRODUCT: her moment, what she searches on Pinterest, accounts she follows, words she uses, and the objection that stops her buying. Then give me ad audience signals to test."],
+['Email','Welcome series',"Write a 5-email welcome series for people who downloaded FREEBIE: deliver it, my story, a quick win, a soft offer for OFFER, and a 48-hour bonus. Subject lines under 45 characters."],
+['Email','Win-back',"Write 2 emails for past buyers who haven't bought in 60 days, offering NEW PRODUCT with a thank-you discount."],
+['Store','Product listing',"Write a Shopify product listing for PRODUCT: title, 3 benefit bullets, description, what's included, SEO title under 60 characters and meta description under 155."],
+['Store','Weekly store review',"Pull this week's Shopify sales. Rank products by revenue, flag anything with zero sales, and suggest one bundle and one collection change."],
+['Music','Song launch',"Here are my lyrics: PASTE. Give me a music style prompt, 3 title options, the best 15-second section for TikTok, and 3 sync-licensing pitch descriptions."],
+['Planning','Overwhelm reset',"Here's everything on my plate: LIST. Using a 1 lead brand, 3 live offers, 1 new build per month rule, tell me what to keep, pause or drop for the next 90 days, and why."],
+['Planning','Week plan',"I have about 5 hours this week around my job. My lead brand is BRAND and my goal is GOAL. Give me a day-by-day plan with time blocks under 90 minutes."]];
+const vl=()=>{const q=$('#vq').value.toLowerCase();$('#vlist').innerHTML=V.map((v,i)=>[v,i]).filter(([v])=>!q||v.join(' ').toLowerCase().includes(q)).map(([v,i])=>`<details><summary>${esc(v[1])} <span class="tag">${esc(v[0])}</span></summary><div class="out" id="v${i}">${esc(v[2])}</div><div class="btns"><button class="copy alt" data-copy="v${i}">Copy</button></div></details>`).join('')||'<p>No prompts match. Try another word.</p>'};
+$('#vq').addEventListener('input',vl);
+
+/* quiz */
+const Q=[['When you open your laptop to work, you usually...',['Start something new','Polish something nobody has seen','Answer messages and fix small things','Check stats and feel stuck']],
+['How many brands or pages do you post on?',['4 or more','1 to 2, but few people see them','2 to 3, and I do it all by hand','1 to 2, people visit but don\'t buy']],
+['Your biggest frustration is...',['I never finish','Nobody knows I exist','I have no time','People like my stuff but don\'t pay']],
+['Your products are...',['Half-built in many places','Finished and quiet','Selling a little, eating my time','Getting views, few checkouts']],
+['If you had a free Saturday you would...',['Dream up a new brand','Redesign my page again','Catch up on everything','Change my prices']]];
+const R=[['Too Many Crowns','You are a gifted starter. Your ideas are not the problem; open doors are. Your fastest money is in what you already built.',['12 · Anti-overwhelm','2 · Your empire','4 · Brand brain']],
+['The Hidden Gem','Your work is good and finished, but it isn\'t being seen. You need traffic systems, not more products.',['9 · Ads and targeting','11 · Level-up moves','6 · Automate']],
+['The Solo Queen','You are doing every job yourself. It works until it burns you out. You need delegation.',['7 · Agent team','6 · Automate','8 · App stack']],
+['The Leaky Bucket','People find you but don\'t buy. The fix is the path between interest and checkout.',['2 · Your empire','1 · Foundations','9 · Ads and targeting']]];
+$('#quiz').innerHTML=Q.map((q,i)=>`<fieldset style="border:0;padding:0;margin:0 0 18px"><legend style="font-family:'Playfair Display',serif;font-size:19px;color:var(--plum);margin-bottom:6px">${i+1}. ${esc(q[0])}</legend>${q[1].map((o,j)=>`<label class="check"><input type="radio" name="q${i}" value="${j}" ${S['q'+i]==j?'checked':''}><span>${esc(o)}</span></label>`).join('')}</fieldset>`).join('');
+document.addEventListener('change',e=>{if(e.target.name&&/^q\d$/.test(e.target.name)){S[e.target.name]=+e.target.value;save()}});
+const ids={'1':'basics','2':'empire','3':'prompts','4':'brain','5':'create','6':'automate','7':'agents','8':'apps','9':'ads','10':'code','11':'levelup','12':'os'};
+$('#qgo').addEventListener('click',()=>{const c=[0,0,0,0];let n=0;Q.forEach((_,i)=>{if(S['q'+i]!=null){c[S['q'+i]]++;n++}});const r=$('#qres');r.hidden=false;if(n<Q.length){r.innerHTML='<p>Answer all five questions to see your result.</p>';return}
+ const t=c.indexOf(Math.max(...c)),x=R[t];const who=S.name?esc(S.name)+', you are':'You are';
+ r.innerHTML=`<p class="note">Your result</p><h2>${who} ${esc(x[0])}</h2><p>${esc(x[1])}</p><h3>Work these chapters first</h3><ol>${x[2].map(ch=>`<li><a href="#${ids[ch.split(' ')[0]]}">${esc(ch)}</a></li>`).join('')}</ol><p class="note">Come back in 30 days and retake it. Your bottleneck will move as you grow.</p>`});
+
+/* live outputs */
+const roy=()=>{const v=k=>(S[k]||'').trim();const parts=[v('r_r'),v('r_o'),v('r_y')&&'Brand rules: '+v('r_y'),v('r_a')&&'Use these assets: '+v('r_a'),v('r_l')&&'Limits and next step: '+v('r_l')].filter(Boolean);$('#r_out').textContent=parts.length?parts.join('\n\n')+'\n\nBefore you build, ask me up to 5 questions you need answered.':'Your prompt builds here as you type.'};
+const defCmd=[['MAKE IT MINE','Rewrite in my brand voice: warmer, more direct, more me'],['GLOW IT UP','Upgrade the visuals: more luxury, more white space, stronger hierarchy'],['SELL IT SOFT','Add a gentle call to action to my best-fit offer'],['CUT IT IN HALF','Same message, half the words'],['HOOK ME','10 scroll-stopping first lines under 8 words'],['CHECK THE FACTS','Flag every price, date, claim or verse I should verify before posting']];
+const cmds=()=>{const l=S.cmds||defCmd;$('#c_out').textContent='My commands. When I type one, do this:\n'+l.map(c=>`${c[0]}: ${c[1]}`).join('\n')};
+$('#c_add').addEventListener('click',()=>{const n=$('#c_n').value.trim().toUpperCase(),d=$('#c_d').value.trim();if(!n||!d)return;S.cmds=[...(S.cmds||defCmd),[n,d]];$('#c_n').value='';$('#c_d').value='';save();cmds()});
+const brand=()=>{const v=k=>(S[k]||'').trim()||'(fill in)';$('#b_out').textContent=`You are working for my brand, ${v('b_n')}.\nWho we serve: ${v('b_a')}.\nVoice: ${v('b_v')}.\nColors: ${v('b_c')}. Fonts: ${v('b_f')}.\nNever: ${v('b_x')}.\nProducts: ${v('b_p')}.\nLinks: ${v('b_l')}.\nAlways ask before publishing anything. When unsure, ask me one question rather than guessing.`};
+const agent=()=>{const v=k=>(S[k]||'').trim()||'(fill in)';$('#a_out').textContent=`You are my ${v('a_n')}. Your one job: ${v('a_j')}.\nWhat you know: ${v('a_i')}.\nTools you use: ${v('a_t')}.\nWhat you hand back: ${v('a_o')}.\nRules you never break: ${v('a_r')}.`};
+const money=()=>{const p=+S.m_p||0,c=+S.m_c||0,d=+S.m_d||0,n=+S.m_n||0;const be=Math.max(p-c,0),ts=d*n;$('#m_be').textContent='$'+be.toFixed(2);$('#m_ts').textContent='$'+ts.toFixed(0);$('#m_sn').textContent=be?Math.ceil(ts/be):'–';
+ $('#m_tip').textContent=be&&d<be?'Your daily budget is less than one sale\'s worth. Optimize for email signups first, then sell to the list.':be&&be<20?'Low-price products rarely profit on the first sale from ads. Plan an upsell or bundle so each buyer is worth more.':'Watch cost per sale against your break-even number, not likes or views.'};
+
+/* bind fields */
+$$('[data-k]').forEach(el=>{const k=el.dataset.k;if(S[k]!=null&&el.tagName!=='SELECT'||el.tagName==='SELECT'&&S[k])el.value=S[k];else if(el.value)S[k]=el.value});
+const refresh=()=>{roy();brand();agent();money();ttCalc();invCheck()};
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(k){S[k]=e.target.value;save();refresh()}});
+document.addEventListener('change',e=>{const k=e.target.dataset.k;if(k){S[k]=e.target.value;save();refresh()}});
+
+/* copy */
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=document.getElementById(b.dataset.copy).textContent;const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(err){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'}setTimeout(()=>b.textContent=o,1800)});
+
+apps();vl();cmds();refresh();prog();show();
+}
+</script>
+</body>
+</html>
