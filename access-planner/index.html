@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Access Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Poppins:wght@400;500;600&display=swap">
+<style>
+/* VOICE: warm, royal, encouraging big sister — luxury without fuss
+   IDEA: a royal access pass for your day; tasks pass through three gates
+   PICTURE: the live schedule itself, with large hanging times and a gold-and-pink keyhole meter
+   COLOUR and TYPE: Royal Plum ground, Pearl cards, Champagne Gold rules, Signature Pink accent; Great Vibes script + Cinzel caps + Poppins
+   LAYOUT: modest crest header, live meter, four tabs (Setup, Tasks, Gates, Schedule) in one calm column */
+:root{color-scheme:dark;--plum:#321827;--plum2:#22101b;--gold:#C8A24E;--gold2:#E3C77E;--pink:#E83D91;--pearl:#F3E9DC;--ink:#171416;--soft:#d9c8cf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#4a2239 0%,transparent 60%),var(--plum);color:var(--pearl);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{margin:0;font-weight:500}
+.cz{font-family:Cinzel,Georgia,serif;letter-spacing:.04em}
+button,select,input,textarea{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{padding:28px 0 8px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.crest{width:84px;height:96px}
+.brand{font-size:13px;color:var(--gold2)}
+.ttl{font-family:"Great Vibes",cursive;font-size:clamp(44px,9vw,64px);line-height:1;color:var(--pink);text-shadow:0 2px 0 #00000055,0 0 18px #e83d9140}
+.sub{font-size:clamp(17px,2.6vw,21px);color:var(--pearl);margin-top:4px}
+.verse{border-top:1px solid #c8a24e66;border-bottom:1px solid #c8a24e66;margin:14px 0 0;padding:10px 0;font-style:italic;color:var(--soft);font-size:15px}
+.verse b{font-style:normal;color:var(--gold2);font-weight:500}
+.sample{font-size:13px;color:var(--soft);margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(max-width:520px){.hd{grid-template-columns:1fr}.crest{width:64px;height:74px}}
+</style>
+<header class="wrap">
+  <div class="hd">
+    <svg class="crest" viewBox="0 0 84 96" aria-hidden="true">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3DFA2"/><stop offset=".5" stop-color="#C8A24E"/><stop offset="1" stop-color="#8E6B25"/></linearGradient>
+        <linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7DB8"/><stop offset="1" stop-color="#B81E68"/></linearGradient>
+      </defs>
+      <path d="M42 90 C18 72 4 56 4 34 C4 18 16 8 28 8 C35 8 40 12 42 17 C44 12 49 8 56 8 C68 8 80 18 80 34 C80 56 66 72 42 90Z" fill="url(#p)" stroke="url(#g)" stroke-width="4"/>
+      <path d="M14 26 C18 16 26 13 32 14" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="42" cy="40" r="9" fill="#22101b" stroke="url(#g)" stroke-width="2"/>
+      <path d="M37 46 L47 46 L50 66 L34 66Z" fill="#22101b" stroke="url(#g)" stroke-width="2"/>
+      <path d="M30 4 L36 0 L42 5 L48 0 L54 4 L52 10 L32 10Z" fill="url(#g)"/>
+    </svg>
+    <div>
+      <div class="brand cz">GOD'S ACCESS ACADEMY</div>
+      <h1 class="ttl">Guard Your Day</h1>
+      <div class="sub">The Access Planner for busy moms</div>
+    </div>
+  </div>
+  <p class="verse">“So teach us to number our days, that we may apply our hearts unto wisdom.” <b>Psalm 90:12 (KJV)</b></p>
+  <p class="sample" id="sampleNote">Start with step I, then tap the tasks your day needs. Your plan saves on this device. <button class="lnk" id="fresh">Clear my planner</button></p>
+</header>
+
+<style>
+.meter{margin:18px 0 0;background:linear-gradient(160deg,#3f1e33,#22101b);border:1px solid #c8a24e80;border-radius:20px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;box-shadow:0 10px 30px #0006}
+.big{font-family:Cinzel,serif;font-size:clamp(30px,6vw,44px);line-height:1.05;color:var(--gold2)}
+.msg{font-size:15px;color:var(--pearl);margin-top:6px}
+.bar{height:14px;border-radius:9px;background:#ffffff18;overflow:hidden;margin-top:12px;display:flex}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft);margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.pill{justify-self:start;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+@media(max-width:520px){.meter{grid-template-columns:1fr}}
+</style>
+<section class="wrap">
+  <div class="meter" aria-live="polite">
+    <div>
+      <div class="big" id="mBig"></div>
+      <div class="msg" id="mMsg"></div>
+      <div class="bar" id="mBar"></div>
+      <div class="legend" id="mLeg"></div>
+    </div>
+    <div class="pill" id="mPill"></div>
+  </div>
+</section>
+
+<style>
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:20px 0 0;background:#22101b;border:1px solid #c8a24e55;border-radius:16px;padding:6px;position:sticky;top:6px;z-index:5}
+.tabs button{min-height:48px;border:0;border-radius:11px;background:transparent;color:var(--soft);cursor:pointer;font-size:14px;font-weight:500;line-height:1.15;padding:4px}
+.tabs button small{display:block;font-family:Cinzel,serif;font-size:13px;color:var(--gold)}
+.tabs button[aria-selected=true]{background:linear-gradient(180deg,#ff5aa5,#c8246f);color:#fff;box-shadow:0 3px 12px #e83d9166}
+.tabs button[aria-selected=true] small{color:#ffe7f2}
+.panel{padding:20px 0 40px}
+.panel[hidden]{display:none}
+.lede{color:var(--soft);margin:0 0 16px;max-width:62ch}
+.h2{font-family:Cinzel,serif;font-size:clamp(22px,4vw,30px);color:var(--gold2);margin:0 0 6px}
+.card{background:var(--pearl);color:var(--ink);border-radius:18px;padding:16px;box-shadow:0 8px 24px #0005}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+label.f{display:block;font-size:14px;font-weight:500;color:#5b3a4b;margin-bottom:6px}
+select,input[type=text],input[type=number],textarea{width:100%;min-height:46px;border-radius:12px;border:1.5px solid #c8a24e;background:#fffaf3;color:var(--ink);padding:8px 12px}
+textarea{min-height:90px;resize:vertical}
+.lnk{background:none;border:0;color:var(--pink);font-weight:600;text-decoration:underline;cursor:pointer;padding:6px 0;min-height:44px}
+.btn{min-height:48px;border-radius:999px;border:0;padding:0 22px;font-weight:600;cursor:pointer;background:linear-gradient(180deg,#ff5aa5,#c8246f);color:#fff;box-shadow:0 4px 14px #e83d9155}
+.btn.gold{background:linear-gradient(180deg,#f0d78f,#b48c33);color:var(--ink)}
+.btn.ghost{background:transparent;border:1.5px solid var(--gold);color:var(--gold2);box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-size:15px}
+.chk input{width:22px;height:22px;accent-color:var(--pink);flex:none}
+</style>
+<nav class="wrap"><div class="tabs" role="tablist">
+  <button role="tab" data-tab="setup" aria-selected="true"><small>I</small>My day</button>
+  <button role="tab" data-tab="tasks" aria-selected="false"><small>II</small>Tasks</button>
+  <button role="tab" data-tab="gates" aria-selected="false"><small>III</small>Gates</button>
+  <button role="tab" data-tab="sched" aria-selected="false"><small>IV</small>Schedule</button>
+</div></nav>
+
+<main class="wrap">
+<section class="panel" id="p-setup">
+  <h2 class="h2">Set the shape of your day</h2>
+  <p class="lede">Tell the planner what's already fixed. Everything else gets built around it, and the schedule updates the moment you change something.</p>
+  <div class="grid" id="setupGrid"></div>
+  <h2 class="h2" style="margin-top:26px">The things you can't control</h2>
+  <p class="lede">We can't stop every interruption, but we can make room for it. Each one you tick adds grace time to every task so one surprise doesn't wreck the whole day.</p>
+  <div class="card" id="bufBox"></div>
+</section>
+
+<style>
+.cat{margin:0 0 22px}
+.cat h3{font-family:Cinzel,serif;font-size:18px;color:var(--gold2);margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.cat h3::before{content:"";width:12px;height:12px;transform:rotate(45deg);background:var(--c);border:1px solid var(--gold);flex:none}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.tk{border-radius:16px;background:#ffffff0d;border:1.5px solid #c8a24e55;overflow:hidden}
+.tk.on{background:var(--pearl);color:var(--ink);border-color:var(--pink);box-shadow:0 6px 18px #e83d9133}
+.tk>button{width:100%;min-height:56px;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:none;border:0;color:inherit;padding:12px 14px;cursor:pointer;font-weight:500}
+.tk>button .t{font-size:13px;color:var(--gold2);white-space:nowrap}
+.tk.on>button .t{color:#a0336b}
+.tk .opts{padding:0 14px 14px;display:grid;gap:8px}
+.tk .opts select{min-height:44px;font-size:16px}
+.tk .opts .mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.add{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:8px;align-items:end}
+@media(max-width:520px){.add{grid-template-columns:1fr 1fr}.add .btn{grid-column:1/-1}}
+</style>
+<section class="panel" id="p-tasks" hidden>
+  <h2 class="h2">Choose what today needs</h2>
+  <p class="lede">Tap a task to add it. Then pick how big it is, how important it is, and when it fits best. The times and the total change as you go.</p>
+  <div id="cats"></div>
+  <div class="cat" style="--c:var(--gold)">
+    <h3>Add your own</h3>
+    <div class="card add">
+      <div><label class="f" for="cName">Task</label><input type="text" id="cName" placeholder="e.g. Call the school"></div>
+      <div><label class="f" for="cMin">Minutes</label><input type="number" id="cMin" min="5" max="480" step="5" value="30"></div>
+      <button class="btn" id="cAdd">Add task</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.gate{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;margin-bottom:14px}
+.gn{width:52px;height:52px;border-radius:14px;background:linear-gradient(180deg,#f0d78f,#b48c33);color:var(--ink);display:grid;place-items:center;font-family:Cinzel,serif;font-size:20px;font-weight:700}
+.gate h3{font-family:Cinzel,serif;font-size:19px;color:var(--plum);margin:0 0 2px}
+.gate p{margin:0 0 10px;font-size:15px;color:#4a3340}
+.top3{margin:0;padding-left:22px}
+.top3 li{margin:4px 0;font-weight:500}
+</style>
+<section class="panel" id="p-gates" hidden>
+  <h2 class="h2">Three gates guard your access</h2>
+  <p class="lede">Your time is access. Not everything and everyone gets it today. Decide ahead of time, so you don't have to decide in the middle of the chaos.</p>
+  <div class="card gate"><div class="gn">I</div><div>
+    <h3>The Gate of Confusion</h3>
+    <p>When you don't know what to do next, come back to these. If only these get done, today was a win.</p>
+    <ol class="top3" id="top3"></ol></div></div>
+  <div class="card gate"><div class="gn">II</div><div>
+    <h3>The Gate of Distraction</h3>
+    <p>Scrolling and side quests ask for access all day. Choose your rule now.</p>
+    <label class="f" for="gPhone">During task blocks my phone will be</label>
+    <select id="gPhone" data-g="phone"><option>On Do Not Disturb</option><option>In another room</option><option>Face down, calls only</option><option>Used only as my timer</option></select>
+    <label class="f" for="gSocial" style="margin-top:10px">I'll check social media and messages</label>
+    <select id="gSocial" data-g="social"><option>Only on my breaks</option><option>Once at lunch, once at night</option><option>After my Must tasks are done</option><option>Not today, it's a fast day</option></select>
+  </div></div>
+  <div class="card gate"><div class="gn">III</div><div>
+    <h3>The Gate of Disruption</h3>
+    <p>Kids, calls and surprises will come. Disruption doesn't get to undo your whole day.</p>
+    <label class="f" for="gDis">When my day gets interrupted, I will</label>
+    <select id="gDis" data-g="dis"><option>Pause, breathe, and go back to the same block</option><option>Swap in a 10-minute task, then return</option><option>Move the block to my Release List without guilt</option><option>Handle it, then restart from my next Must</option></select>
+    <label class="f" for="gPray" style="margin-top:10px">My reset words when it gets loud</label>
+    <textarea id="gPray" data-g="pray"></textarea>
+  </div></div>
+</section>
+
+<style>
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:end;margin-bottom:12px}
+.prog{font-size:14px;color:var(--soft)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.bk{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:12px;margin:0 0 10px}
+.tm{font-family:Cinzel,serif;font-size:20px;line-height:1.1;color:var(--gold2);text-align:right;padding-top:12px;white-space:nowrap}
+.tm small{display:block;font-family:Poppins,sans-serif;font-size:13px;color:var(--soft);margin-top:4px}
+.bx{background:var(--pearl);color:var(--ink);border-radius:16px;padding:12px 14px;border-left:8px solid var(--c);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.bx h3{font-size:17px;font-weight:600;margin:0}
+.bx p{margin:2px 0 0;font-size:14px;color:#5b3a4b}
+.bx .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:13px;border-radius:999px;padding:2px 10px;background:#32182712;color:var(--plum)}
+.tag.must{background:var(--pink);color:#fff}
+.bk.fix .bx{background:#ffffff14;color:var(--pearl);border-left-color:var(--gold)}
+.bk.fix .bx p{color:var(--soft)}
+.bk.rst .bx{background:transparent;border:1.5px dashed #c8a24e88;border-left:8px solid #c8a24e88;color:var(--pearl)}
+.bk.rst .bx p{color:var(--soft)}
+.bk.done .bx{opacity:.55}.bk.done h3{text-decoration:line-through}
+.bk.now .bx{box-shadow:0 0 0 3px var(--pink),0 8px 22px #e83d9155}
+.ck{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:#fff;cursor:pointer;display:grid;place-items:center;color:#fff;font-size:20px}
+.bk.done .ck{background:var(--pink);border-color:var(--pink)}
+.rel{margin-top:22px}
+.rel h3{font-family:Cinzel,serif;color:var(--plum);font-size:19px;margin:0 0 4px}
+.rel ul{margin:8px 0 0;padding-left:20px}
+.rules{margin-top:14px;display:grid;gap:6px;font-size:15px}
+.rules b{color:var(--plum)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--pearl);border:1px solid var(--gold);border-radius:999px;padding:10px 18px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s}
+.toast.show{opacity:1}
+@media(max-width:420px){.bk{grid-template-columns:4.3em minmax(0,1fr);gap:8px}.tm{font-size:17px}}
+</style>
+<section class="panel" id="p-sched" hidden>
+  <div class="sh">
+    <div><h2 class="h2">Your access schedule</h2><div class="prog" id="prog"></div></div>
+    <div class="row"><button class="btn gold" id="copy">Copy my schedule</button></div>
+  </div>
+  <ol class="tl" id="tl"></ol>
+  <div class="card rel" id="relBox"></div>
+  <div class="card rel">
+    <h3>My access rules today</h3>
+    <div class="rules" id="rules"></div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid #c8a24e55;padding:26px 0 40px;text-align:center;color:var(--soft);font-size:14px}
+footer .tag2{font-family:Cinzel,serif;color:var(--gold2);font-size:17px;margin-bottom:6px}
+footer a{color:var(--pink);font-weight:600}
+</style>
+<footer class="wrap">
+  <div class="tag2">Know Your Worth. Guard Your Access.™</div>
+  <div>A God's Access Academy tool · @godsaccess</div>
+  <p class="row" style="justify-content:center;margin-top:12px"><a href="https://godsaccess.com/collections/gods-access-academy">More Academy workbooks</a><span aria-hidden="true">·</span><a href="https://play.godsaccess.com">Free God's Access games</a></p>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const C={home:'#E83D91',food:'#C8A24E',kids:'#9B6BD3',purpose:'#5FB3A9',self:'#F29BC1',custom:'#C8A24E'};
+const CATS=[['home','Home'],['food','Food'],['kids','Kids'],['purpose','Purpose & business'],['self','Pour into you']];
+const T=[
+['kitchen','home','Kitchen reset',[['Quick wipe-down',15],['Dishes + counters',30],['Deep clean',60]],'any'],
+['bath','home','Bathrooms',[['1 bathroom, quick',15],['1 bathroom, full',30],['2 bathrooms, quick',30],['2 bathrooms, full',60],['3 bathrooms, full',90]],'before'],
+['laundry','home','Laundry (hands-on time)',[['1 load',20],['2 loads',35],['3+ loads',50],['Finish + fold what\'s left',40]],'any'],
+['tidy','home','Tidy up',[['10-minute sweep',10],['Main rooms',25],['Whole house',60]],'any'],
+['floors','home','Vacuum / mop',[['High-traffic spots',20],['Whole house',45]],'before'],
+['sheets','home','Change sheets',[['My bed',15],['All beds',35]],'any'],
+['cook','food','Cook',[['Quick meal',30],['Full dinner',60],['Meal prep for the week',120]],'before'],
+['groc','food','Groceries',[['Order online',15],['Pickup order',30],['In-store trip',75]],'before'],
+['lunch','food','Pack lunches & snacks',[['Tomorrow only',15],['Whole week',40]],'evening'],
+['hw','kids','Homework help',[['Light night',20],['Big project',45]],'kids'],
+['bed','kids','Baths & bedtime routine',[['Quick',30],['Full routine',45]],'evening'],
+['run','kids','School / activity run',[['Short drive',30],['Practice or event',90]],'any'],
+['play','kids','Quality time',[['Quick connect',20],['Game or outing',60]],'kids'],
+['deco','kids','Holiday decorating',[['A few touches',45],['Put up the tree',90],['Whole house',150]],'kids'],
+['brand','purpose','Brand / business work',[['Focused 30',30],['1 hour',60],['Deep work block',120]],'any'],
+['film','purpose','Film or edit content',[['One short',30],['Episode',90],['Batch a week',150]],'before'],
+['pod','purpose','Podcast / audio recording',[['Short segment',30],['Full episode',60],['Record + edit',90]],'before'],
+['study','purpose','Course or study time',[['Quick lesson',30],['Study session',60]],'any'],
+['pray','self','Prayer & devotion',[['Quick moment',10],['Devotion',20],['Quiet time',30]],'early'],
+['move','self','Move your body',[['Walk or stretch',15],['Workout',30],['Long workout',45]],'any'],
+['rest','self','Real rest, no phone',[['Pause',15],['Nap or soak',30]],'any'],
+['ready','self','Get ready / self-care',[['Quick',20],['Full glam or hair day',60]],'early']];
+const TM={};T.forEach(t=>TM[t[0]]={id:t[0],cat:t[1],name:t[2],opts:t[3],when:t[4]});
+const WHEN=[['early','First thing'],['before','Before kids get home'],['any','Anytime'],['kids','With the kids'],['evening','Evening']];
+const PRI=[['must','Must'],['should','Should'],['bonus','Bonus']];
+const BUF=[['kidsInt','My kids interrupt a lot',10],['calls','Calls & texts pull at me',5],['errand','Surprise errands pop up',10],['tod','A baby or toddler is home with me',15],['low','I\'m not feeling 100%',10]];
+const ENERGY={low:['Running low — rest every hour',60],steady:['Steady — rest every 90 min',90],high:['Ready to go — rest every 2 hours',120]};
+const KEY='ga-access-planner';
+let st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const BLANK=()=>({setup:{start:420,end:1320,work:0,ws:540,we:1020,wfh:0,kids:900,dinner:1080,energy:'steady'},buf:{},tasks:{},custom:[],gates:{phone:'On Do Not Disturb',social:'Only on my breaks',dis:'Pause, breathe, and go back to the same block',pray:''},done:{}});
+if(!st||!st.setup)st=BLANK();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=m=>{m=((m%1440)+1440)%1440;let h=Math.floor(m/60),mm=m%60,ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(mm).padStart(2,'0')+' '+ap};
+const dur=m=>{const h=Math.floor(m/60),r=m%60;return h?(h+'h'+(r?' '+r+'m':'')):r+'m'};
+const times=(a,b)=>{let o=[];for(let m=a;m<=b;m+=15)o.push(m);return o};
+const opt=(v,l,sel)=>`<option value="${v}"${String(v)===String(sel)?' selected':''}>${esc(l)}</option>`;
+const tsel=(id,val,a,b,extra='')=>`<select id="${id}" data-s="${id}">${extra}${times(a,b).map(m=>opt(m,fmt(m),val)).join('')}</select>`;
+
+function renderSetup(){
+ const s=st.setup;
+ $('setupGrid').innerHTML=`
+ <div class="card"><label class="f" for="start">My day starts</label>${tsel('start',s.start,300,720)}
+  <label class="f" for="end" style="margin-top:10px">I want to be done by</label>${tsel('end',s.end,1080,1440)}</div>
+ <div class="card"><label class="f" for="work">Work today</label><select id="work" data-s="work">${opt(1,'Yes, I work today',s.work)}${opt(0,'No work today',s.work)}</select>
+  <div class="row" style="margin-top:10px;${s.work?'':'display:none'}"><div style="flex:1"><label class="f" for="ws">From</label>${tsel('ws',s.ws,300,1320)}</div><div style="flex:1"><label class="f" for="we">To</label>${tsel('we',s.we,300,1440)}</div></div>
+  <label class="chk" style="${s.work?'':'display:none'}"><input type="checkbox" data-s="wfh" ${s.wfh?'checked':''}> I work from home</label></div>
+ <div class="card"><label class="f" for="kids">Kids get home</label>${tsel('kids',s.kids,540,1260,opt(0,'They\'re home all day',s.kids)+opt(-1,'No kids home today',s.kids))}
+  <label class="f" for="dinner" style="margin-top:10px">Family dinner</label>${tsel('dinner',s.dinner,960,1260,opt(-1,'No set dinner time',s.dinner))}</div>
+ <div class="card"><label class="f" for="energy">My energy today</label><select id="energy" data-s="energy">${Object.entries(ENERGY).map(([k,v])=>opt(k,v[0],s.energy)).join('')}</select>
+  <p style="margin:10px 0 0;font-size:14px;color:#5b3a4b">Rest blocks are built in. A rested mom is not a lazy mom.</p></div>`;
+ $('bufBox').innerHTML=BUF.map(b=>`<label class="chk"><input type="checkbox" data-b="${b[0]}" ${st.buf[b[0]]?'checked':''}> ${esc(b[1])} <span class="tag">+${b[2]}%</span></label>`).join('')+`<p style="margin:8px 0 0;font-weight:600;color:var(--plum)">Grace buffer: +${bufPct()}% on every task</p>`;
+}
+const bufPct=()=>Math.min(40,BUF.reduce((a,b)=>a+(st.buf[b[0]]?b[2]:0),0));
+
+function taskCard(t,on,cfg){
+ const mins=on?t.opts[cfg.o][1]:t.opts[0][1];
+ return `<div class="tk${on?' on':''}"><button data-tog="${t.id}" aria-pressed="${on}"><span>${esc(t.name)}</span><span class="t">${on?dur(mins):'+ add'}</span></button>${on?`<div class="opts">
+ <select data-o="${t.id}" aria-label="${esc(t.name)} size">${t.opts.map((o,i)=>opt(i,o[0]+' · '+dur(o[1]),cfg.o)).join('')}</select>
+ <div class="mini"><select data-p="${t.id}" aria-label="Priority">${PRI.map(p=>opt(p[0],p[1],cfg.p)).join('')}</select>
+ <select data-w="${t.id}" aria-label="Best time">${WHEN.map(w=>opt(w[0],w[1],cfg.w)).join('')}</select></div>
+ ${t.custom?`<button class="lnk" data-del="${t.id}">Remove</button>`:''}</div>`:''}</div>`;
+}
+function renderTasks(){
+ let h=CATS.map(([c,n])=>`<div class="cat" style="--c:${C[c]}"><h3>${n}</h3><div class="tg">${T.filter(t=>t[1]===c).map(t=>taskCard(TM[t[0]],!!st.tasks[t[0]],st.tasks[t[0]])).join('')}</div></div>`).join('');
+ if(st.custom.length)h+=`<div class="cat" style="--c:${C.custom}"><h3>My own tasks</h3><div class="tg">${st.custom.map(c=>taskCard({id:c.id,name:c.name,opts:[[c.name,c.min]],custom:1},true,st.tasks[c.id])).join('')}</div></div>`;
+ $('cats').innerHTML=h;
+}
+
+function build(){
+ const s=st.setup,buf=bufPct(),every=ENERGY[s.energy][1];
+ const S=+s.start,E=+s.end;const K=+s.kids===0?S:(+s.kids===-1?1e9:+s.kids);
+ const fixed=[];
+ if(+s.work&&+s.we>+s.ws)fixed.push({a:+s.ws,b:+s.we,name:'Work',note:s.wfh?'Use breaks for 2-minute wins: swap laundry, thaw dinner, refill water.':'Focus here. Home will be waiting.',fix:1});
+ if(+s.dinner>0)fixed.push({a:+s.dinner,b:+s.dinner+30,name:'Family dinner',note:'Phones down. This is the reason for all of it.',fix:1});
+ fixed.sort((x,y)=>x.a-y.a);
+ let free=[],t=S;
+ for(const f of fixed){if(f.b<=S||f.a>=E)continue;if(f.a>t)free.push([t,Math.min(f.a,E)]);t=Math.max(t,f.b)}
+ if(t<E)free.push([t,E]);
+ const all=Object.entries(st.tasks).map(([id,c])=>{const base=TM[id]||st.custom.find(x=>x.id===id);if(!base)return null;
+  const isC=!TM[id];const name=isC?base.name:base.name;const raw=isC?base.min:base.opts[c.o][1];const sub=isC?'':base.opts[c.o][0];
+  return {id,name,sub,cat:isC?'custom':base.cat,raw,eff:Math.max(5,Math.round(raw*(1+buf/100)/5)*5),p:c.p,w:c.w}}).filter(Boolean);
+ const pr={must:0,should:1,bonus:2},wr={early:0,before:1,any:2,kids:3,evening:4};
+ let q=[...all].sort((a,b)=>pr[a.p]-pr[b.p]||wr[a.w]-wr[b.w]||b.eff-a.eff);
+ const dEnd=+s.dinner>0?+s.dinner+30:K;
+ const ok=(x,t)=>x.w==='kids'?t>=K:x.w==='evening'?t>=Math.max(K===1e9?S:K,dEnd===1e9?S:dEnd):true;
+ const out=[];let openMin=free.reduce((a,f)=>a+f[1]-f[0],0);
+ for(const [a,b] of free){
+  let t=a,run=0;
+  while(t<b&&q.length){
+   if(run>=every&&t+10<=b){out.push({a:t,b:t+10,name:'Breathe & reset',note:'Water, stretch, one deep prayer. Then back in.',rst:1});t+=10;run=0;continue}
+   let i=q.findIndex(x=>ok(x,t)&&t+x.eff<=b&&!(x.w==='before'&&t+x.eff>K&&q.some(y=>y.w!=='before'&&ok(y,t)&&t+y.eff<=b)));
+   if(i<0){const nxt=q.filter(x=>t+x.eff<=b).map(x=>x.w==='kids'?K:x.w==='evening'?Math.max(K,dEnd):1e9).filter(v=>v>t&&v<b);
+    if(nxt.length){const n=Math.min(...nxt);out.push({a:t,b:n,name:'Open grace time',note:'Unplanned on purpose. Catch up, rest, or get ahead.',rst:1});t=n;run=0;continue}break}
+   const x=q.splice(i,1)[0];out.push({a:t,b:t+x.eff,...x});t+=x.eff;run+=x.eff;
+  }
+ }
+ const sched=out.concat(fixed.filter(f=>f.b>S&&f.a<E)).sort((x,y)=>x.a-y.a);
+ return {sched,rel:q,openMin,buf,all};
+}
+
+function render(){
+ const r=build(),s=st.setup;
+ const planned=r.sched.filter(x=>!x.fix&&x.name!=='Open grace time').reduce((a,x)=>a+x.b-x.a,0);
+ const need=r.all.reduce((a,x)=>a+x.eff,0),left=r.openMin-planned;
+ const grace=r.all.reduce((a,x)=>a+x.eff-x.raw,0);
+ $('mBig').textContent=r.all.length?dur(need)+' of tasks':'Your day, guarded';
+ const fixedMin=r.sched.filter(x=>x.fix).reduce((a,x)=>a+x.b-x.a,0),span=Math.max(1,+s.end-+s.start);
+ $('mMsg').textContent=!r.all.length?'Set your day in step I, then pick your tasks in step II. Your schedule builds itself.':r.rel.length?`You planned more than today can hold. ${r.rel.length} task${r.rel.length>1?' was':'s were'} released to tomorrow so the day stays doable.`:left>=45?`It all fits, with ${dur(left)} of open time to protect. Guard it.`:`It fits, but it's tight. Stay inside your gates today.`;
+ const pct=v=>Math.max(0,Math.min(100,v/span*100))+'%';
+ $('mBar').innerHTML=`<i style="width:${pct(fixedMin)};background:var(--gold)"></i><i style="width:${pct(planned-grace)};background:var(--pink)"></i><i style="width:${pct(grace)};background:#ff9ccb"></i>`;
+ $('mLeg').innerHTML=`<span style="--c:var(--gold)">Fixed ${dur(fixedMin)}</span><span style="--c:var(--pink)">Tasks ${dur(Math.max(0,planned-grace))}</span><span style="--c:#ff9ccb">Grace ${dur(grace)}</span><span style="--c:#ffffff30">Open ${dur(Math.max(0,left))}</span>`;
+ const p=$('mPill');p.style.display=r.all.length?'':'none';p.textContent=r.rel.length?'Over by '+dur(r.rel.reduce((a,x)=>a+x.eff,0)):left>=45?'Day fits':'Tight fit';
+ p.style.background=r.rel.length?'#ffd9e9':left>=45?'linear-gradient(180deg,#f0d78f,#b48c33)':'#ffe9b8';p.style.color='#171416';
+ const now=new Date(),nm=now.getHours()*60+now.getMinutes();
+ const done=r.sched.filter(x=>!x.rst&&st.done[x.name+x.a]).length,tot=r.sched.filter(x=>!x.rst).length;
+ $('prog').textContent=`${done} of ${tot} blocks complete · ${fmt(+s.start)} to ${fmt(+s.end)}`;
+ $('tl').innerHTML=r.sched.map(x=>{const k=x.name+x.a,d=st.done[k];
+  const cls=['bk',x.fix?'fix':'',x.rst?'rst':'',d?'done':'',nm>=x.a&&nm<x.b?'now':''].join(' ');
+  const wl=WHEN.find(w=>w[0]===x.w);
+  return `<li class="${cls}" style="--c:${x.fix?'var(--gold)':C[x.cat]||'#c8a24e'}"><div class="tm">${fmt(x.a)}<small>${dur(x.b-x.a)}</small></div><div class="bx"><div><h3>${esc(x.name)}</h3>${x.sub?`<p>${esc(x.sub)}</p>`:''}${x.note?`<p>${esc(x.note)}</p>`:''}${x.id==='laundry'?'<p>Start the washer first. It runs while you do the next block.</p>':''}${x.p?`<div class="tags"><span class="tag ${x.p}">${x.p[0].toUpperCase()+x.p.slice(1)}</span>${wl?`<span class="tag">${wl[1]}</span>`:''}<span class="tag">ends ${fmt(x.b)}</span></div>`:''}</div>${x.rst?'':`<button class="ck" data-done="${esc(k)}" aria-label="Mark ${esc(x.name)} done">${d?'✓':''}</button>`}</div></li>`}).join('')||'<li class="card">Add a few tasks in step II and your schedule appears here.</li>';
+ $('relBox').innerHTML=`<h3>Release List</h3><p style="margin:0;color:#4a3340;font-size:15px">${r.rel.length?'Not failed. Reassigned. These move to tomorrow so today stays peaceful.':'Nothing released today. Everything you chose has a home.'}</p>${r.rel.length?'<ul>'+r.rel.map(x=>`<li>${esc(x.name)} · ${dur(x.eff)}</li>`).join('')+'</ul>':''}`;
+ const musts=r.all.filter(x=>x.p==='must').slice(0,3);
+ $('top3').innerHTML=musts.length?musts.map(x=>`<li>${esc(x.name)}</li>`).join(''):'<li>Mark up to three tasks as Must in step II.</li>';
+ const g=st.gates;
+ $('rules').innerHTML=`<div><b>Top 3:</b> ${musts.map(x=>esc(x.name)).join(' · ')||'Choose your Musts'}</div><div><b>Phone:</b> ${esc(g.phone)}</div><div><b>Social:</b> ${esc(g.social)}</div><div><b>If interrupted:</b> ${esc(g.dis)}</div>${g.pray?`<div><b>Reset words:</b> “${esc(g.pray)}”</div>`:''}<div><b>Grace buffer:</b> +${r.buf}% on every task</div>`;
+ 
+ window.__r=r;save();
+}
+function gatesInit(){for(const el of document.querySelectorAll('[data-g]'))el.value=st.gates[el.dataset.g]||el.value||''}
+function all(){renderSetup();renderTasks();gatesInit();render()}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
+
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;
+ for(const x of document.querySelectorAll('.tabs button'))x.setAttribute('aria-selected',x===b);
+ for(const p of document.querySelectorAll('.panel'))p.hidden=p.id!=='p-'+b.dataset.tab;});
+document.addEventListener('change',e=>{const el=e.target,d=el.dataset;
+ if(d.s){st.setup[d.s]=el.type==='checkbox'?(el.checked?1:0):(isNaN(+el.value)?el.value:+el.value);st.sample=0;if(d.s==='work')renderSetup()}
+ else if(d.b){st.buf[d.b]=el.checked?1:0;renderSetup()}
+ else if(d.o){st.tasks[d.o].o=+el.value;renderTasks()}
+ else if(d.p){st.tasks[d.p].p=el.value}
+ else if(d.w){st.tasks[d.w].w=el.value}
+ else if(d.g){st.gates[d.g]=el.value}
+ else return;render();});
+$('gPray').addEventListener('input',e=>{st.gates.pray=e.target.value;render()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tog],[data-done],[data-del]');if(!b)return;
+ if(b.dataset.tog){const id=b.dataset.tog;if(st.tasks[id]){delete st.tasks[id]}else{const t=TM[id];st.tasks[id]={o:t.opts.length>1?1:0,p:'should',w:t.when}}renderTasks()}
+ else if(b.dataset.del){const id=b.dataset.del;st.custom=st.custom.filter(c=>c.id!==id);delete st.tasks[id];renderTasks()}
+ else{const k=b.dataset.done;st.done[k]=!st.done[k];if(st.done[k])toast('Done. That access was well spent.')}
+ render();});
+$('cAdd').addEventListener('click',()=>{const n=$('cName').value.trim(),m=Math.max(5,Math.min(480,+$('cMin').value||30));if(!n){$('cName').focus();return}
+ const id='c'+Date.now();st.custom.push({id,name:n,min:m});st.tasks[id]={o:0,p:'should',w:'any'};$('cName').value='';renderTasks();render();toast('Added: '+n)});
+$('fresh').addEventListener('click',()=>{const c=$('fresh');if(!c.dataset.sure){c.dataset.sure=1;c.textContent='Tap again to clear everything';setTimeout(()=>{delete c.dataset.sure;c.textContent='Clear my planner'},4000);return}st=BLANK();
+ all();document.querySelector('[data-tab=setup]').click();toast('Fresh page. Your day, your access.');delete $('fresh').dataset.sure;$('fresh').textContent='Clear my planner'});
+$('copy').addEventListener('click',async()=>{const r=window.__r;const txt='GUARD YOUR DAY — my access schedule\n\n'+r.sched.map(x=>`${fmt(x.a)} – ${fmt(x.b)}  ${x.name}${x.sub?' ('+x.sub+')':''}`).join('\n')+(r.rel.length?'\n\nRelease List: '+r.rel.map(x=>x.name).join(', '):'')+'\n\nKnow Your Worth. Guard Your Access.';
+ try{await navigator.clipboard.writeText(txt);toast('Schedule copied')}catch(err){toast('Copy is blocked here. Try a screenshot instead.')}});
+all();
+}
+</script>
+</body>
+</html>
