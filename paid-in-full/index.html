@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paid In Full</title>
+<meta name="description" content="Paid In Full: the faith-based vision board where every goal is a check already signed and paid. A God’s Access Academy tool.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a queen's private altar — warm, certain, luxurious, never preachy.
+   IDEA: a checkbook from Heaven — every goal is a check already signed "Jesus" and waiting to be cashed.
+   PICTURE: a gold heart-keyhole you unlock each day; pearl bank checks with pink "PAID IN FULL" stamps.
+   COLOUR and TYPE: royal plum ground, pearl checks, signature pink, champagne gold; Great Vibes script, Cinzel caps, Playfair, Poppins.
+   LAYOUT: one phone-first column — modest title, tabs, the working ritual right at the top. */
+:root{color-scheme:dark;--bg:#321827;--deep:#1f0f19;--ink:#F3E9DC;--pearl:#F3E9DC;--plum:#321827;--gold:#C8A24E;--pink:#E83D91;--soft:#d9c7cf;--blk:#171416}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#4a2238 0%,var(--bg) 55%,var(--deep) 100%) fixed;color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{margin:0;font-weight:500;text-wrap:balance}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:22px 0 8px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand .script{font-family:"Great Vibes",cursive;font-size:clamp(44px,9vw,60px);line-height:1;color:var(--pink);text-shadow:0 2px 0 #7d1748,0 0 24px rgba(232,61,145,.35)}
+.brand .sub{font-family:Cinzel,serif;font-size:13px;color:var(--gold);margin-top:4px}
+.meta{font-size:13px;color:var(--soft);text-align:right}
+.meta b{color:var(--gold);font-weight:600}
+#sync{display:inline-block;margin-top:4px;font-size:12px;color:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:rgba(31,15,25,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(200,162,78,.3)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:var(--soft);text-decoration:none;padding:13px 14px;font-size:15px;border-bottom:2px solid transparent;min-height:44px}
+nav a.on{color:var(--pearl);border-color:var(--pink)}
+.view{display:none;padding:22px 0 60px}
+.view.on{display:block}
+.btn{font-size:16px;border:0;border-radius:999px;padding:11px 20px;min-height:44px;background:var(--pink);color:#fff;font-weight:600}
+.btn.gold{background:linear-gradient(180deg,#e2c37a,var(--gold));color:var(--blk)}
+.btn.ghost{background:transparent;color:var(--pearl);border:1px solid rgba(243,233,220,.4)}
+.note{font-size:13px;color:var(--soft)}
+</style>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="script">Paid In Full</div><div class="sub">The God's Access Vision Board</div></div>
+    <div class="meta"><div><b id="mPaid">0</b> of <b id="mTot">0</b> paid · <b id="mSteps">0</b> steps done · <b id="mKeys">0</b> keys</div><span id="sync">Saves on this device</span></div>
+  </header>
+</div>
+<nav><div class="wrap">
+  <a href="#today" data-v="today">Today</a>
+  <a href="#board" data-v="board">My Checks</a>
+  <a href="#receipts" data-v="receipts">Receipts</a>
+  <a href="#notes" data-v="notes">Notes</a>
+  <a href="#lockscreen" data-v="lockscreen">Lock Screen</a>
+</div></nav>
+
+<style>
+.ritual{display:grid;gap:16px}
+.door{display:flex;align-items:center;gap:18px;background:linear-gradient(135deg,rgba(200,162,78,.16),rgba(232,61,145,.10));border:1px solid rgba(200,162,78,.45);border-radius:22px;padding:18px}
+.door button{flex:none;width:118px;height:118px;border:0;background:none;padding:0}
+.door svg{width:100%;height:100%;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45));transition:transform .5s}
+.door.open svg{transform:scale(1.06) rotate(-4deg)}
+.door h2{font-family:"Playfair Display",serif;font-size:clamp(22px,4.6vw,30px);line-height:1.1}
+.door p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.card{background:rgba(243,233,220,.06);border:1px solid rgba(243,233,220,.16);border-radius:20px;padding:18px}
+.lbl{font-family:Cinzel,serif;color:var(--gold);font-size:13px;display:flex;align-items:center;gap:8px}
+.lbl .n{width:24px;height:24px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-size:12px;flex:none}
+.decl{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(21px,4.4vw,27px);line-height:1.3;margin:10px 0 8px;color:var(--pearl)}
+.verse{font-size:14px;color:var(--soft)}
+.verse b{color:var(--gold);font-weight:500}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.stepline{display:flex;gap:12px;align-items:flex-start;margin-top:12px;font-size:17px}
+.chk{appearance:none;flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--gold);background:transparent;display:grid;place-items:center;margin:0;cursor:pointer}
+.chk:checked{background:var(--pink);border-color:var(--pink)}
+.chk:checked::after{content:"";width:8px;height:14px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.signed{font-family:"Great Vibes",cursive;font-size:40px;color:var(--pink);line-height:1}
+.streak{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}
+.streak div{aspect-ratio:1;border-radius:10px;border:1px solid rgba(200,162,78,.4);display:grid;place-items:center;font-size:12px;color:var(--soft)}
+.streak div.k{background:var(--gold);color:var(--blk);font-weight:600;border-color:var(--gold)}
+</style>
+<main class="wrap">
+<section class="view" id="v-today">
+  <div class="ritual">
+    <div class="door" id="door">
+      <button id="unlock" aria-label="Unlock today">
+        <svg viewBox="0 0 100 96"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dc9a"/><stop offset=".5" stop-color="#C8A24E"/><stop offset="1" stop-color="#8a6a26"/></linearGradient><radialGradient id="pg" cx=".35" cy=".3"><stop offset="0" stop-color="#ff9ccb"/><stop offset="1" stop-color="#b81f6c"/></radialGradient></defs><path d="M50 90C20 68 5 50 5 32 5 17 17 6 31 6c8 0 15 4 19 11 4-7 11-11 19-11 14 0 26 11 26 26 0 18-15 36-45 58z" fill="url(#gg)"/><path d="M50 82C25 63 13 48 13 33c0-10 8-19 18-19 8 0 14 5 19 13 5-8 11-13 19-13 10 0 18 9 18 19 0 15-12 30-37 49z" fill="#321827"/><circle cx="50" cy="40" r="8" fill="url(#gg)"/><path d="M46 45l-3 19h14l-3-19z" fill="url(#gg)"/><circle cx="27" cy="30" r="3.4" fill="url(#pg)"/><circle cx="73" cy="30" r="3.4" fill="url(#pg)"/><circle cx="50" cy="73" r="3" fill="url(#pg)"/></svg>
+      </button>
+      <div><h2 id="doorH">Tap the heart to open today</h2><p id="doorP">Sixty seconds. One declaration, one faith step, one signature.</p></div>
+    </div>
+    <div class="card">
+      <div class="lbl"><span class="n">1</span>Today's declaration · <span id="tGoal"></span></div>
+      <p class="decl" id="tDecl"></p>
+      <div class="verse" id="tVerse"></div>
+      <div class="row"><button class="btn ghost" id="hear" hidden>Hear it</button><button class="btn ghost" id="nextGoal">Another check</button></div>
+    </div>
+    <div class="card">
+      <div class="lbl"><span class="n">2</span>Today's faith step</div>
+      <div id="tStep"></div>
+    </div>
+    <div class="card">
+      <div class="lbl"><span class="n">3</span>Sign today's check</div>
+      <div id="tSign"></div>
+      <div class="streak" id="week"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:16px}
+.chq{position:relative;text-align:left;border:0;padding:0;border-radius:14px;overflow:hidden;color:var(--plum);background:var(--pearl);box-shadow:0 10px 24px rgba(0,0,0,.35);width:100%}
+.chq .pat{position:absolute;inset:0;opacity:.5;background:repeating-radial-gradient(circle at 100% 0,transparent 0 9px,rgba(200,162,78,.18) 9px 10px),repeating-linear-gradient(115deg,transparent 0 14px,rgba(232,61,145,.05) 14px 15px)}
+.chq .in{position:relative;padding:14px 16px 12px;border:1.5px solid var(--gold);margin:6px;border-radius:10px;display:grid;gap:6px}
+.chq .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:Cinzel,serif;font-size:12px;color:#7a5a22}
+.chq .ic{width:38px;height:38px;border-radius:10px;background:var(--plum);display:grid;place-items:center;flex:none}
+.chq .ic svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.chq .pay{font-family:Cinzel,serif;font-size:11px;color:#7a5a22}
+.chq .amt{font-family:"Playfair Display",serif;font-size:21px;line-height:1.15;border-bottom:1px solid rgba(50,24,39,.35);padding-bottom:4px}
+.chq .ft{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;font-size:12px;color:#5d4250}
+.chq .sig{font-family:"Great Vibes",cursive;font-size:30px;color:var(--pink);line-height:.9;border-bottom:1px solid rgba(50,24,39,.35);padding:0 6px}
+.chq .bar{height:6px;border-radius:6px;background:rgba(50,24,39,.15);overflow:hidden}
+.chq .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--pink))}
+.chq .ph{height:130px;background-size:cover;background-position:center;border-radius:8px}
+.stamp{position:absolute;right:14px;top:40%;transform:rotate(-14deg);font-family:Cinzel,serif;font-weight:700;font-size:22px;color:var(--pink);border:3px double var(--pink);padding:4px 12px;border-radius:8px;opacity:.88;background:rgba(243,233,220,.6);pointer-events:none}
+</style>
+<section class="view" id="v-board">
+  <div class="row" style="margin:0 0 14px;justify-content:space-between"><p class="note" style="margin:0;flex:1 1 260px">Every goal is already written and signed. Tap a check to add your picture, work the steps, write notes and stamp it when it lands.</p><button class="btn gold" id="addG">Write a new check</button></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<style>
+.wform{display:grid;gap:10px}
+.wform select,.wform input,.sheet input,.sheet textarea{width:100%;min-height:46px;border-radius:12px;border:1px solid rgba(243,233,220,.3);background:rgba(23,20,22,.5);color:var(--pearl);padding:10px 12px}
+.ledger{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.ledger li{background:var(--pearl);color:var(--plum);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border-left:5px solid var(--gold)}
+.ledger time{font-family:Cinzel,serif;font-size:12px;color:#7a5a22;white-space:nowrap}
+.ledger small{display:block;color:#8a6a7a;font-size:12px}
+.x{border:0;background:none;color:#a0607e;font-size:20px;min-width:44px;min-height:44px}
+</style>
+<section class="view" id="v-receipts">
+  <div class="card">
+    <h2 style="font-family:'Playfair Display',serif;font-size:26px">Log a receipt</h2>
+    <p class="note" style="margin:4px 0 12px">Proof it's coming: a sale, a payment made, a call back, a good report card. Small counts.</p>
+    <form class="wform" id="wf"><select id="wg" aria-label="Which check"></select><input id="wt" placeholder="What happened?" maxlength="200" autocomplete="off"><button class="btn gold">Add receipt</button></form>
+  </div>
+  <ul class="ledger" id="ledger"></ul>
+</section>
+
+<style>
+.nlist{display:grid;gap:12px;margin-top:16px}
+.nc{background:var(--pearl);color:var(--plum);border-radius:12px;padding:14px 16px;border-top:4px solid var(--pink)}
+.nc h4{margin:0;font-family:"Playfair Display",serif;font-size:19px;font-weight:500;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.nc p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.nc small{display:block;font-family:Cinzel,serif;font-size:11px;color:#7a5a22;margin-top:8px}
+.nf textarea,.sheet textarea{min-height:110px;resize:vertical;width:100%;border-radius:12px;border:1px solid rgba(243,233,220,.3);background:rgba(23,20,22,.5);color:var(--pearl);padding:10px 12px}
+.nf input{width:100%;min-height:46px;border-radius:12px;border:1px solid rgba(243,233,220,.3);background:rgba(23,20,22,.5);color:var(--pearl);padding:10px 12px}
+</style>
+<section class="view" id="v-notes">
+  <div class="card">
+    <h2 style="font-family:'Playfair Display',serif;font-size:26px">Notes</h2>
+    <p class="note" style="margin:4px 0 12px">Ideas, numbers, phone numbers, prayers, what God put on your heart. Each check also has its own notes inside it.</p>
+    <form class="wform nf" id="nf"><input id="nt" placeholder="Title (optional)" maxlength="80" autocomplete="off"><textarea id="nb" placeholder="Write it down…" maxlength="4000"></textarea><button class="btn gold">Save note</button></form>
+  </div>
+  <div class="nlist" id="nlist"></div>
+  <div id="cnotes"></div>
+</section>
+
+<style>
+.lsw{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:640px){.lsw{grid-template-columns:minmax(0,1fr)}}
+.poster{aspect-ratio:9/19.5;width:100%;max-width:320px;margin:0 auto;border-radius:28px;overflow:hidden;position:relative;background:radial-gradient(90% 40% at 50% 8%,#5a2742,#321827 55%,#170a12);border:1px solid rgba(200,162,78,.5);padding:22% 8% 8%;display:flex;flex-direction:column;gap:8px;text-align:center}
+.poster .t{font-family:"Great Vibes",cursive;color:var(--pink);font-size:clamp(34px,11vw,44px);line-height:1}
+.poster .s{font-family:Cinzel,serif;color:var(--gold);font-size:10px}
+.poster ul{list-style:none;padding:0;margin:8px 0;display:grid;gap:7px;text-align:left}
+.poster li{display:flex;gap:8px;align-items:center;font-size:12px;line-height:1.25;color:var(--pearl)}
+.poster li svg{width:16px;height:16px;flex:none;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.poster li.p{color:var(--gold)}
+.poster li.p::after{content:"PAID";font-family:Cinzel,serif;font-size:9px;color:var(--pink);border:1px solid var(--pink);border-radius:4px;padding:0 4px;margin-left:auto}
+.poster .v{margin-top:auto;font-family:"Playfair Display",serif;font-style:italic;font-size:12px;color:var(--soft)}
+.poster .h{font-size:10px;color:var(--gold)}
+.focus{position:fixed;inset:0;z-index:20;background:#000;display:none;place-items:center;padding:0}
+.focus.on{display:grid}
+.focus .poster{max-width:none;height:100vh;width:auto;border-radius:0;border:0}
+</style>
+<section class="view" id="v-lockscreen">
+  <div class="lsw">
+    <div class="poster" id="poster"></div>
+    <div class="card">
+      <h2 style="font-family:'Playfair Display',serif;font-size:26px">See it every time you pick up your phone</h2>
+      <p>Your board, sized for a phone lock screen. It updates as you stamp checks.</p>
+      <ol style="padding-left:20px;margin:8px 0 14px">
+        <li>Tap <b>Full screen</b>, then take a screenshot.</li>
+        <li>Crop to the poster and set it as your lock screen.</li>
+        <li>Re-screenshot each time a check gets stamped.</li>
+      </ol>
+      <div class="row"><button class="btn" id="fs">Full screen</button><button class="btn ghost" id="pr">Print my checks</button></div>
+      <p class="note">Printing gives you every check on paper for your wall, mirror or prayer closet.</p>
+    </div>
+  </div>
+</section>
+</main>
+<div class="focus" id="focus" role="dialog" aria-label="Lock screen poster, tap to close"><div class="poster" id="poster2"></div></div>
+
+<style>
+.scrim{position:fixed;inset:0;z-index:30;background:rgba(10,4,8,.7);display:none;align-items:flex-end;justify-content:center}
+.scrim.on{display:flex}
+.sheet{background:var(--deep);border:1px solid rgba(200,162,78,.4);border-bottom:0;border-radius:22px 22px 0 0;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;padding:18px 18px 34px}
+.sheet h3{font-family:"Playfair Display",serif;font-size:24px}
+.sheet .sec{margin-top:18px}
+.sheet .sec>.lbl{margin-bottom:8px}
+.sl{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(243,233,220,.08)}
+.sl span{flex:1}
+.sl.d span{text-decoration:line-through;color:var(--soft)}
+.trk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.big{font-family:"Playfair Display",serif;font-size:clamp(32px,8vw,44px);color:var(--gold);line-height:1}
+.mbar{height:10px;border-radius:10px;background:rgba(243,233,220,.12);overflow:hidden;margin-top:8px}
+.mbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--pink))}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.close{float:right;border:0;background:none;color:var(--pearl);font-size:28px;min-width:44px;min-height:44px;line-height:1}
+@media print{nav,.top .meta,.view,.scrim,.focus,footer,.ob{display:none!important}body{background:#fff}#printBoard{display:grid!important}}
+#printBoard{display:none;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+#printBoard .chq{box-shadow:none;break-inside:avoid}
+</style>
+<style>
+footer{border-top:1px solid rgba(200,162,78,.3);margin-top:10px;padding:26px 0 40px;font-size:13px;color:var(--soft)}
+footer h3{font-family:Cinzel,serif;font-size:13px;color:var(--gold);margin:0 0 10px}
+footer a{color:var(--gold)}
+.ob{position:fixed;inset:0;z-index:40;background:radial-gradient(120% 70% at 50% 0%,#5a2742,#321827 55%,#170a12);display:none;overflow-y:auto;padding:28px max(5vw,16px) 40px}
+.ob.on{display:block}
+.ob .in{max-width:640px;margin:0 auto;display:grid;gap:16px}
+.ob h2{font-family:"Playfair Display",serif;font-size:clamp(26px,6vw,36px);line-height:1.1}
+.ob input{width:100%;min-height:48px;border-radius:12px;border:1px solid rgba(243,233,220,.35);background:rgba(23,20,22,.5);color:var(--pearl);padding:10px 14px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
+.chip{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid rgba(200,162,78,.5);background:rgba(243,233,220,.05);color:var(--pearl);border-radius:14px;padding:10px 12px;min-height:56px;font-size:14px}
+.chip svg{width:22px;height:22px;flex:none;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.chip[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.chip[aria-pressed=true] svg{stroke:#fff}
+.ics{display:flex;flex-wrap:wrap;gap:8px}
+.ics button{width:46px;height:46px;border-radius:12px;border:1px solid rgba(200,162,78,.5);background:transparent;display:grid;place-items:center}
+.ics button[aria-pressed=true]{background:var(--gold)}
+.ics svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ics button[aria-pressed=true] svg{stroke:var(--plum)}
+.sheet select{width:100%;min-height:46px;border-radius:12px;border:1px solid rgba(243,233,220,.3);background:#241220;color:var(--pearl);padding:10px 12px}
+</style>
+<footer><div class="wrap">
+  <h3>My board</h3>
+  <div class="row" style="margin:0 0 16px"><button class="btn ghost" id="bk">Download a backup</button><label class="btn ghost" style="display:inline-grid;place-items:center">Restore a backup<input type="file" accept=".json,application/json" id="rs" hidden></label><button class="btn ghost" id="nm">Change my name</button><button class="btn ghost" id="rst">Start over</button></div>
+  <p>Your board saves privately in this browser on this device. Nobody else can see it, including us. Download a backup once a week. If you clear your browser data or switch phones, restore your backup to bring everything back.</p>
+  <p>Paid In Full is a faith-based planning and encouragement tool for personal use. It is not financial, credit, legal, real-estate or medical advice, and results are not guaranteed: your outcomes depend on your own choices and circumstances. Talk with a qualified professional before major money or credit decisions. Scripture is from the King James Version.</p>
+  <p>Due to the digital nature of this product, all sales are final and non-refundable. For personal use only. Please don't share, resell or redistribute your link.</p>
+  <p>© <span id="yr"></span> God’s Access · <a href="https://godsaccess.com">godsaccess.com</a> · Know Your Worth. Guard Your Access.™</p>
+</div></footer>
+
+<div class="ob" id="ob"><div class="in">
+  <div class="brand"><div class="script">Paid In Full</div><div class="sub">The God's Access Vision Board</div></div>
+  <h2>Heaven already wrote the check. Let's fill in your name.</h2>
+  <p>Every goal on this board is a check made out to you, signed and already paid. Each day you open it, declare it, take one faith step and sign for it.</p>
+  <label>What should your checks say?<input id="obN" placeholder="Your first name" maxlength="30" autocomplete="given-name"></label>
+  <div><div class="lbl" style="margin-bottom:10px">Pick your first checks. You can add your own later.</div><div class="chips" id="obC"></div></div>
+  <div class="row"><button class="btn gold" id="obGo">Write my checks</button><span class="note" id="obMsg"></span></div>
+</div></div>
+
+<div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="printBoard"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const KEY='paidinfull_board_v1';
+const IC={
+tee:'<path d="M8 3L3 6l2 4 3-1v12h8V9l3 1 2-4-5-3c-1 2-2 3-4 3S9 5 8 3z"/>',
+screen:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 7v6m-3-3 3 3 3-3M8 21h8"/>',
+mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/>',
+home:'<path d="M3 11l9-8 9 8M5 9v12h14V9"/><path d="M10 21v-6h4v6"/>',
+car:'<path d="M3 16v-4l2-5h14l2 5v4z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+gauge:'<path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/>',
+coins:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+kids:'<circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 21c0-4 2.5-7 5-7s5 3 5 7M13 21c0-3 2-5 4-5s4 2 4 5"/>',
+heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+plane:'<path d="M2 13l20-8-6 15-4-6z"/><path d="M12 14l10-9"/>',
+book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>',
+crown:'<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>',
+brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>'};
+const svg=k=>'<svg viewBox="0 0 24 24">'+(IC[k]||IC.crown)+'</svg>';
+const V=[
+['Habakkuk 2:2','Write the vision, and make it plain upon tables, that he may run that readeth it.'],
+['Jeremiah 29:11','For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.'],
+['Philippians 4:13','I can do all things through Christ which strengtheneth me.'],
+['Philippians 4:19','But my God shall supply all your need according to his riches in glory by Christ Jesus.'],
+['Psalm 37:4','Delight thyself also in the LORD; and he shall give thee the desires of thine heart.'],
+['Proverbs 16:3','Commit thy works unto the LORD, and thy thoughts shall be established.'],
+['Proverbs 3:5','Trust in the LORD with all thine heart; and lean not unto thine own understanding.'],
+['Isaiah 43:19','Behold, I will do a new thing; now it shall spring forth; shall ye not know it?'],
+['Matthew 6:33','But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you.'],
+['Ephesians 3:20','Now unto him that is able to do exceeding abundantly above all that we ask or think.'],
+['Proverbs 31:25','Strength and honour are her clothing; and she shall rejoice in time to come.'],
+['Deuteronomy 8:18','For it is he that giveth thee power to get wealth.'],
+['Isaiah 32:18','My people shall dwell in a peaceable habitation, and in sure dwellings, and in quiet resting places.'],
+['Psalm 121:8','The LORD shall preserve thy going out and thy coming in from this time forth, and even for evermore.'],
+['Romans 13:8','Owe no man any thing, but to love one another.'],
+['Proverbs 21:20','There is treasure to be desired and oil in the dwelling of the wise.'],
+['Isaiah 54:13','All thy children shall be taught of the LORD; and great shall be the peace of thy children.'],
+['Proverbs 18:22','Whoso findeth a wife findeth a good thing, and obtaineth favour of the LORD.'],
+['3 John 1:2','Beloved, I wish above all things that thou mayest prosper and be in health, even as thy soul prospereth.'],
+['Psalm 147:3','He healeth the broken in heart, and bindeth up their wounds.'],
+['Isaiah 40:31','They that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles.'],
+['Proverbs 13:22','A good man leaveth an inheritance to his children’s children.'],
+['Psalm 45:1','My tongue is the pen of a ready writer.']];
+const vt=r=>(V.find(v=>v[0]===r)||['',''])[1];
+const T=[
+{k:'biz',ic:'brief',title:'My business launched',due:'This year',ref:'Proverbs 16:3',decl:'My business is open, blessed and growing. The right customers find me and I serve them with excellence.',steps:['Name it and write what I sell','Register it','Build my page or store','Get my first paying customer','Ten happy customers']},
+{k:'sales',ic:'screen',title:'Sales coming in every day',due:'Starting now',ref:'Deuteronomy 8:18',decl:'Money comes to me every single day. People find exactly what they need through me.',steps:['Post every day for 30 days','Set up one simple automation','7 days in a row with a sale','30 days in a row with a sale']},
+{k:'home',ic:'home',title:'My first home',due:'Next year',ref:'Isaiah 32:18',decl:'I am standing in my own home. My keys, my peace, my family’s safe place: already provided.',steps:['Credit and savings on track','Look up first-time buyer help in my state','Get pre-approved','Choose the neighborhood','Keys in my hand']},
+{k:'car',ic:'car',title:'My dream car',due:'Next year',ref:'Psalm 121:8',decl:'I am driving my dream car, bought with wisdom and protected on every road.',steps:['Name it exactly: make, model, color','Decide the monthly payment I’m at peace with','Save the down payment','Get pre-approved','Drive it home']},
+{k:'credit',ic:'gauge',title:'Credit score 750+',due:'By year end',ref:'Romans 13:8',decl:'My credit speaks for me: 750 and climbing. Doors open when my name is read.',track:{k:'score',label:'Credit score',start:null,cur:null,target:750},steps:['Pull my free reports (AnnualCreditReport.com)','Dispute anything that is wrong','Every bill on autopay','Cards kept under 10% used','Check my score once a month']},
+{k:'save',ic:'coins',title:'$5,000 saved',due:'By year end',ref:'Proverbs 21:20',decl:'I have savings set aside and growing. There is treasure and oil in my house.',track:{k:'money',label:'Saved',start:0,cur:0,target:5000},steps:['Open a savings account just for this','Automatic transfer every payday','First $1,000','Halfway there','Goal reached, and keep going']},
+{k:'debt',ic:'crown',title:'Debt-free',due:'Next year',ref:'Romans 13:8',decl:'I owe no one anything but love. Every payment is behind me and my money is mine.',track:{k:'money',label:'Paid off',start:0,cur:0,target:5000},steps:['List every debt and balance','Pick smallest-first or highest-interest-first','Pay a little extra every month','First debt paid off','Last debt paid off']},
+{k:'kids',ic:'kids',title:'My children thriving',due:'This year',ref:'Isaiah 54:13',decl:'My children are thriving. I am present at their games, in their schoolwork and in their hearts.',steps:['Each child picks an activity they love','Sign them up','Weekly homework and teacher check-in','A one-on-one date with each child every month','Show up to every event I can']},
+{k:'career',ic:'book',title:'My next level at work',due:'This year',ref:'Proverbs 31:25',decl:'I am promoted, paid what I’m worth and walking into rooms I prayed for.',steps:['Update my resume','Learn one new skill or certification','Apply or ask for the promotion','Negotiate my pay','Start the new role']},
+{k:'love',ic:'heart',title:'God-sent love',due:'In His time',ref:'Proverbs 18:22',decl:'I am loved with honor, peace and consistency. I don’t settle, and I don’t have to.',steps:['Write my standards down','Heal what still hurts','Say no to what doesn’t fit','Stay open, stay whole']},
+{k:'heal',ic:'sun',title:'Healed, whole and at peace',due:'This year',ref:'Psalm 147:3',decl:'My heart is healed. I am whole, I am at peace, and my past no longer gets a vote.',steps:['Write what I am letting go of','Talk to someone I trust or a counselor','Rest without guilt once a week','Forgive, for my own peace']},
+{k:'travel',ic:'plane',title:'My dream trip',due:'Next year',ref:'Psalm 121:8',decl:'I have been to the place I dreamed about, fully paid for, with peace the whole way.',steps:['Pick the place','Price the trip','Save for it monthly','Book it','Pack my bags']},
+{k:'faith',ic:'crown',title:'Closer to God every day',due:'Every day',ref:'Matthew 6:33',decl:'I seek Him first, and everything else follows. My mornings belong to Him.',steps:['Daily scripture, even one verse','Prayer before my phone','Join a church or Bible study','Read one book of the Bible start to finish']},
+{k:'brand',ic:'mic',title:'My voice reaching thousands',due:'This year',ref:'Psalm 45:1',decl:'My words reach the people who need them. My platform grows because my message is true.',steps:['Choose my platform','Post on a schedule','First 1,000 followers or listeners','First paid opportunity']}];
+const mk=t=>({ic:t.ic,title:t.title,due:t.due,ref:t.ref,verse:vt(t.ref),decl:t.decl,track:t.track?JSON.parse(JSON.stringify(t.track)):null,steps:t.steps.map(x=>({t:x,d:0})),note:'',photo:null,paid:false});
+let S=null;
+try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(!S||!Array.isArray(S.goals))S={v:1,name:'',goals:[],wins:[],days:{},notes:[]};
+['wins','notes'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(!S.days)S.days={};
+const G=()=>S.goals;
+let warned=false;
+function save(){
+  S.updated=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(S));$('#sync').textContent='Saved on this device'}
+  catch(e){$('#sync').textContent='Couldn’t save: download a backup';if(!warned){warned=true}}
+  renderAll();
+}
+const today=()=>dk(new Date());
+const day=()=>S.days[today()]||(S.days[today()]={});
+function doy(){const n=new Date();return Math.floor((n-new Date(n.getFullYear(),0,0))/864e5)}
+function tg(){const n=G().length;if(!n)return -1;const d=S.days[today()];return d&&d.g!=null&&d.g<n?d.g:doy()%n}
+function pct(g){
+  if(g.paid)return 100;
+  const t=g.track;
+  if(t&&t.cur!=null){if(t.k==='money')return Math.min(100,Math.round(t.cur/t.target*100));if(t.start!=null&&t.target>t.start)return Math.max(0,Math.min(100,Math.round((t.cur-t.start)/(t.target-t.start)*100)))}
+  return g.steps.length?Math.round(g.steps.filter(s=>s.d).length/g.steps.length*100):0}
+function streak(){let n=0;const d=new Date();if(!(S.days[dk(d)]||{}).s)d.setDate(d.getDate()-1);while((S.days[dk(d)]||{}).s){n++;d.setDate(d.getDate()-1)}return n}
+
+function renderToday(){
+  const i=tg(),d=S.days[today()]||{};
+  $('#door').classList.toggle('open',!!d.u);
+  $('#doorH').textContent=d.u?'Today is open, '+(S.name||'Queen')+'.':'Tap the heart to open today';
+  $('#doorP').textContent=d.u?'Heaven already wrote it. Now walk it out.':'Sixty seconds. One declaration, one faith step, one signature.';
+  if(i<0){$('#tGoal').textContent='';$('#tDecl').textContent='Write your first check on the My Checks tab.';$('#tVerse').textContent='';$('#tStep').innerHTML='';$('#tSign').innerHTML='';$('#week').innerHTML='';return}
+  const g=G()[i];
+  $('#tGoal').textContent=g.title;
+  $('#tDecl').textContent='“'+g.decl+'”';
+  $('#tVerse').innerHTML=g.ref?'<b>'+esc(g.ref)+'</b> — '+esc(g.verse):'';
+  const k=g.steps.findIndex(s=>!s.d);
+  $('#tStep').innerHTML=k<0?'<p class="stepline">Every step on this check is done. Stamp it on the board, or add your next step.</p>':
+    '<label class="stepline"><input type="checkbox" class="chk" id="tchk"><span>'+esc(g.steps[k].t)+'</span></label><p class="note" style="margin:8px 0 0">Can’t finish it today? Do one small piece of it. That counts.</p>';
+  const c=$('#tchk');if(c)c.onchange=()=>{g.steps[k].d=1;S.wins.unshift({d:today(),g:i,t:'Step done: '+g.steps[k].t});save()};
+  $('#tSign').innerHTML=d.s?'<p style="margin:10px 0 0">Signed and received for today:</p><div class="signed">'+esc(S.name||'Received')+'</div><p class="note">'+streak()+'-day streak. Come back tomorrow for your next key.</p>':
+    '<p style="margin:10px 0 12px">Say it out loud: <i>“It is already paid. I receive it in Jesus’ name.”</i></p><button class="btn gold" id="sign">Sign it: Amen</button>';
+  const sb=$('#sign');if(sb)sb.onclick=()=>{const t=day();t.u=1;t.s=1;save()};
+  const w=[],n=new Date();for(let j=6;j>=0;j--){const x=new Date(n);x.setDate(n.getDate()-j);const on=(S.days[dk(x)]||{}).s;w.push('<div class="'+(on?'k':'')+'">'+'SMTWTFS'[x.getDay()]+'</div>')}
+  $('#week').innerHTML=w.join('');
+}
+function chq(g,i){
+  const p=pct(g);
+  return '<button class="chq" data-i="'+i+'"><div class="pat"></div><div class="in">'+
+   '<div class="hd"><span>Bank of Heaven · No. '+String(i+1).padStart(3,'0')+'</span><span class="ic">'+svg(g.ic)+'</span></div>'+
+   (g.photo?'<div class="ph" style="background-image:url('+esc(g.photo)+')"></div>':'')+
+   '<div class="pay">Pay to the order of '+esc(S.name||'Me')+'</div><div class="amt">'+esc(g.title)+'</div>'+
+   '<div class="ft"><span>Memo: '+esc(g.ref||'Faith')+'<br>Due: '+esc(g.due)+'</span><span class="sig">Jesus</span></div>'+
+   '<div class="bar"><i style="width:'+p+'%"></i></div></div>'+(g.paid?'<div class="stamp">Paid in full</div>':'')+'</button>'}
+function renderBoard(){
+  const h=G().map(chq).join('');
+  $('#grid').innerHTML=h||'<p class="note">No checks yet. Tap “Write a new check” to start.</p>';
+  $('#printBoard').innerHTML=h;
+}
+function renderReceipts(){
+  $('#wg').innerHTML=G().map((g,i)=>'<option value="'+i+'">'+esc(g.title)+'</option>').join('');
+  $('#ledger').innerHTML=S.wins.length?S.wins.map((w,j)=>'<li><time>'+esc(String(w.d).slice(5))+'</time><span>'+esc(w.t)+'<small>'+esc((G()[w.g]||{}).title||'')+'</small></span><button class="x" data-j="'+j+'" aria-label="Remove">×</button></li>').join(''):
+   '<li><span></span><span>No receipts yet. Your first one is closer than you think.</span><span></span></li>';
+}
+function renderNotes(){
+  $('#nlist').innerHTML=S.notes.length?S.notes.map((n,j)=>'<div class="nc"><h4><span>'+esc(n.t||'Note')+'</span><button class="x" data-n="'+j+'" aria-label="Delete note">×</button></h4><p>'+esc(n.b)+'</p><small>'+esc(n.d)+'</small></div>').join(''):'<p class="note">No notes yet.</p>';
+  const cn=G().map((g,i)=>g.note?'<div class="nc" style="border-top-color:var(--gold)"><h4><span>'+esc(g.title)+'</span><button class="btn ghost" data-oi="'+i+'" style="color:var(--plum);border-color:var(--plum);min-height:36px;padding:6px 12px;font-size:13px">Open</button></h4><p>'+esc(g.note)+'</p></div>':'').join('');
+  $('#cnotes').innerHTML=cn?'<div class="lbl" style="margin:22px 0 10px">Notes inside your checks</div><div class="nlist" style="margin:0">'+cn+'</div>':'';
+}
+function posterHTML(){
+  const n=new Date(),y=n.getMonth()>=9?n.getFullYear()+1:n.getFullYear();
+  return '<div class="t">Paid In Full</div><div class="s">'+esc(S.name?S.name+'’s '+y:String(y))+'</div><ul>'+
+   G().slice(0,12).map(g=>'<li class="'+(g.paid?'p':'')+'">'+svg(g.ic)+'<span>'+esc(g.title)+'</span></li>').join('')+
+   '</ul><div class="v">“Write the vision, and make it plain.” Habakkuk 2:2</div><div class="h">Know Your Worth. Guard Your Access.™</div>'}
+function renderAll(){
+  $('#mPaid').textContent=G().filter(g=>g.paid).length;$('#mTot').textContent=G().length;
+  $('#mSteps').textContent=G().reduce((a,g)=>a+g.steps.filter(s=>s.d).length,0);
+  $('#mKeys').textContent=Object.values(S.days).filter(d=>d.u).length;
+  renderToday();renderBoard();renderReceipts();renderNotes();
+  $('#poster').innerHTML=posterHTML();$('#poster2').innerHTML=posterHTML();
+  if(open!=null&&G()[open])renderSheet(open);
+}
+
+let open=null,delArm=false;
+function renderSheet(i){
+  const g=G()[i],t=g.track;
+  let trk='';
+  if(t){const shown=t.cur==null?'—':(t.k==='money'?'$'+Number(t.cur).toLocaleString():t.cur);
+    trk='<div class="sec"><div class="lbl">'+esc(t.label)+' tracker</div><div class="trk"><div><div class="big">'+shown+'</div><div class="note">Goal: '+(t.k==='money'?'$':'')+Number(t.target).toLocaleString()+(t.start!=null&&t.k==='score'?' · started at '+t.start:'')+'</div></div>'+
+    '<form id="tf" style="display:flex;gap:8px"><input id="tv" inputmode="decimal" placeholder="'+(t.k==='money'?'Total so far':'New score')+'" style="width:130px"><button class="btn">Update</button></form></div><div class="mbar"><i style="width:'+pct(g)+'%"></i></div>'+
+    '<label class="note" style="display:block;margin-top:10px">Change the goal number<input id="tgt" inputmode="decimal" value="'+esc(t.target)+'"></label></div>'}
+  const vopts='<option value="">No verse</option>'+V.map(v=>'<option'+(v[0]===g.ref?' selected':'')+'>'+esc(v[0])+'</option>').join('');
+  $('#sheet').innerHTML='<button class="close" id="cx" aria-label="Close">×</button>'+chq(g,i)+
+   '<div class="sec"><div class="lbl">Declaration</div><p class="decl" style="font-size:20px">“'+esc(g.decl)+'”</p>'+(g.ref?'<div class="verse"><b>'+esc(g.ref)+'</b> — '+esc(g.verse)+'</div>':'')+'</div>'+
+   '<div class="sec"><div class="lbl">Picture</div><div class="row" style="margin:0"><label class="btn ghost" style="display:inline-grid;place-items:center">'+(g.photo?'Change picture':'Add a picture')+'<input type="file" accept="image/*" id="pf" hidden></label>'+(g.photo?'<button class="btn ghost" id="prm">Remove</button>':'')+'</div><p class="note">The house, the car, the outfit, the place: whatever makes it real to you.</p></div>'+
+   trk+
+   '<div class="sec"><div class="lbl">Steps</div>'+g.steps.map((s,k)=>'<div class="sl'+(s.d?' d':'')+'"><input type="checkbox" class="chk" data-k="'+k+'"'+(s.d?' checked':'')+' aria-label="Done"><span>'+esc(s.t)+'</span><button class="x" data-del="'+k+'" aria-label="Delete step">×</button></div>').join('')+
+   '<form id="sf" style="display:flex;gap:8px;margin-top:10px"><input id="sv" placeholder="Add a step" maxlength="120"><button class="btn">Add</button></form></div>'+
+   '<div class="sec"><div class="lbl">Notes for this check</div><textarea id="gn" placeholder="Anything extra: links, numbers, names, ideas, prayers…" maxlength="4000">'+esc(g.note||'')+'</textarea></div>'+
+   '<div class="sec"><div class="lbl">Edit this check</div><div style="display:grid;gap:10px">'+
+   '<label class="note">The sum of (your goal)<input id="et" value="'+esc(g.title)+'" maxlength="80"></label>'+
+   '<label class="note">Due<input id="ed" value="'+esc(g.due)+'" maxlength="30"></label>'+
+   '<label class="note">Declaration (say it like it already happened)<textarea id="edl" maxlength="400">'+esc(g.decl)+'</textarea></label>'+
+   '<label class="note">Memo verse (KJV)<select id="ev">'+vopts+'</select></label>'+
+   '<div class="note">Icon</div><div class="ics" id="eic">'+Object.keys(IC).map(k=>'<button data-ic="'+k+'" aria-pressed="'+(k===g.ic)+'" aria-label="'+k+'">'+svg(k)+'</button>').join('')+'</div>'+
+   (t?'':'<button class="btn ghost" id="atr" style="justify-self:start">Add a money tracker</button>')+
+   '</div></div>'+
+   '<div class="sec row"><button class="btn '+(g.paid?'ghost':'gold')+'" id="pd">'+(g.paid?'Remove stamp':'Stamp it: Paid in full')+'</button><button class="btn ghost" id="dg">'+(delArm?'Tap again to delete':'Delete this check')+'</button></div>';
+  $('#cx').onclick=closeSheet;
+  $('#sheet').querySelectorAll('.chk').forEach(c=>c.onchange=()=>{const s=g.steps[+c.dataset.k];s.d=c.checked?1:0;if(s.d)S.wins.unshift({d:today(),g:i,t:'Step done: '+s.t});save()});
+  $('#sheet').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{g.steps.splice(+b.dataset.del,1);save()});
+  $('#sheet').querySelectorAll('[data-ic]').forEach(b=>b.onclick=()=>{g.ic=b.dataset.ic;save()});
+  $('#sf').onsubmit=e=>{e.preventDefault();const v=$('#sv').value.trim();if(v){g.steps.push({t:v,d:0});save();const n=$('#sv');if(n)n.focus()}};
+  const num=v=>parseFloat(String(v).replace(/[$,]/g,''));
+  const tf=$('#tf');if(tf)tf.onsubmit=e=>{e.preventDefault();const v=num($('#tv').value);if(isNaN(v))return;if(t.start==null)t.start=v;t.cur=v;S.wins.unshift({d:today(),g:i,t:t.label+' now '+(t.k==='money'?'$'+v.toLocaleString():v)});save()};
+  const tg2=$('#tgt');if(tg2)tg2.onchange=e=>{const v=num(e.target.value);if(v>0){t.target=v;save()}};
+  const at=$('#atr');if(at)at.onclick=()=>{g.track={k:'money',label:'Saved',start:0,cur:0,target:1000};save()};
+  $('#gn').onchange=e=>{g.note=e.target.value;save()};
+  $('#et').onchange=e=>{g.title=e.target.value.trim()||g.title;save()};
+  $('#ed').onchange=e=>{g.due=e.target.value.trim()||g.due;save()};
+  $('#edl').onchange=e=>{g.decl=e.target.value.trim()||g.decl;save()};
+  $('#ev').onchange=e=>{g.ref=e.target.value;g.verse=vt(g.ref);save()};
+  $('#pd').onclick=()=>{g.paid=!g.paid;if(g.paid)S.wins.unshift({d:today(),g:i,t:'PAID IN FULL: '+g.title});save()};
+  $('#dg').onclick=()=>{if(!delArm){delArm=true;renderSheet(i);return}delArm=false;S.goals.splice(i,1);S.wins=S.wins.filter(w=>w.g!==i).map(w=>({...w,g:w.g>i?w.g-1:w.g}));closeSheet();save()};
+  const rm=$('#prm');if(rm)rm.onclick=()=>{g.photo=null;save()};
+  $('#pf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,720/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);g.photo=c.toDataURL('image/jpeg',.72);save()};im.src=r.result};r.readAsDataURL(f)};
+}
+function openSheet(i){open=i;delArm=false;renderSheet(i);$('#scrim').classList.add('on')}
+function closeSheet(){open=null;delArm=false;$('#scrim').classList.remove('on')}
+$('#scrim').onclick=e=>{if(e.target.id==='scrim')closeSheet()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();$('#focus').classList.remove('on')}});
+$('#grid').onclick=e=>{const b=e.target.closest('.chq');if(b)openSheet(+b.dataset.i)};
+$('#addG').onclick=()=>{if(G().length>=12){$('#addG').textContent='12 checks max: stamp or delete one';return}
+  S.goals.push({ic:'crown',title:'My new goal',due:'This year',ref:'Habakkuk 2:2',verse:vt('Habakkuk 2:2'),decl:'It is already done. I receive it with gratitude.',track:null,steps:[],note:'',photo:null,paid:false});save();openSheet(G().length-1)};
+
+/* onboarding */
+const pick=new Set(['home','credit','save','kids']);
+function renderOb(){$('#obC').innerHTML=T.map(t=>'<button class="chip" data-k="'+t.k+'" aria-pressed="'+pick.has(t.k)+'">'+svg(t.ic)+'<span>'+esc(t.title)+'</span></button>').join('')}
+$('#obC').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;pick.has(k)?pick.delete(k):pick.add(k);renderOb()};
+$('#obGo').onclick=()=>{const n=$('#obN').value.trim();if(!n){$('#obMsg').textContent='Add your name first.';$('#obN').focus();return}
+  S.name=n;if(!G().length)T.filter(t=>pick.has(t.k)).slice(0,12).forEach(t=>S.goals.push(mk(t)));
+  $('#ob').classList.remove('on');location.hash='#board';save()};
+function showOb(){$('#obN').value=S.name||'';renderOb();$('#obC').parentElement.hidden=G().length>0;$('#ob').classList.add('on')}
+
+$('#unlock').onclick=()=>{day().u=1;save()};
+$('#nextGoal').onclick=()=>{if(G().length){day().g=(tg()+1)%G().length;save()}};
+$('#wf').onsubmit=e=>{e.preventDefault();const t=$('#wt').value.trim();if(!t||!G().length)return;S.wins.unshift({d:today(),g:+$('#wg').value,t});$('#wt').value='';save()};
+$('#ledger').onclick=e=>{const b=e.target.closest('[data-j]');if(b){S.wins.splice(+b.dataset.j,1);save()}};
+$('#nf').onsubmit=e=>{e.preventDefault();const b=$('#nb').value.trim();if(!b)return;S.notes.unshift({t:$('#nt').value.trim(),b,d:today()});$('#nt').value='';$('#nb').value='';save()};
+$('#nlist').onclick=e=>{const b=e.target.closest('[data-n]');if(b){S.notes.splice(+b.dataset.n,1);save()}};
+$('#cnotes').onclick=e=>{const b=e.target.closest('[data-oi]');if(b)openSheet(+b.dataset.oi)};
+$('#fs').onclick=()=>$('#focus').classList.add('on');
+$('#focus').onclick=()=>$('#focus').classList.remove('on');
+$('#pr').onclick=()=>{try{window.print()}catch(e){}};
+if('speechSynthesis' in window){$('#hear').hidden=false;$('#hear').onclick=()=>{const i=tg();if(i<0)return;const g=G()[i];try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(g.decl+' '+(g.ref?g.ref+'. '+g.verse:''));u.rate=.92;speechSynthesis.speak(u)}catch(e){}}}
+
+/* backup */
+$('#bk').onclick=()=>{const b=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='paid-in-full-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('#rs').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.goals))throw 0;S=d;['wins','notes'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(!S.days)S.days={};save();$('#sync').textContent='Backup restored'}catch(x){$('#sync').textContent='That file isn’t a Paid In Full backup'}};r.readAsText(f)};
+$('#nm').onclick=showOb;
+let rArm=false;$('#rst').onclick=()=>{if(!rArm){rArm=true;$('#rst').textContent='Tap again: erase everything';return}S={v:1,name:'',goals:[],wins:[],days:{},notes:[]};rArm=false;$('#rst').textContent='Start over';save();showOb()};
+$('#yr').textContent=new Date().getFullYear();
+
+function route(){const v=(location.hash||'#today').slice(1);const ok=['today','board','receipts','notes','lockscreen'].includes(v)?v:'today';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===ok))}
+addEventListener('hashchange',route);
+route();renderAll();
+if(!S.name)showOb();
+}
+</script>
+</body>
+</html>
