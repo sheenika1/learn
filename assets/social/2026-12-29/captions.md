@@ -1,4 +1,4 @@
-# God's Access posts for Dec 29, 2026 to Jan 6, 2027 (NOT rendered, NOT in Metricool yet)
+# God's Access posts for Dec 29, 2026 to Jan 6, 2027 (rendered Dec 29; Dec 30 to Jan 6 approved by Nik and scheduled)
 The Dec 27 run could not reach the photos and songs repo (sheenika1/godsaccess-world), same as Dec 20.
 Render with: GAW=path/to/godsaccess-world python3 ../kit/make_videos.py week.json .
 Then load each to TikTok, Facebook (REEL), YouTube (short), Instagram (REEL) as drafts.
@@ -38,7 +38,7 @@ Before the resolutions and the gym plan… start with Him. 🤍
 
 Faith Before Everything is a free 30-day devotional. Start it tomorrow and finish January rooted. On the hard days, the free God's Access Arcade has faith games made for women.
 
-Both are free at play.godsaccess.com (link in bio)
+Get the devotional at godsaccess.com/pages/faith-before-everything and the games at play.godsaccess.com
 
 🎶 God's Standards by Alisha Inari
 Visuals and vocals are AI-made.
@@ -53,7 +53,7 @@ Happy New Year, sis. 🎉 Day one, and He's not done with you.
 
 Type AMEN if you're making room for your new thing 👇
 
-🎶 Limits on God by Alisha Inari
+🎶 Stop Putting Limits On God by Alisha Inari
 Visuals and vocals are AI-made.
 #godsaccess #isaiah4319 #christianwomen #happynewyear #newseason
 
@@ -131,3 +131,7 @@ More questions like this in our free games: play.godsaccess.com (link in bio)
 🎶 Revenge by Alisha Inari
 Visuals and vocals are AI-made.
 #godsaccess #wouldyourather #christianwomen #standards #knowyourworth
+
+
+## CHANGE for Sun Jan 3
+6-sun-joking-dreams was replaced by 6-sun-loud-or-calm.mp4 (47 sec, 43 sec of the hosts talking, cut from the full Episode 2 video at 1:47 to 2:30). Podcast clips must run 30 to 60 seconds, at most one a week.
